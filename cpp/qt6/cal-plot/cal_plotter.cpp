@@ -9,6 +9,7 @@
 #include <QDebug>
 #include <QDir>
 #include <QDoubleSpinBox>
+#include <QDesktopServices>
 #include <QDragEnterEvent>
 #include <QFile>
 #include <QFileDialog>
@@ -22,6 +23,7 @@
 #include <QPushButton>
 #include <QSignalBlocker>
 #include <QStatusBar>
+#include <QSvgGenerator>
 #include <QTextStream>
 #include <QThread>
 #include <QTreeWidget>
@@ -55,6 +57,17 @@ bool isPlottable(const calibration &source, const size_t index) {
          source.f[index] > 0.0 && validAmplitude;
 }
 
+QString inputDividerLabel(const ADU inputDiv) {
+  switch (inputDiv) {
+  case ADU::div_1:
+    return "1";
+  case ADU::div_8:
+    return "8";
+  default:
+    return "off";
+  }
+}
+
 QString calibrationName(const calibration &source) {
   if (!source.file_path_in.empty()) {
     const QString fileName = QString::fromStdString(source.file_path_in.filename().string());
@@ -64,10 +77,15 @@ QString calibrationName(const calibration &source) {
     }
     return fileName;
   }
-  const std::string item = source.get_system().empty() ? source.get_sensor() : source.get_system();
+  if (!source.get_system().empty()) {
+    const QString system = QString::fromStdString(source.get_system());
+    const QString board = QString::fromStdString(source.get_board());
+    const QString item = board.isEmpty() ? system : QString("%1 / %2").arg(system, board);
+    return QString("%1 (theoretical, DIV_%2)").arg(item, inputDividerLabel(source.input_div));
+  }
   return QString("%1 (theoretical, chopper %2, DIV_%3)")
-      .arg(QString::fromStdString(item), QString::fromStdString(source.chopper2string()))
-      .arg(source.DIV);
+      .arg(QString::fromStdString(source.get_sensor()), QString::fromStdString(source.chopper2string()))
+      .arg(inputDividerLabel(source.input_div));
 }
 
 struct GenerationResult {
@@ -115,7 +133,7 @@ CalPlotter::CalPlotter(QWidget *parent) : QMainWindow(parent) {
   auto *syntheticLayout = new QFormLayout(syntheticGroup);
   ItemSelector = new QComboBox(syntheticGroup);
   ItemSelector->setObjectName("itemSelector");
-  ItemSelector->addItems({"MFS-06e", "MFS-07", "MFS-07e", "MFS-12e", "FGS-02", "FGS-03e", "FGS-05e", "SHFT-02e", "ADU-11e"});
+  ItemSelector->addItems({"MFS-06e", "MFS-07e", "MFS-12e", "FGS-03e", "FGS-04e", "SHFT-02e", "ADU-11e", "Gauss", "AD7771-complete", "ADB-11e_RF", "RC-AD771", "Sinc5-AD7771"});
   minimumFrequency = new QDoubleSpinBox(syntheticGroup);
   maximumFrequency = new QDoubleSpinBox(syntheticGroup);
   minimumFrequency->setObjectName("minimumFrequency");
@@ -164,7 +182,7 @@ CalPlotter::CalPlotter(QWidget *parent) : QMainWindow(parent) {
     chopperButton->setText(checked ? "Chopper on" : "Chopper off");
   });
   syntheticLayout->addRow("Input divider", divisionButton);
-  auto *chopperHint = new QLabel("set first for xml ot txt", syntheticGroup);
+  auto *chopperHint = new QLabel("set first for xml or txt", syntheticGroup);
   chopperHint->setStyleSheet("color: red;");
   syntheticLayout->addRow(chopperHint);
   syntheticLayout->addRow("Chopper", chopperButton);
@@ -188,6 +206,7 @@ CalPlotter::CalPlotter(QWidget *parent) : QMainWindow(parent) {
     plot->xAxis->setTicker(QSharedPointer<QCPAxisTickerLog>::create());
     plot->xAxis->setLabel("Frequency (Hz)");
     plot->legend->setVisible(true);
+    plot->axisRect()->insetLayout()->setInsetAlignment(0, Qt::AlignBottom | Qt::AlignLeft);
     plotsLayout->addWidget(plot, 1);
   }
   amplitudePlot->yAxis->setScaleType(QCPAxis::stLogarithmic);
@@ -226,10 +245,20 @@ CalPlotter::CalPlotter(QWidget *parent) : QMainWindow(parent) {
   auto *exportMenu = menuBar()->addMenu("&Export");
   auto *jsonAction = exportMenu->addAction("JSON");
   auto *csvAction = exportMenu->addAction("CSV");
+  auto *svgAction = exportMenu->addAction("Plots as SVG...");
   jsonAction->setObjectName("exportJsonAction");
   csvAction->setObjectName("exportCsvAction");
+  svgAction->setObjectName("exportSvgPlotsAction");
   connect(jsonAction, &QAction::triggered, this, [this] { exportCalibrations(ExportFormat::Json); });
   connect(csvAction, &QAction::triggered, this, [this] { exportCalibrations(ExportFormat::Csv); });
+  connect(svgAction, &QAction::triggered, this, &CalPlotter::exportPlotsAsSvg);
+
+  auto *helpAction = menuBar()->addAction("&Help");
+  connect(helpAction, &QAction::triggered, this, [this] {
+    if (!QDesktopServices::openUrl(QUrl("https://mth5.geo-metronix.de/calibration/calibration.html#adu-11e"))) {
+      statusBar()->showMessage("Unable to open the calibration help page", 5000);
+    }
+  });
 
   statusBar()->showMessage("Drop calibration JSON, TXT or measurement XML files here or use File > Open calibration files...");
 }
@@ -260,7 +289,7 @@ void CalPlotter::generateCalibration() {
     request.set_resistance(resistance->value());
     request.set_sampling_rate(outputDataRate->value());
     const ADU div = divisionButton->isChecked() ? ADU::div_8 : ADU::div_1;
-    request.set_div(static_cast<int>(div));
+    request.set_input_div(div);
     const ChopperStatus chopper = chopperButton->isChecked() ? ChopperStatus::on : ChopperStatus::off;
     request.set_int_chopper(static_cast<int>(chopper));
   } catch (const std::exception &error) {
@@ -306,9 +335,14 @@ bool CalPlotter::isSystemMode() const {
 }
 
 void CalPlotter::appendCalibration(calibration source) {
-  if (!source.get_system().empty() || isSystemMode()) {
-    calibrations.clear();
-    seriesTree->clear();
+  if (!calibrations.isEmpty()) {
+    const calibration &first = calibrations.constFirst();
+    const bool sameSystem = !source.get_system().empty() && source.get_system() == first.get_system();
+    const bool sameSensor = !source.get_sensor().empty() && source.get_sensor() == first.get_sensor();
+    if (!sameSystem && !sameSensor) {
+      calibrations.clear();
+      seriesTree->clear();
+    }
   }
   calibrations.append(std::move(source));
 }
@@ -409,7 +443,7 @@ bool CalPlotter::loadFile(const QString &fileName, QString &error) {
         }
         if (entry->f.empty() && entry->a.empty() && entry->p.empty()) {
           qInfo().noquote() << "Skipping metadata-only XML calibration"
-                           << QString::fromStdString(entry->get_sensor_and_serial()) << "in" << fileName;
+                            << QString::fromStdString(entry->get_sensor_and_serial()) << "in" << fileName;
           continue;
         }
         source = *entry;
@@ -462,7 +496,12 @@ void CalPlotter::exportCalibrations(const ExportFormat format) {
   QStringList errors;
   for (const calibration &source : std::as_const(calibrations)) {
     try {
-      QString item = QString::fromStdString(source.get_system().empty() ? source.get_sensor() : source.get_system());
+      const bool isSystem = !source.get_system().empty();
+      QString item = QString::fromStdString(isSystem ? source.get_system() : source.get_sensor());
+      if (isSystem && !source.get_board().empty()) {
+        item += QLatin1Char('_');
+        item += QString::fromStdString(source.get_board());
+      }
       if (item.isEmpty()) {
         throw std::runtime_error("Calibration has no sensor or system name");
       }
@@ -471,9 +510,9 @@ void CalPlotter::exportCalibrations(const ExportFormat format) {
           character = '_';
         }
       }
-      const QString baseName = QString("%1_%2_chopper_%3")
-                                   .arg(item, QString::fromStdString(source.get_serial_string(4)),
-                                        source.is_chopper_on() ? "on" : "off");
+      const QString serial = QString::fromStdString(source.get_serial_string(4));
+      const QString baseName = isSystem ? QString("%1_%2").arg(item, serial)
+                                        : QString("%1_%2_chopper_%3").arg(item, serial, source.is_chopper_on() ? "on" : "off");
       QByteArray contents;
       if (format == ExportFormat::Json) {
         contents = QByteArray::fromStdString(source.toJson_embedd().dump(2)) + '\n';
@@ -520,11 +559,69 @@ void CalPlotter::exportCalibrations(const ExportFormat format) {
   }
 
   QString message = QString("Exported %1 of %2 calibration(s) as %3 to %4")
-                        .arg(exported).arg(calibrations.size()).arg(extension.toUpper(), home.absolutePath());
+                        .arg(exported)
+                        .arg(calibrations.size())
+                        .arg(extension.toUpper(), home.absolutePath());
   if (!errors.isEmpty()) {
     message += QString(" | %1").arg(errors.join(" | "));
   }
   statusBar()->showMessage(message, errors.isEmpty() ? 0 : 10000);
+}
+
+void CalPlotter::exportPlotsAsSvg() {
+  if (calibrations.isEmpty()) {
+    statusBar()->showMessage("No calibration plots to export", 5000);
+    return;
+  }
+
+  const auto svgFileName = [](QString fileName) {
+    if (!fileName.isEmpty() && !fileName.endsWith(".svg", Qt::CaseInsensitive)) {
+      fileName += ".svg";
+    }
+    return fileName;
+  };
+
+  const QString amplitudeFileName = svgFileName(QFileDialog::getSaveFileName(
+      this, "Export amplitude plot as SVG", QDir::home().filePath("calibration_amplitude.svg"), "SVG files (*.svg)"));
+  if (amplitudeFileName.isEmpty()) {
+    return;
+  }
+
+  const QFileInfo amplitudeFileInfo(amplitudeFileName);
+  const QString phaseDefault = amplitudeFileInfo.dir().filePath(amplitudeFileInfo.completeBaseName() + "_phase.svg");
+  const QString phaseFileName =
+      svgFileName(QFileDialog::getSaveFileName(this, "Export phase plot as SVG", phaseDefault, "SVG files (*.svg)"));
+  if (phaseFileName.isEmpty()) {
+    return;
+  }
+  if (QFileInfo(amplitudeFileName).absoluteFilePath() == QFileInfo(phaseFileName).absoluteFilePath()) {
+    statusBar()->showMessage("Amplitude and phase plots must use different SVG files", 5000);
+    return;
+  }
+
+  const auto exportPlot = [](QCustomPlot *plot, const QString &fileName) {
+    QSvgGenerator generator;
+    generator.setFileName(fileName);
+    generator.setSize(plot->size());
+    generator.setViewBox(plot->rect());
+    QCPPainter painter;
+    if (!painter.begin(&generator)) {
+      return false;
+    }
+    painter.setMode(QCPPainter::pmVectorized);
+    painter.setMode(QCPPainter::pmNonCosmetic);
+    plot->toPainter(&painter);
+    painter.end();
+    return true;
+  };
+
+  if (!exportPlot(amplitudePlot, amplitudeFileName) || !exportPlot(phasePlot, phaseFileName)) {
+    statusBar()->showMessage("Could not export calibration plots as SVG", 10000);
+    return;
+  }
+
+  statusBar()->showMessage(
+      QString("Exported amplitude and phase plots as SVG to %1").arg(QFileInfo(amplitudeFileName).absoluteDir().absolutePath()));
 }
 
 void CalPlotter::updateTree() {
@@ -542,7 +639,7 @@ void CalPlotter::updateTree() {
                                           .arg(entry.f_min())
                                           .arg(entry.f_max())
                                           .arg(entry.get_resistance())
-                                          .arg(entry.get_capacitance() * 1.0e9)
+                                          .arg(entry.get_capacitance()) // in nF as it is labelled and stored
                                           .arg(entry.get_sampling_rate())
                                     : QString::fromStdString(entry.file_path_in.string());
     item->setToolTip(0, description);
@@ -598,6 +695,12 @@ void CalPlotter::rescalePlots() {
     amplitudePlot->yAxis->rescale(true);
   }
   phasePlot->yAxis->rescale(true);
+  const QCPRange phaseRange = phasePlot->yAxis->range();
+  if (phaseRange.lower > 0.0) {
+    phasePlot->yAxis->setRangeLower(0.0);
+  } else if (phaseRange.upper < 0.0) {
+    phasePlot->yAxis->setRangeUpper(0.0);
+  }
   rescaleFrequencyAxes();
   amplitudePlot->replot();
   phasePlot->replot();

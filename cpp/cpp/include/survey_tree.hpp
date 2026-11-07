@@ -491,6 +491,11 @@ public:
   /// @brief destructor
   ~survey_tree_d() = default;
 
+#if defined(_MSC_VER)
+  /// @brief Windows: std::filesystem::path does not convert implicitly to std::string
+  survey_tree_d(const std::filesystem::path &name_, std::shared_ptr<BS::thread_pool<BS::tp::none>> pool_ptr, size_t run_digits_ = 3, const bool &read_only_ = true, const bool &verbose_ = false)
+      : survey_tree_d(name_.string(), pool_ptr, run_digits_, read_only_, verbose_) {}
+#endif
   /// @brief Constructor for the main survey node (top-level)
   /// @param name_ Name of the survey and therefore the base directory
   /// @param pool_ptr Thread pool pointer for parallel tasks

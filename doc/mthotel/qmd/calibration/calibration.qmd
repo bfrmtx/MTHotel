@@ -2,6 +2,13 @@
 title: "Calibration"
 ---
 
+## Radio Filter
+
+- LF-RF-1 Weak Filter, Strong Resistance ( > 1500 $\Omega$ )
+- LF-RF-2 Strong Filter, Weak Resistance ( < 1500 $\Omega$ )
+
+for ADU-10e and ADU-11e. For older systems it is more complicated.
+
 ## ADU-08e
 
 ### HF Board 08e
@@ -124,31 +131,37 @@ To correct the low pass character of the ADU-11e[^adc_type], the following trans
 
 ### Board
 
-$F_{LF - Channel} = [G_{2}]  \cdot F_{1} \cdot F_{2} = [G_{2}]  \cdot \frac{1}{1 + P_{1}} \cdot \frac{1}{1 + P_{2}}$
+The board switches two "Radio Filters" depending on the DIV setting and the type of sensor connected. These filters are denoted as RF1 and RF2 and are used to shape the frequency response of the input signal before it reaches the ADC, in order to protect the ADC from aliasing and to limit high-frequency noise.
+
+$F_{Board} = [G_{2}]  \cdot F_{1} \cdot F_{2} = [G_{2}]  \cdot \frac{1}{1 + P_{1}} \cdot \frac{1}{1 + P_{2}}$
 
 $G_{2} = 1 \ or\ 4, 8, 16, 32, 64$ (G<sub>1</sub> was on old boards, not existing here,  G<sub>2</sub> is inside ADC) <br>
-Since the gain $G_{1}$ and the input divider are inside the LSB (ATS format) or included in the mV data stream (ATSS) we neglect the gain.
+Since the gain $G_{1}$ and the input divider (1 or 8) are inside the LSB (ATS format) or included in the mV data stream (ATSS) we neglect the gain.
 
 $F_{1} = \frac{1}{1 + P_{1}}$; $F_{2} = \frac{1}{1 + P_{2}}$
 
-For **H** and **DIV-8 on**, always RF-1 (default for **coil**, not used for E) <br>
- $P_{1} = i \cdot 2 \pi f \cdot 2200 \cdot 1 \cdot E^{-9}$
+$C_1 = 1 \cdot E^{-9}$
 
- $P_{2} = i \cdot 2 \pi f \cdot 1100 \cdot 1 \cdot E^{-9}$
+For **H** and **DIV-8 on**, always RF-1H (default for **coil**, not used for E) <br>
+ $P_{1} = i \cdot 2 \pi f \cdot 2200 \cdot 1 \cdot C_1$
+
+ $P_{2} = i \cdot 2 \pi f \cdot 1100 \cdot 1 \cdot C_1$
 
  For **E** and **DIV-1 on** (default for electrodes, not used for H) <br>
 
- - RF1 ("weak") $C=1.0 \cdot E^{-10}$ **< 1500 Ohm** contact resistance, default for *buffer* electrodes
- - RF2 ("strong") $C=1.1 \cdot E^{-9}$ &nbsp; **> 1500 Ohm** contact resistance
+ - RF1 ("strong") $C_2=1.0 \cdot E^{-10}$ **< 5000 Ohm** contact resistance, default for *buffer* electrodes
+ - RF2 ("weak") $C_2=1.1 \cdot E^{-9}$ &nbsp; **> 5000 Ohm** contact resistance
 
-$P_{1} = i \cdot 2 \pi f \cdot (R_{sensor} + 2200) \cdot 1 \cdot E^{-9}$ 
+$P_{1} = i \cdot 2 \pi f \cdot (R_{sensor} + 2200) \cdot 1 \cdot C_1$ 
 
-$P_{2} = i \cdot 2 \pi f \cdot (\frac{R_{sensor}}{2} + 1100) \cdot C$ depending on RF1 or RF2 selection.
+$P_{2} = i \cdot 2 \pi f \cdot (\frac{R_{sensor}}{2} + 1100) \cdot C_2$ depending on RF1 or RF2 selection.
 
 ### ADC
 
+#### For a simple approximation:
+
 Gaussian low-pass filter is applied to the signal:
-$$e^{-\left(\frac{f}{f_c}\right)^{2}}$$
+$$ADC_{Gauss} = e^{-\left(\frac{f}{f_c}\right)^{2}}$$
 
 | sampling rate | cut-off frequency |
 |---------------|-----------------|
@@ -167,6 +180,55 @@ Gaussian low-pass filter will appear as a straight line with a slope of $\frac{-
 With f<sub>c</sub> = 0.38 * f<sub>sampling rate</sub> works perfectly up to 32 kHz and even 64 kHz. At 131 kHz the approximation starts to deviate significantly.
 
 ![Gaussian Linearization <br> 22.4k label is placed at 22.4k² "real world"](../_media/cal/gaussian_linearization.svg)
+
+#### For a precise AD approximation:
+
+The SINC calculation uses the following parameters:
+
+- $f_s = \text{sampling rate} / 1000$: sampling rate in kHz, also known as the output data rate (ODR).
+- $M_{\mathrm{CLK}} = 8388.608$ kHz: master clock frequency.
+- $F_{\mathrm{mod}} = M_{\mathrm{CLK}} / 4$: modulation frequency in kHz for high-resolution mode.
+- $N_{\mathrm{dec}} = F_{\mathrm{mod}} / f_s$: decimation factor, the ratio of modulation frequency to output data rate.
+- $\text{output data rate} = f_s$: output data rate in kHz, rounded to two decimal places in the Excel sheet.
+- $f_{\mathrm{order}} = 5$: order of the AD7771 ADC's sinc filter, typically sinc5 in high-resolution mode.
+- $n_{\mathrm{fixed}} = 16$: number of fixed points used in the filter. The original comment notes that 128 is typical for the AD7771, but the Excel sheet uses 16 and 128 produces a very large decay.
+- $n_{\mathrm{chop}} = 16$: number of chopped points used in the filter, typically 16 for the AD7771 ADC. This parameter does not appear in the SINC expression below.
+- $f$: frequency in Hz in the spectrum
+
+The calibration amplitude is calculated as
+
+$$
+\mathrm{ADC}_{AD} =
+\left|
+\left(
+\frac{1}{\lfloor N_{\mathrm{dec}} \rfloor}
+\frac{\sin\left(\frac{\lfloor N_{\mathrm{dec}} \rfloor \pi f}{1000 F_{\mathrm{mod}}}\right)}
+     {\sin\left(\frac{\pi f}{1000 F_{\mathrm{mod}}}\right)}
+\right)^{f_{\mathrm{order}} - 1}
+\left(
+\frac{1}{n_{\mathrm{fixed}}}
+\frac{\sin\left(\frac{n_{\mathrm{fixed}} \pi f}{1000 F_{\mathrm{mod}}}\right)}
+     {\sin\left(\frac{\pi f}{1000 F_{\mathrm{mod}}}\right)}
+\right)
+\right|
+$$
+
+The resulting complex calibration value has this amplitude and zero phase (so no phase shift)
+
+### Complete
+
+Use the simple *Gauss* for fast approximation or the *AD* (Sinc5) for precise approximation.
+
+$$\begin{aligned}
+cal &= \mathrm{ADC}_{Gauss} \cdot F_{Board}  \\
+\text{or} \\
+cal &= \mathrm{ADC}_{AD} \cdot F_{Board}
+\end{aligned}$$
+
+![Amplitude of the calibration @32 kHz <br> E, 100, 1000, 10000 $\Omega$ contact resistance](../_media/cal/calibration_amplitude_E_100_1000_10000_odr32k.svg)
+
+![Phase of the calibration @32 kHz <br> E, 100, 1000, 10000 $\Omega$ contact resistance](../_media/cal/calibration_phase_E_100_1000_10000_odr32k.svg)
+
 
 ## ADU-07e
 
@@ -235,8 +297,8 @@ tbd.
 <span style="color:red"><b>OLD Calibration Files are normalized by f!</b></span> <br> 
 e.g. the MFSXXX.txt files.<br><br>
 The JSON files are using mV (as the time series data) and are not normalized by f. <br>
-If you normalize the calibration you end up with a *constant* $\frac{200  mV}{nT \cdot Hz}$ and 90° 
-phase below 0.1 Hz for the MFS-06e and $\frac{20  mV}{nT \cdot Hz}$ and 90° for the MFS-07e. <br>
+If you normalize the calibration by frequency you end up with a *constant* $\frac{200 mV}{nT \cdot Hz}$ and 90° 
+phase below 0.1 Hz for the MFS-06e and $\frac{200 mV}{nT \cdot Hz}$ and 90° for the MFS-07e. <br>
 
 The term $P_{1}$ is the cut-off frequency generated by the feedback coil. <br>
 The other terms $P_{2}$, $P_{3}$, $P_{4}$ are result of the pre-amplifier components[^about_p4][^coil_rev]. <br>
@@ -293,12 +355,6 @@ tdb.
 
 ### SHFT-02e
 
-Only a basic approximation of the transfer function is available:
-
-$P_{1} = i \cdot \frac{f}{300,000 Hz}$
-
-$F(f)\,\left[\frac{mV}{nT}\right] = 50 \cdot \frac{1}{1 + P_1}$
-
 **YOU MUST USE THE CALIBRATION FILES FOR THIS SENSOR**
 
 ### SHFT-03e
@@ -312,24 +368,24 @@ Fluxgate magnetometers from Bartington Instruments just need to be scaled.
 ### FGS-02e
 Fluxgate with 75,000 nT range, Geomag-01.
 
-$F(f)\,\left[\frac{mV}{nT}\right] = 7.5 \cdot 10^{-4}$
+$F(f)\,\left[\frac{mV}{nT}\right] = 7.5 \cdot 10^{-1}$
 
 ### FGS-03e
 Fluxgate with 100,000 nT range, Bartington Mag-03.
 
-$F(f)\,\left[\frac{mV}{nT}\right] = 1 \cdot 10^{-4}$
+$F(f)\,\left[\frac{mV}{nT}\right] = 1 \cdot 10^{-1}$
 
 ### FGS-04e
 Fluxgate with 100,000 nT range, Bartington Mag-13 MCL (MC = cylindrical core, L = low noise). <br>
 That is a newer version of the FGS-03e, with a better noise performance. <br>
 
-$F(f)\,\left[\frac{mV}{nT}\right] = 1 \cdot 10^{-4}$
+$F(f)\,\left[\frac{mV}{nT}\right] = 1 \cdot 10^{-1}$
 
 ### FGS-05e
-Fluxgate with 75,000 nT range, Bartington (never sold)<br>
+Fluxgate with 70,000 nT range, Bartington (never sold)<br>
 You may get an out of drift here.
 
-$F(f)\,\left[\frac{mV}{nT}\right] = 1.43 \cdot 10^{-4}$
+$F(f)\,\left[\frac{mV}{nT}\right] = 1.43 \cdot 10^{-1}$
 
 
 [^about_p4]: $P_{4}$ is tuned during calibration; so 23897 (for MFS-06e) is not fixed; however $P_{4}$  

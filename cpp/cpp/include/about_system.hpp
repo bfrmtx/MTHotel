@@ -7,6 +7,17 @@
 #if !defined(_WIN32)
 #include <unistd.h>
 #endif
+#if defined(_MSC_VER)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include <cstdio>
+#ifndef popen
+#define popen _popen
+#define pclose _pclose
+#endif
+#endif
 
 #include <climits>
 #include <cstdint>

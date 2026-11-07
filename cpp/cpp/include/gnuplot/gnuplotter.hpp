@@ -3,6 +3,10 @@
 
 #include <algorithm>
 #include <cstdio>
+#if defined(_MSC_VER) && !defined(popen)
+#define popen _popen
+#define pclose _pclose
+#endif
 #include <filesystem>
 #include <iomanip>
 #include <iostream>

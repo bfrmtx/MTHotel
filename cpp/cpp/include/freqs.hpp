@@ -902,7 +902,7 @@ private:
 /// @brief field_width get the max frequency and the witdth of this double number as string - used for gnuplot
 /// \param fftws
 /// \return 4 for number like 1024
-inline constexpr std::size_t field_width(const std::vector<std::shared_ptr<fftw_freqs>> &fftws) {
+inline std::size_t field_width(const std::vector<std::shared_ptr<fftw_freqs>> &fftws) {
 
   std::vector<double> maxf;
   // rl is always <= wl !

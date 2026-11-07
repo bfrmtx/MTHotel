@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="497.417mm" height="133.703mm"
+ viewBox="0 0 1410 379"
+ xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" baseProfile="tiny">
+<title>Qt SVG Document</title>
+<desc>Generated with Qt</desc>
+<defs>
+</defs>
+<g fill="none" stroke="black" stroke-width="1" fill-rule="evenodd" stroke-linecap="square" stroke-linejoin="bevel" >
+
+<g fill="#ffffff" fill-opacity="1" stroke="none" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<rect x="0" y="0" width="1410" height="379"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#c8c8c8" stroke-opacity="1" stroke-dasharray="1,2" stroke-dashoffset="0" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="79.4739,323 79.4739,15 " />
+<polyline fill="none" vector-effect="none" points="404.987,323 404.987,15 " />
+<polyline fill="none" vector-effect="none" points="730.5,323 730.5,15 " />
+<polyline fill="none" vector-effect="none" points="1056.01,323 1056.01,15 " />
+<polyline fill="none" vector-effect="none" points="1381.53,323 1381.53,15 " />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#c8c8c8" stroke-opacity="1" stroke-dasharray="1,2" stroke-dashoffset="0" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="66,321.298 1394,321.298 " />
+<polyline fill="none" vector-effect="none" points="66,270.082 1394,270.082 " />
+<polyline fill="none" vector-effect="none" points="66,218.865 1394,218.865 " />
+<polyline fill="none" vector-effect="none" points="66,167.649 1394,167.649 " />
+<polyline fill="none" vector-effect="none" points="66,116.433 1394,116.433 " />
+<polyline fill="none" vector-effect="none" points="66,65.2164 1394,65.2164 " />
+<polyline fill="none" vector-effect="none" points="66,14 1394,14 " />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#d23e3e" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="79.4739,14.0045 112.025,14.0056 144.576,14.0071 177.128,14.0089 209.679,14.0112 242.23,14.0141 274.782,14.0177 307.333,14.0223 339.884,14.0281 372.436,14.0354 404.987,14.0445 437.538,14.0561 470.09,14.0706 502.641,14.0888 535.192,14.1118 567.743,14.1408 600.295,14.1773 632.846,14.2232 665.397,14.2809 697.949,14.3537 730.5,14.4453 763.051,14.5606 795.603,14.7057 828.154,14.8884 860.705,15.1185 893.257,15.4081 925.808,15.7727 958.359,16.2316 990.91,16.8094 1023.46,17.5368 1056.01,18.4525 1088.56,19.6051 1121.12,21.056 1153.67,22.8821 1186.22,25.1801 1218.77,28.0715 1251.32,31.7081 1283.87,36.2796 1316.42,42.0212 1348.97,49.2226 1381.53,58.2359 " />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#3ed268" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="79.4739,14.0062 112.025,14.0078 144.576,14.0098 177.128,14.0124 209.679,14.0156 242.23,14.0196 274.782,14.0247 307.333,14.031 339.884,14.0391 372.436,14.0492 404.987,14.062 437.538,14.078 470.09,14.0982 502.641,14.1236 535.192,14.1556 567.743,14.1959 600.295,14.2466 632.846,14.3105 665.397,14.3909 697.949,14.4921 730.5,14.6195 763.051,14.7799 795.603,14.9819 828.154,15.2361 860.705,15.5561 893.257,15.959 925.808,16.4663 958.359,17.1048 990.91,17.9087 1023.46,18.9206 1056.01,20.1943 1088.56,21.7976 1121.12,23.8155 1153.67,26.3546 1186.22,29.5489 1218.77,33.5656 1251.32,38.6133 1283.87,44.9497 1316.42,52.8908 1348.97,62.8171 1381.53,75.1749 " />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#923ed2" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="79.4739,14.0349 112.025,14.0439 144.576,14.0553 177.128,14.0696 209.679,14.0876 242.23,14.1103 274.782,14.1388 307.333,14.1747 339.884,14.22 372.436,14.277 404.987,14.3487 437.538,14.4389 470.09,14.5526 502.641,14.6957 535.192,14.8758 567.743,15.1026 600.295,15.388 632.846,15.7474 665.397,16.1999 697.949,16.7695 730.5,17.4866 763.051,18.3893 795.603,19.5257 828.154,20.9563 860.705,22.7571 893.257,25.024 925.808,27.8772 958.359,31.468 990.91,35.9861 1023.46,41.6694 1056.01,48.8148 1088.56,57.7917 1121.12,69.056 1153.67,83.1638 1186.22,100.781 1218.77,122.681 1251.32,149.715 1283.87,182.743 1316.42,222.489 1348.97,269.324 1381.53,323 " />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="66,323 1395,323 " />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="79.4739,323 79.4739,318 " />
+<polyline fill="none" vector-effect="none" points="404.987,323 404.987,318 " />
+<polyline fill="none" vector-effect="none" points="730.5,323 730.5,318 " />
+<polyline fill="none" vector-effect="none" points="1056.01,323 1056.01,318 " />
+<polyline fill="none" vector-effect="none" points="1381.53,323 1381.53,318 " />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="177.463,323 177.463,321 " />
+<polyline fill="none" vector-effect="none" points="234.783,323 234.783,321 " />
+<polyline fill="none" vector-effect="none" points="275.452,323 275.452,321 " />
+<polyline fill="none" vector-effect="none" points="306.998,323 306.998,321 " />
+<polyline fill="none" vector-effect="none" points="332.772,323 332.772,321 " />
+<polyline fill="none" vector-effect="none" points="354.564,323 354.564,321 " />
+<polyline fill="none" vector-effect="none" points="373.441,323 373.441,321 " />
+<polyline fill="none" vector-effect="none" points="390.092,323 390.092,321 " />
+<polyline fill="none" vector-effect="none" points="502.976,323 502.976,321 " />
+<polyline fill="none" vector-effect="none" points="560.296,323 560.296,321 " />
+<polyline fill="none" vector-effect="none" points="600.965,323 600.965,321 " />
+<polyline fill="none" vector-effect="none" points="632.511,323 632.511,321 " />
+<polyline fill="none" vector-effect="none" points="658.285,323 658.285,321 " />
+<polyline fill="none" vector-effect="none" points="680.077,323 680.077,321 " />
+<polyline fill="none" vector-effect="none" points="698.955,323 698.955,321 " />
+<polyline fill="none" vector-effect="none" points="715.605,323 715.605,321 " />
+<polyline fill="none" vector-effect="none" points="828.489,323 828.489,321 " />
+<polyline fill="none" vector-effect="none" points="885.809,323 885.809,321 " />
+<polyline fill="none" vector-effect="none" points="926.478,323 926.478,321 " />
+<polyline fill="none" vector-effect="none" points="958.024,323 958.024,321 " />
+<polyline fill="none" vector-effect="none" points="983.798,323 983.798,321 " />
+<polyline fill="none" vector-effect="none" points="1005.59,323 1005.59,321 " />
+<polyline fill="none" vector-effect="none" points="1024.47,323 1024.47,321 " />
+<polyline fill="none" vector-effect="none" points="1041.12,323 1041.12,321 " />
+<polyline fill="none" vector-effect="none" points="1154,323 1154,321 " />
+<polyline fill="none" vector-effect="none" points="1211.32,323 1211.32,321 " />
+<polyline fill="none" vector-effect="none" points="1251.99,323 1251.99,321 " />
+<polyline fill="none" vector-effect="none" points="1283.54,323 1283.54,321 " />
+<polyline fill="none" vector-effect="none" points="1309.31,323 1309.31,321 " />
+<polyline fill="none" vector-effect="none" points="1331.1,323 1331.1,321 " />
+<polyline fill="none" vector-effect="none" points="1349.98,323 1349.98,321 " />
+<polyline fill="none" vector-effect="none" points="1366.63,323 1366.63,321 " />
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,75.4739,326)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.5625" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >1</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,397.987,326)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.140625" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >10</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,719.5,326)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.703125" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >100</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,1042.01,326)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.28125" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >1000</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,1363.53,326)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.84375" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >10000</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="688.063" y="359.141" font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+ >Frequency (Hz)</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="66,323 66,14 " />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="66,321.298 71,321.298 " />
+<polyline fill="none" vector-effect="none" points="66,270.082 71,270.082 " />
+<polyline fill="none" vector-effect="none" points="66,218.865 71,218.865 " />
+<polyline fill="none" vector-effect="none" points="66,167.649 71,167.649 " />
+<polyline fill="none" vector-effect="none" points="66,116.433 71,116.433 " />
+<polyline fill="none" vector-effect="none" points="66,65.2164 71,65.2164 " />
+<polyline fill="none" vector-effect="none" points="66,14 71,14 " />
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="66,311.055 68,311.055 " />
+<polyline fill="none" vector-effect="none" points="66,300.812 68,300.812 " />
+<polyline fill="none" vector-effect="none" points="66,290.568 68,290.568 " />
+<polyline fill="none" vector-effect="none" points="66,280.325 68,280.325 " />
+<polyline fill="none" vector-effect="none" points="66,259.838 68,259.838 " />
+<polyline fill="none" vector-effect="none" points="66,249.595 68,249.595 " />
+<polyline fill="none" vector-effect="none" points="66,239.352 68,239.352 " />
+<polyline fill="none" vector-effect="none" points="66,229.109 68,229.109 " />
+<polyline fill="none" vector-effect="none" points="66,208.622 68,208.622 " />
+<polyline fill="none" vector-effect="none" points="66,198.379 68,198.379 " />
+<polyline fill="none" vector-effect="none" points="66,188.136 68,188.136 " />
+<polyline fill="none" vector-effect="none" points="66,177.892 68,177.892 " />
+<polyline fill="none" vector-effect="none" points="66,157.406 68,157.406 " />
+<polyline fill="none" vector-effect="none" points="66,147.163 68,147.163 " />
+<polyline fill="none" vector-effect="none" points="66,136.919 68,136.919 " />
+<polyline fill="none" vector-effect="none" points="66,126.676 68,126.676 " />
+<polyline fill="none" vector-effect="none" points="66,106.189 68,106.189 " />
+<polyline fill="none" vector-effect="none" points="66,95.9462 68,95.9462 " />
+<polyline fill="none" vector-effect="none" points="66,85.7029 68,85.7029 " />
+<polyline fill="none" vector-effect="none" points="66,75.4596 68,75.4596 " />
+<polyline fill="none" vector-effect="none" points="66,54.9731 68,54.9731 " />
+<polyline fill="none" vector-effect="none" points="66,44.7298 68,44.7298 " />
+<polyline fill="none" vector-effect="none" points="66,34.4865 68,34.4865 " />
+<polyline fill="none" vector-effect="none" points="66,24.2433 68,24.2433 " />
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,43,312.798)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.21875" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >-60</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,43,261.582)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.21875" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >-50</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,43,210.365)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.21875" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >-40</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,43,159.149)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.21875" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >-30</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,43,107.933)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.21875" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >-20</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,43,56.7164)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.21875" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >-10</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,53,5.5)"
+font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="0.5625" y="12.8125" font-family="Noto Sans" font-size="12.05" font-weight="500" font-style="normal" 
+ >0</text>
+</g>
+
+<g fill="#000000" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(0,-1,1,0,16,323)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="108.938" y="13.1406" font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+ >Phase (degrees)</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="#ffffff" fill-opacity="1" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<rect x="78" y="232" width="450" height="81"/>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="124" y="249.813" font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+ >ADU-11e / AD7771 + ADB-11e_RF (theoretical, DIV_1)</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#d23e3e" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="85,246 122,246 " />
+</g>
+
+<g fill="none" stroke="#d23e3e" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#d23e3e" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="124" y="274.813" font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+ >ADU-11e / AD7771 + ADB-11e_RF (theoretical, DIV_1)</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#3ed268" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="85,271 122,271 " />
+</g>
+
+<g fill="none" stroke="#3ed268" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#3ed268" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<text fill="#000000" fill-opacity="1" stroke="none" xml:space="preserve" x="124" y="299.813" font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+ >ADU-11e / AD7771 + ADB-11e_RF (theoretical, DIV_1)</text>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#923ed2" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+<polyline fill="none" vector-effect="none" points="85,296 122,296 " />
+</g>
+
+<g fill="none" stroke="#923ed2" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#923ed2" stroke-opacity="1" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+
+<g fill="none" stroke="#000000" stroke-opacity="1" stroke-width="1" stroke-linecap="square" stroke-linejoin="bevel" transform="matrix(1,0,0,1,0,0)"
+font-family="Noto Sans" font-size="12" font-weight="500" font-style="normal" 
+>
+</g>
+</g>
+</svg>

@@ -16,6 +16,10 @@
 #include <sstream>
 #include <string>
 
+#if defined(_MSC_VER) && !defined(timegm)
+#define timegm _mkgmtime
+#endif
+
 /// @brief
 namespace mstr {
 

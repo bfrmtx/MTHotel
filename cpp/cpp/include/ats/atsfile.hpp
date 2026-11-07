@@ -1141,14 +1141,18 @@ public:
       ADU = "ADU-07e";
     if (ADUin == "ADU-08")
       ADU = "ADU-08e";
+    if (ADUin == "ADU-10")
+      ADU = "ADU-10e";
+    if (ADUin == "ADU-11")
+      ADU = "ADU-11e";
     // clear the filter maps
     this->LF_Filters.clear();
     this->HF_Filters.clear();
 
-    if ((ADU == "ADU-07e") || (ADU == "ADU-08e"))
-      this->LF_Filters["LF-RF-1"] = ADU::LF_RF_1; ///< 0x01 ADU07/8 LF-RF-1 filter on LF board with capacitor 22pF
-    if ((ADU == "ADU-07e") || (ADU == "ADU-08e"))
-      this->LF_Filters["LF-RF-2"] = ADU::LF_RF_2; ///< 0x02 ADU07/8 LF-RF-2 filter on LF board with capacitor 122pF
+    if ((ADU == "ADU-07e") || (ADU == "ADU-08e") || (ADU == "ADU-10e") || (ADU == "ADU-11e"))
+      this->LF_Filters["LF-RF-1"] = ADU::LF_RF_1; ///< 0x01 ADU07/8 LF-RF-1 filter on LF board with capacitor 22pF, ADU-10e / ADU-11e; WEAK FILTER, HIGH RESISTANCE
+    if ((ADU == "ADU-07e") || (ADU == "ADU-08e") || (ADU == "ADU-10e") || (ADU == "ADU-11e"))
+      this->LF_Filters["LF-RF-2"] = ADU::LF_RF_2; ///< 0x02 ADU07/8 LF-RF-2 filter on LF board with capacitor 122pF, ADU-10e / ADU-11e; STRONG FILTER, LOW RESISTANCE
     if ((ADU == "ADU-07e"))
       this->LF_Filters["LF-RF-3"] = ADU::LF_RF_3; ///< 0x04 ADU07   LF-RF-3 filter on LF board with capacitor 242pF
     if ((ADU == "ADU-07e"))

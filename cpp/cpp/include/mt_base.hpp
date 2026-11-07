@@ -358,8 +358,8 @@ enum class tns : std::size_t {
 };
 
 enum class ADU : std::uint8_t {
-  LF_RF_1 = 1,    ///< 0x01 ADU07/8 LF-RF-1 filter on LF board with capacitor 22pF
-  LF_RF_2 = 2,    ///< 0x02 ADU07/8 LF-RF-2 filter on LF board with capacitor 122pF
+  LF_RF_1 = 1,    ///< 0x01 ADU07/8/10/11 LF-RF-1 filter on LF board with capacitor 22pF
+  LF_RF_2 = 2,    ///< 0x02 ADU07/8/10/11 LF-RF-2 filter on LF board with capacitor 122pF
   LF_RF_3 = 4,    ///< 0x04 ADU07   LF-RF-3 filter on LF board with capacitor 242pF
   LF_RF_4 = 8,    ///< 0x08 ADU07   LF-RF-4 filter on LF board with capacitor 342pF
   LF_LP_4Hz = 16, ///< 0x10 ADU07/8 LF-LP-4Hz filter on LF board with 4 Hz Lowpass characteristic
@@ -387,6 +387,7 @@ enum class ADU : std::uint8_t {
   gain_1_32 = 32,
   gain_1_64 = 64,
 
+  // gain for internal ADC (stage 2), ADU-11e has NO gain_stage_1 !
   gain_2_1 = 1,
   gain_2_4 = 4,
   gain_2_8 = 8,
@@ -459,6 +460,17 @@ inline void xset_filter(const std::string &system, const std::string &board_and_
       else if (filter == "div-8" || filter == "div_8")
         input_div = ADU::div_8;
     }
+  } else if (system == "ADU-11e") {
+    for (const auto &filter : filters) {
+      if (filter == "LF-RF-1")
+        radio_filter = ADU::LF_RF_1;
+      else if (filter == "LF-RF-2")
+        radio_filter = ADU::LF_RF_2;
+      else if (filter == "div-1" || filter == "div_1")
+        input_div = ADU::div_1;
+      else if (filter == "div-8" || filter == "div_8")
+        input_div = ADU::div_8;
+    }
   }
 }
 
@@ -485,7 +497,7 @@ inline std::vector<std::string> survey_sites_stations(const std::filesystem::pat
   for (const auto &entry : std::filesystem::directory_iterator(svd)) {
     // std::cout << entry.path() << std::endl;
     if (std::filesystem::is_directory(entry)) {
-      names.emplace_back(entry.path().stem());
+      names.emplace_back(entry.path().stem().string());
     }
   }
 

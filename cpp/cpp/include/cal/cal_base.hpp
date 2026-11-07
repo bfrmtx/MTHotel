@@ -1,14 +1,18 @@
 #ifndef CAL_BASE_H
 #define CAL_BASE_H
 
+#include <algorithm>
 #include <climits>
 #include <cmath>
 #include <complex>
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <list>
 #include <memory>
+#include <numbers>
+#include <ostream>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -22,11 +26,37 @@
 //
 #include "cal_synthetic.hpp"
 #include "freqs.hpp"
+
 #include "json.hpp"
 #include "mt_base.hpp"
 #include "strings_etc.hpp"
 #include "tinyxmlwriter.h"
 #include "vector_math.hpp"
+
+struct cal_statistics {
+  double frequency;
+  double mean_amplitude;
+  double mean_phase; ///< Degrees.
+  double amplitude_standard_deviation;
+  double phase_standard_deviation; ///< Degrees.
+  ChopperStatus chopper;
+
+  friend std::ostream &operator<<(std::ostream &stream, const cal_statistics &value) {
+    return stream << "frequency=" << value.frequency << ", mean_amplitude=" << value.mean_amplitude
+                  << ", mean_phase=" << value.mean_phase << " deg"
+                  << ", amplitude_standard_deviation=" << value.amplitude_standard_deviation
+                  << ", phase_standard_deviation=" << value.phase_standard_deviation << " deg"
+                  << ", chopper=" << (value.chopper == ChopperStatus::on ? "on" : "off");
+  }
+};
+
+/// @brief Represents a single frequency bin of calibration data, always new format
+struct cal_frequency_bin_data_ {
+  double frequency = 0.0; ///< The frequency value in Hz.
+  double amplitude = 0.0; ///< Amplitude in mV/nT.
+  double phase = 0.0;     ///< Phase in degrees.
+  ChopperStatus chopper;  ///< The status of the chopper. off is same as unknown.
+};
 
 /// @class calibration
 /// @brief Represents a calibration object for a sensor. The class forces units in mV/nT, Hz, and degrees - not normalized by f!
@@ -44,11 +74,11 @@ public:
   std::string Operator;                       ///< The operator who made the calibration, we us uppercase because operator is a keyword in C++.
   std::vector<double> f;                      ///< The frequency values in Hz. That is the driver of this class. ASCENDING ORDER IS REQUIRED.
   std::vector<double> a;                      ///< The amplitude values in mV/nT. That is the driver of this class.
-  std::vector<double> p;                      ///< The phase values ind degrees. That is the driver of this class.
+  std::vector<double> p;                      ///< The phase values ind degrees (not radians). That is the driver of this class.
   std::string board;                          ///< The name of the ADU board
   std::string system;                         ///< The name of the ADU system.
   double R = 0.0;                             ///< The resistance value of the ADU board.
-  double C = 0.0;                             ///< The capacitance value of the ADU board.
+  double C = 0.0;                             ///< The capacitance value in nF (nano Farads) of ANY board; C_1 and C_2 are specific to the ADU-11e board, internally set
   double sampling_rate = 0.0;                 ///< The sampling rate of the ADU board.
   std::filesystem::path file_path_in;         ///< The file path of the calibration data. saved after reading from file.
   std::filesystem::path file_path_out;        ///< The file path where the calibration data will be saved.
@@ -58,7 +88,7 @@ public:
   // avoid unnecessary multiplication/division by small numbers
   double phase_zero = 0.01;              ///< The phase assumed to be zero in degrees.
   double amplitude_one_deviation = 0.01; ///< The amplitude assumed to be one if it deviates by this amount from 1.
-  double DIV = 1.0;                      ///< The division factor for for input; can be DIV_1 (1) or DIV_8 (8).
+  ADU input_div = ADU::off;              ///< The division factor for for input; can be div_1 (1) or div_8 (8).
 
   /// @brief Default constructor. Creates an empty calibration object.
   calibration() {
@@ -96,7 +126,14 @@ public:
     if (div != 1 && div != 8) {
       throw std::runtime_error("Invalid division factor. Must be 1 or 8.");
     }
-    this->DIV = double(div);
+    this->input_div = (div == 1) ? ADU::div_1 : ADU::div_8;
+  }
+
+  void set_input_div(const ADU &input_div) {
+    if (input_div != ADU::div_1 && input_div != ADU::div_8) {
+      throw std::runtime_error("Invalid input division factor. Must be div_1 or div_8.");
+    }
+    this->input_div = input_div;
   }
 
   /// @brief Multiplies amplitudes and adds phases in degrees, without phase wrapping.
@@ -164,11 +201,20 @@ public:
     this->sensor.clear();
   }
 
+  /// @brief Sets the item name, which can be either a system or sensor. this is the more general method compared to system or sensor or board specific setters.
+  /// @param item The name of the item.
+  /// @throws std::runtime_error if the item name is empty.
   void set_item(const std::string &item) {
     auto trimmed_item = mstr::trim(item);
-    if (trimmed_item.contains("ADU"))
-      this->set_system(trimmed_item);
-    else
+    if (trimmed_item.empty()) {
+      throw std::runtime_error("Item name cannot be empty");
+    }
+    if (trimmed_item.contains("ADU-11e"))
+      this->set_system(trimmed_item); // shall integrate AD7771-complete AND ADB-11e_RF
+    else if (trimmed_item.contains("AD7771-complete") || trimmed_item.contains("Gauss") || trimmed_item.contains("ADB-11e_RF") || trimmed_item.contains("RC-AD771") || trimmed_item.contains("Sinc5-AD7771")) {
+      this->set_system("ADU-11e");
+      this->set_board(trimmed_item);
+    } else
       this->set_sensor(trimmed_item);
   }
   /// @brief Gets the system name.
@@ -219,7 +265,7 @@ public:
   }
 
   /// @brief Sets the capacitance value of the ADU board. For coils does not matter.
-  /// @param C The capacitance value in farads. Must be non-negative.
+  /// @param C The capacitance value in nano farads. Must be non-negative.
   void set_capacitance(const double &C) {
     if (C < 0.0) {
       throw std::invalid_argument("Capacitance cannot be negative");
@@ -227,7 +273,7 @@ public:
     this->C = C;
   }
   /// @brief Gets the capacitance value of the ADU board. For coils does not matter.
-  /// @return The capacitance value in farads.
+  /// @return The capacitance value in nano farads.
   double get_capacitance() const {
     return this->C;
   }
@@ -257,11 +303,31 @@ public:
       return "UNKNOWN";
     }
   }
+  int get_chopper_status_int() const {
+    return static_cast<int>(this->chopper);
+  }
 
   /// @brief Checks if the chopper is on.
   /// @return True if the chopper is on, false otherwise.
   bool is_chopper_on() const {
     return this->chopper == ChopperStatus::on;
+  }
+
+  /// @brief Gets the frequency bin data of the calibration object.
+  /// @return Frequency, amplitude, phase in degrees, and chopper status for each bin.
+  std::vector<cal_frequency_bin_data_> get_bins() const {
+    if (this->f.size() != this->a.size() || this->f.size() != this->p.size()) {
+      throw std::runtime_error("Calibration frequency, amplitude, and phase vectors must have equal sizes");
+    }
+
+    std::vector<cal_frequency_bin_data_> bins(this->f.size());
+    for (size_t i = 0; i < this->f.size(); ++i) {
+      bins[i].frequency = this->f[i];
+      bins[i].amplitude = this->a[i];
+      bins[i].phase = this->p[i];
+      bins[i].chopper = this->chopper;
+    }
+    return bins;
   }
 
   /// @brief Gets the frequency vector of the calibration data.
@@ -331,6 +397,8 @@ public:
     size_t i = 1;
     while (i < this->f.size()) {
       if (this->f[i] < this->f[i - 1]) {
+        std::cerr << "Error: calibration frequencies are not strictly increasing at index " << i << " for " << this->get_sensor_and_serial() << " (chopper " << this->get_chopper_status() << " " << f[i - 1] << " <-> " << f[i]
+                  << ") ->" << std::filesystem::absolute(source) << std::endl;
         throw std::runtime_error("calibration frequencies are not increasing ->" + std::filesystem::absolute(source).string());
       }
       if (this->f[i] != this->f[i - 1]) {
@@ -984,11 +1052,11 @@ public:
       this->Operator = std::string(head["sensor_calibration"]["Operator"]);
 
     if (head["sensor_calibration"].contains("f"))
-      this->f = std::vector<double>(head["sensor_calibration"]["f"]);
+      this->f = head["sensor_calibration"]["f"].get<std::vector<double>>();
     if (head["sensor_calibration"].contains("a"))
-      this->a = std::vector<double>(head["sensor_calibration"]["a"]);
+      this->a = head["sensor_calibration"]["a"].get<std::vector<double>>();
     if (head["sensor_calibration"].contains("p"))
-      this->p = std::vector<double>(head["sensor_calibration"]["p"]);
+      this->p = head["sensor_calibration"]["p"].get<std::vector<double>>();
 
     if ((this->f.size() != this->a.size()) || (this->f.size() != this->p.size())) {
       this->clear();
@@ -1400,7 +1468,7 @@ public:
     } else if ((this->sensor == "FGS-02")) {
       trf = gen_trf_fgs02(this->f_theo);
       bvec::cplx2ap(trf, this->a_theo, this->p_theo, true);
-    } else if ((this->sensor == "FGS-03e")) {
+    } else if ((this->sensor == "FGS-03e" || this->sensor == "FGS-03")) {
       trf = gen_trf_fgs03e(this->f_theo);
       bvec::cplx2ap(trf, this->a_theo, this->p_theo, true);
     } else if ((this->sensor == "FGS-04e")) {
@@ -1409,9 +1477,9 @@ public:
     } else if ((this->sensor == "FGS-05e")) {
       trf = gen_trf_fgs05e(this->f_theo);
       bvec::cplx2ap(trf, this->a_theo, this->p_theo, true);
-    } else if ((this->sensor == "SHFT-02e") || (this->sensor == "SHFT-02")) {
-      trf = gen_trf_shft02e(this->f_theo);
-      bvec::cplx2ap(trf, this->a_theo, this->p_theo, true);
+      // } else if ((this->sensor == "SHFT-02e") || (this->sensor == "SHFT-02")) {
+      //   trf = gen_trf_shft02e(this->f_theo);
+      //   bvec::cplx2ap(trf, this->a_theo, this->p_theo, true);
     } else if (no_error) { // if no_error is true, return an empty transfer function instead of throwing an error, needed for synthetic calibration or nested calls
       trf.clear();
       return trf;
@@ -1423,7 +1491,7 @@ public:
     return trf;
   }
 
-  // inline std::vector<std::complex<double>> gen_trf_ad_7771_lf(const std::vector<double> &freqs, const double &sampling_rate, const double &resistance, const double &capacity) {
+  // inline std::vector<std::complex<double>> gen_trf_ad_7771_lp(const std::vector<double> &freqs, const double &sampling_rate, const double &resistance, const double &capacity) {
   std::vector<std::complex<double>> gen_cal_board(const std::vector<double> &f_in) {
     if (!f_in.size()) {
       this->f_theo = this->f;
@@ -1431,9 +1499,33 @@ public:
       this->f_theo = f_in;
     }
     std::vector<std::complex<double>> trf;
-    if (this->system == "ADU-11e") {
-      const double capacitance_nF = this->C * 1.0e9;
-      trf = gen_trf_ad_7771_lf(f_theo, this->sampling_rate, this->R, capacitance_nF); // only ADC up to now
+    if (this->system == "ADU-11e" && this->board.empty()) {
+      // no specific board selected, take the sinc5 ONLY
+      trf = gen_trf_ad_7771_lp(f_theo, this->sampling_rate, this->R, this->C); // only ADC up to now
+      std::vector<std::complex<double>> trf2;
+      trf2 = gen_trf_adb_11e(f_theo, this->input_div, this->R);
+      // multiply the two transfer functions element-wise
+      if (trf.size() != trf2.size()) {
+        throw std::runtime_error("Board transfer functions have different sizes");
+      }
+      std::transform(trf.begin(), trf.end(), trf2.begin(), trf.begin(), std::multiplies<>{});
+      this->board = "AD7771 + ADB-11e_RF";
+    } else if (this->board == "Gauss" && this->system == "ADU-11e") {
+      trf = gen_gauss_lp(f_theo, this->sampling_rate, this->R, this->C);
+    } else if (this->board == "AD7771-complete" && this->system == "ADU-11e") {
+      // ignore bool sinc5_only = false, rc_only = false uses a demo RC filter
+      trf = gen_trf_ad_7771_lp(f_theo, this->sampling_rate, this->R, this->C, false, false);
+    } else if (this->board == "RC-AD771" && this->system == "ADU-11e") {
+      // jump to RC-only transfer function for AD7771 in low-power mode only sinc5 false, rc_only true
+      trf = gen_trf_ad_7771_lp(f_theo, this->sampling_rate, this->R, this->C, false, true);
+    } else if (this->board == "Sinc5-AD7771" && this->system == "ADU-11e") {
+      // jump to Sinc5-only transfer function for AD7771 in low-power mode, only sinc5 true, rc_only false
+      trf = gen_trf_ad_7771_lp(f_theo, this->sampling_rate, this->R, this->C, true, false);
+    } else if (this->board == "ADB-11e_RF" && this->system == "ADU-11e") {
+      // radio filter for ADB-11e board, finds its own capacitors by: DIV AND resistance
+      trf = gen_trf_adb_11e(f_theo, this->input_div, this->R);
+    } else {
+      throw std::runtime_error("Unknown board or system configuration, system: " + this->system + ", board: " + this->board);
     }
     return trf;
   }
@@ -1643,6 +1735,7 @@ public:
     f = this->f;
     cal.resize(this->a.size());
     for (size_t i = 0; i < this->a.size(); ++i) {
+      // convert phase from degrees to radians
       cal[i] = std::polar(this->a[i], this->p[i] * M_PI / 180.0);
     }
     return f.size();

@@ -2,8 +2,8 @@
   "version": 9,
   "configurePresets": [
     {
-      "name": "vscode",
-      "displayName": "mthotel",
+      "name": "configure_mthotel",
+      "displayName": "configure_mthotel",
       "description": "Sets Ninja generator, build and install directory",
       "generator": "Ninja",
       "binaryDir": "$env{HOME}/build/mthotel/${presetName}",
@@ -11,22 +11,18 @@
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_INSTALL_PREFIX": "/usr/local/mthotel",
         "CMAKE_CXX_STANDARD": "23",
-        "CMAKE_CXX_COMPILER": "clang++"
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_QT_PROJECT": "ON"
       }
     }
   ],
   "buildPresets": [
     {
-      "name": "vscodeInstall",
-      "displayName": "mthotelInst",
-      "description": "Build all targets",
-      "configurePreset": "vscode"
-    },
-    {
-      "name": "install",
-      "displayName": "Build && Install (/usr/local/mthotel)",
+      "name": "install_mthotel",
+      "displayName": "Build and Install (/usr/local/mthotel)",
       "description": "Build all targets and install into CMAKE_INSTALL_PREFIX (/usr/local/mthotel)",
-      "configurePreset": "vscode",
+      "configurePreset": "configure_mthotel",
       "targets": [
         "install"
       ]

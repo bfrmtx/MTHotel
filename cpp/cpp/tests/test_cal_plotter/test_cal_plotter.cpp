@@ -100,6 +100,8 @@ struct Controls {
     require(amplitude->xAxis->scaleType() == QCPAxis::stLogarithmic &&
                 phase->xAxis->scaleType() == QCPAxis::stLogarithmic && phase->yAxis->scaleType() == QCPAxis::stLinear,
             "frequency/phase scale changed");
+    require(phase->yAxis->range().lower <= 0.0 && phase->yAxis->range().upper >= 0.0,
+            "phase range does not include 0 degrees");
     if (system) {
       require(near(amplitude->yAxis->range().lower, 0.0) && near(amplitude->yAxis->range().upper, 1.0),
               "system amplitude range is not 0 to 1");
@@ -255,23 +257,24 @@ void test_exports() {
   system.units_phase = "degrees";
   json->trigger();
   csv->trigger();
-  const QString systemJson = home.filePath("ADU-11e_0000_chopper_off.json");
+  const QString systemJson = home.filePath("ADU-11e_0000.json");
   check_export(systemJson, system, true);
-  check_export(home.filePath("ADU-11e_0000_chopper_off.csv"), system, false);
+  check_export(home.filePath("ADU-11e_0000.csv"), system, false);
   ui.checkMode(true, 1);
   check_samples(ui, 0, system.f, system.a, system.p);
   json->trigger();
-  check_export(home.filePath("ADU-11e_0000_chopper_off_2.json"), system, true);
+  check_export(home.filePath("ADU-11e_0000_2.json"), system, true);
 
   calibration invalidSensor = sensor;
   invalidSensor.set_sensor(std::string(300, 'x'));
   const QString invalid = write_fixture(directory, "sensor_124.json",
                                         QByteArray::fromStdString(invalidSensor.toJson_embedd().dump()));
   window.loadFiles({invalid, fixture});
+  ui.checkMode(false, 1);
   json->trigger();
-  require(window.statusBar()->currentMessage().contains("Exported 1 of 2") &&
-              window.statusBar()->currentMessage().contains("Could not export"),
-          "partial export failure was hidden or stopped other calibrations");
+  require(window.statusBar()->currentMessage().contains("Exported 1 of 1") &&
+              !window.statusBar()->currentMessage().contains("Could not export"),
+          "a different calibration group was not replaced before export");
   check_export(home.filePath("MFS-06e_0123_chopper_on_4.json"), sensor, true);
 }
 
@@ -281,7 +284,9 @@ QByteArray xml_fixture(const bool includeOff = true, const bool descendingLast =
     xml += QString("<channel id=\"%1\"><calibration><calibrated_item>"
                    "<ci>MFS-06e</ci><ci_serial_number>%2</ci_serial_number>"
                    "<ci_date>2026-10-18</ci_date><ci_time>12:34:56</ci_time>"
-                   "</calibrated_item>").arg(channel).arg(111 + channel);
+                   "</calibrated_item>")
+               .arg(channel)
+               .arg(111 + channel);
     for (const bool on : {true, false}) {
       if (!on && !includeOff)
         continue;
@@ -291,7 +296,10 @@ QByteArray xml_fixture(const bool includeOff = true, const bool descendingLast =
         const double phase = (on ? 1 : -1) * (channel + 1) * (point + 1) * 10.0;
         xml += QString("<caldata chopper=\"%1\"><c1 unit=\"Hz\">%2</c1>"
                        "<c2 unit=\"V/(nT*Hz)\">%3</c2><c3 unit=\"deg\">%4</c3></caldata>")
-                   .arg(on ? "on" : "off").arg(frequency).arg(amplitude).arg(phase);
+                   .arg(on ? "on" : "off")
+                   .arg(frequency)
+                   .arg(amplitude)
+                   .arg(phase);
       }
     }
     xml += "</calibration></channel>";
@@ -338,23 +346,23 @@ void test_file_imports(const QString &sample) {
     check_samples(ui, 1, {1.0, 10.0}, {4.0, 50.0}, {-10.0, -20.0});
     require(ui.amplitude->graph(1)->name().contains("chopper off"), "TXT ignored selected chopper state");
     window.loadFiles({uppercaseJson});
-    ui.checkMode(false, 3);
+    ui.checkMode(false, 1);
     calibration expected;
     expected.read_file(std::filesystem::path(sample.toStdString()));
     require(expected.is_chopper_on(), "JSON test fixture must be chopper on");
-    check_samples(ui, 2, expected.f, expected.a, expected.p);
+    check_samples(ui, 0, expected.f, expected.a, expected.p);
 
     QCPGraph *original = ui.amplitude->graph(0);
     window.loadFiles({onOnlyTxt});
-    require(ui.amplitude->graphCount() == 3 && ui.amplitude->graph(0) == original &&
+    require(ui.amplitude->graphCount() == 1 && ui.amplitude->graph(0) == original &&
                 window.statusBar()->currentMessage().contains("chopper off"),
             "missing TXT chopper state changed plots or hid its error");
     window.loadFiles({unsupported, txt});
-    ui.checkMode(false, 4);
+    ui.checkMode(false, 1);
     require(window.statusBar()->currentMessage().contains("Unsupported file extension"),
             "a successful import hid another file's error");
     window.loadFiles({directory.filePath("missing.xml")});
-    ui.checkMode(false, 4);
+    ui.checkMode(false, 1);
     require(window.statusBar()->currentMessage().contains("does not exist"), "missing file error was hidden");
   }
 
@@ -396,7 +404,7 @@ void test_file_imports(const QString &sample) {
     Controls ui(window);
     ui.chopper->click();
     window.loadFiles({uppercaseJson, txt, xml});
-    ui.checkMode(false, 5);
+    ui.checkMode(false, 4);
     require(window.statusBar()->currentMessage().contains("Loaded 3 calibration file(s)"),
             "mixed JSON/TXT/XML batch did not load all files");
   }
@@ -445,14 +453,32 @@ void test_generation_and_modes(const QString &sample) {
   ui.checkMode(true, 1);
   require(ui.amplitude->graph(0)->name().contains("ADU-11e"), "system did not replace the sensor tree entry");
   grid.gen_freqs(1.0, 10000.0);
-  check_transfer(ui, 0, grid.f, gen_trf_ad_7771_lf(grid.f, 32768.0, 1000.0, 0.1));
+  check_transfer(ui, 0, grid.f, gen_trf_ad_7771_lp(grid.f, 32768.0, 1000.0, 0.1));
 
   ui.resistance->setValue(5000.0);
   ui.capacitance->setValue(2.5);
   ui.odr->setValue(16384.0);
   ui.run();
   ui.checkMode(true, 1);
-  check_transfer(ui, 0, grid.f, gen_trf_ad_7771_lf(grid.f, 16384.0, 5000.0, 2.5));
+  check_transfer(ui, 0, grid.f, gen_trf_ad_7771_lp(grid.f, 16384.0, 5000.0, 2.5));
+
+  ui.item->setCurrentText("ADB-11e_RF");
+  ui.run();
+  ui.checkMode(true, 1);
+  check_transfer(ui, 0, grid.f, gen_trf_adb_11e(grid.f, ADU::div_8, 5000.0));
+
+  ui.division->click();
+  ui.run();
+  ui.checkMode(true, 2);
+  check_transfer(ui, 1, grid.f, gen_trf_adb_11e(grid.f, ADU::div_1, 5000.0));
+
+  ui.chopper->click();
+  ui.run();
+  ui.checkMode(true, 3);
+  require(ui.amplitude->graph(1)->name().contains("ADU-11e / ADB-11e_RF") &&
+              ui.amplitude->graph(2)->name().contains("ADU-11e / ADB-11e_RF") &&
+              !ui.amplitude->graph(2)->name().contains("chopper"),
+          "board label did not include its name or retained chopper state");
 
   ui.item->setCurrentText("MFS-06e");
   ui.run();
@@ -466,7 +492,7 @@ void test_generation_and_modes(const QString &sample) {
   ui.run();
   ui.checkMode(true, 1);
   grid.gen_freqs(0.000001, 0.001);
-  check_transfer(ui, 0, grid.f, gen_trf_ad_7771_lf(grid.f, 16384.0, 5000.0, 2.5));
+  check_transfer(ui, 0, grid.f, gen_trf_ad_7771_lp(grid.f, 16384.0, 5000.0, 2.5));
   window.loadFiles({sample});
   ui.checkMode(false, 1);
   calibration loaded;

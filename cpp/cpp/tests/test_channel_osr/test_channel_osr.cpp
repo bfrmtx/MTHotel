@@ -197,6 +197,7 @@ void test_ats_conversion(const std::filesystem::path &directory, const std::stri
   std::copy_n("MFS06e", 6, header.sensor_type);
   std::copy(system.begin(), system.end(), header.SystemType);
   std::copy(board.begin(), board.end(), header.ADB_board_type);
+  header.LF_filters[0] = static_cast<char>(ADU::LF_RF_1);
   std::copy_n("missing.xml", 11, header.comments.XmlHeader);
   const auto path = directory / "input.ats";
   {
@@ -211,7 +212,7 @@ void test_ats_conversion(const std::filesystem::path &directory, const std::stri
   const bool is_adu11 = system == "ADU11" || system == "ADU11e";
   const std::string board_prefix = is_adu11 ? "" : "ADB-" + board + ",";
   require(ats.atsheader["SystemType"] == (is_adu11 ? "ADU-11e" : "ADU-08e"), "ATS system name was not normalized");
-  require(ats.get_ats_filter("ADB-") == board_prefix + "div-1,gain_1_1,gain_2_1", "ATS board token or separators mismatch");
+  require(ats.get_ats_filter("ADB-") == board_prefix + "LF-RF-1,div-1,gain_1_1,gain_2_1", "ATS board token or separators mismatch");
   ats.atsheader["LF_filters"] = "LF-RF-1";
   ats.atsheader["HF_filters"] = "HF-HP-1Hz";
   ats.atsheader["InputDivOn"] = 1;
@@ -226,7 +227,7 @@ void test_ats_conversion(const std::filesystem::path &directory, const std::stri
   data_conversion.convert_data();
   const auto head = read_json(json_path);
   require(!head.contains("osr") && head["filter"].get<std::string>().ends_with(",osr_4096"), "converted JSON did not use filter-only OSR");
-  require(head["filter"] == board_prefix + "div-1,gain_1_1,gain_2_1,osr_4096", "converted JSON board token mismatch");
+  require(head["filter"] == board_prefix + "LF-RF-1,div-1,gain_1_1,gain_2_1,osr_4096", "converted JSON filter mismatch");
   channel loaded(json_path);
   require(loaded.get_osr() == 4096.0 && loaded.samples() == 2, "converted ATSS did not reload");
   require(loaded.read_all_at_once() == std::vector<double>({1.0, 2.0}), "ATS data conversion changed");

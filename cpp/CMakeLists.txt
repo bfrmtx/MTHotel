@@ -122,9 +122,11 @@ IF(WIN32)
         # my vulkan
         # /arch:AVX2 is supported by Intel and AMD processors that support AVX2 instructions.
         # It is supported by MSVC on Windows for both Intel and AMD CPUs with AVX2.
-        add_compile_options(/arch:AVX2 /std:c++latest)
+        add_compile_options(/arch:AVX2 /std:c++latest /wd4267)
         # Force static build for all libraries
         set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build static libraries" FORCE)
+        # SHARED targets on Windows need exported symbols to produce an import library (.lib)
+        set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
         # Windows does not natively support pthreads; use -pthread only on POSIX systems.
         # For MSVC, threading is handled by the runtime, so you do not need to add -pthread.
         # If you need POSIX threads on Windows, you would need to use a library like pthreads-w32, but that's uncommon.
@@ -187,7 +189,7 @@ if(BUILD_QT_PROJECT)
     add_definitions(-DUSE_QT)
     ################################## Always needed #########################
     find_package(Qt6
-        REQUIRED COMPONENTS Core Gui Widgets Sql Network Xml
+        REQUIRED COMPONENTS Core Gui Widgets Sql Network Svg Xml
         OPTIONAL_COMPONENTS PrintSupport
     )
     message(STATUS "Qt6 found: ${Qt6Core_VERSION}")

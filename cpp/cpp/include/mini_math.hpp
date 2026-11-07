@@ -1,8 +1,14 @@
 #ifndef MINI_MATH_HPP
 #define MINI_MATH_HPP
 
+#include <algorithm> // Required for std::max
 #include <cmath>
+#include <complex>
+#include <concepts>
+#include <iostream>
+#include <limits>
 #include <list>
+#include <numeric>
 #include <utility>
 #include <vector>
 
@@ -167,6 +173,71 @@ void running_average(const std::vector<double> &in_f, const std::vector<double> 
     }
     f_out.push_back(in_f[i]);
     out_data.push_back(sum / count);
+  }
+}
+
+/// @brief Check if two floating-point numbers are equal within a relative tolerance
+/// @tparam T Floating-point type
+/// @param a First number
+/// @param b Second number
+/// @param epsilon Relative tolerance (default: machine epsilon), if you want a different tolerance, use a different value for epsilon, like 1e-3 for example, for same frequency with rounding errors from txt or sql database
+/// @return True if the numbers are equal within the relative tolerance, false otherwise
+template <std::floating_point T>
+bool are_equal_relative(T a, T b, T epsilon = std::numeric_limits<T>::epsilon()) {
+  // 1. Handle exact matches or cases near zero
+  if (a == b)
+    return true;
+
+  T diff = std::abs(a - b);
+
+  // 2. Scale the epsilon by the larger of the two magnitudes
+  return diff <= (epsilon * std::max(std::abs(a), std::abs(b)));
+}
+
+template <std::floating_point T>
+std::pair<T, T> calc_standard_deviation(const std::vector<T> &data) {
+  if (data.empty()) {
+    throw std::runtime_error("Cannot calculate standard deviation of empty data");
+  }
+  // if is NOT complex, we can calculate standard deviation as usual
+
+  T mean = std::accumulate(data.begin(), data.end(), T(0)) / static_cast<T>(data.size());
+  T sum_sq_diff = 0;
+  for (const auto &val : data) {
+    T diff = val - mean;
+    sum_sq_diff += diff * diff;
+  }
+  return {mean, std::sqrt(sum_sq_diff / static_cast<T>(data.size()))};
+}
+
+template <std::floating_point T>
+std::pair<std::complex<T>, T> calc_standard_deviation(const std::vector<std::complex<T>> &data) {
+  if (data.empty()) {
+    throw std::runtime_error("Cannot calculate standard deviation of empty data");
+  }
+
+  const auto count = static_cast<T>(data.size());
+  const auto mean = std::accumulate(data.begin(), data.end(), std::complex<T>{}) / count;
+  T sum_squared_magnitudes = 0;
+  for (const auto &value : data) {
+    // norm is the squared magnitude of the complex number, a² + b² for a + bi, a real number.
+    sum_squared_magnitudes += std::norm(value - mean);
+  }
+  return {mean, std::sqrt(sum_squared_magnitudes / count)};
+}
+
+template <std::floating_point T>
+T calc_median(const std::vector<T> &data) {
+  if (data.empty()) {
+    throw std::runtime_error("Cannot calculate median of empty data");
+  }
+  std::vector<T> sorted_data(data);
+  std::sort(sorted_data.begin(), sorted_data.end());
+  size_t n = sorted_data.size();
+  if (n % 2 == 0) {
+    return (sorted_data[n / 2 - 1] + sorted_data[n / 2]) / static_cast<T>(2);
+  } else {
+    return sorted_data[n / 2];
   }
 }
 

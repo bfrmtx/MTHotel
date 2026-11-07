@@ -19,7 +19,7 @@
 #include <vector>
 
 #include "about_system.hpp"
-#include "cal_get_sql.hpp"
+#include "get_set_master_sql.hpp"
 #include "channel_collector.hpp"
 #include "gnuplotter.hpp"
 #include "merge_abs_spectra.hpp"

@@ -33,6 +33,7 @@ private:
 
   bool loadFile(const QString &fileName, QString &error);
   void exportCalibrations(ExportFormat format);
+  void exportPlotsAsSvg();
   void generateCalibration();
   void appendCalibration(calibration source);
   bool isSystemMode() const;
