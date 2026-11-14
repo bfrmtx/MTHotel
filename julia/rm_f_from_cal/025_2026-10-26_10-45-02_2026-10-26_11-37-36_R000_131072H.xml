@@ -1,0 +1,1410 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<measurement>
+    <recording>
+        <start_time>10:45:02</start_time>
+        <stop_time>11:37:36</stop_time>
+        <start_date>2026-10-26</start_date>
+        <stop_date>2026-10-26</stop_date>
+        <target_directory>/mtdata/data</target_directory>
+        <CyclicEvent>0</CyclicEvent>
+        <Cycle>60</Cycle>
+        <Granularity>seconds</Granularity>
+        <input GMS="11" Type="1" Name="ADU-11e">
+            <Hardware GMS="11" Type="1" Name="ADU-11e">
+                <global_config>
+                    <meas_channels>2</meas_channels>
+                    <sample_freq>131072</sample_freq>
+                    <buffer>1048576</buffer>
+                    <start_stop_mode/>
+                    <calon>0</calon>
+                    <atton>0</atton>
+                    <calref>0</calref>
+                    <calint>0</calint>
+                    <calfreq>1</calfreq>
+                    <short_circuit>0</short_circuit>
+                    <decimation>0</decimation>
+                    <flush_fill>64</flush_fill>
+                    <ovl_fill>1024</ovl_fill>
+                    <start_stop_fill>512</start_stop_fill>
+                </global_config>
+                <channel_config>
+                    <channel id="0">
+                        <gain_stage1>1</gain_stage1>
+                        <gain_stage2>1</gain_stage2>
+                        <ext_gain>1</ext_gain>
+                        <filter_type>LF_RF_2</filter_type>
+                        <hchopper>0</hchopper>
+                        <echopper>0</echopper>
+                        <dac_val>0</dac_val>
+                        <dac_on>0</dac_on>
+                        <input>0</input>
+                        <input_divider>0</input_divider>
+                    </channel>
+                    <channel id="1">
+                        <gain_stage1>1</gain_stage1>
+                        <gain_stage2>1</gain_stage2>
+                        <ext_gain>1</ext_gain>
+                        <filter_type>LF_RF_1</filter_type>
+                        <hchopper>0</hchopper>
+                        <echopper>0</echopper>
+                        <dac_val>0</dac_val>
+                        <dac_on>0</dac_on>
+                        <input>0</input>
+                        <input_divider>0</input_divider>
+                    </channel>
+                </channel_config>
+            </Hardware>
+            <TXM22Hardware GMS="7" Type="20" Name="TXM-22">
+                <Waveform>
+                    <Name>DefaultRect</Name>
+                    <MaxAmplitude>2</MaxAmplitude>
+                    <NumSamplPoints>0</NumSamplPoints>
+                    <SamplePointList/>
+                </Waveform>
+                <Sequence>
+                    <Name>Template</Name>
+                    <ActivateRotDipole>0</ActivateRotDipole>
+                    <ActivateAltDipole>1</ActivateAltDipole>
+                    <DipoleRotFreq>1</DipoleRotFreq>
+                    <TransmissionList>
+                        <Cycle id="0">
+                            <BaseFrequency>1</BaseFrequency>
+                            <Iterations>5400</Iterations>
+                            <Polarisation dipole="0">0</Polarisation>
+                        </Cycle>
+                    </TransmissionList>
+                </Sequence>
+                <ElectrodePositions>
+                    <E1>
+                        <Position id="0">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                        <Position id="1">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                    </E1>
+                    <E2>
+                        <Position id="0">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                        <Position id="1">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                    </E2>
+                    <E3>
+                        <Position id="0">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                        <Position id="1">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                    </E3>
+                </ElectrodePositions>
+            </TXM22Hardware>
+        </input>
+        <output>
+            <ProcessingTree id="0">
+                <configuration>
+                    <processings>mt_auto</processings>
+                </configuration>
+                <output>
+                    <ATSWriter>
+                        <configuration>
+                            <channel id="0">
+                                <start_time>10:45:02</start_time>
+                                <start_date>2026-10-26</start_date>
+                                <sample_freq>131072</sample_freq>
+                                <num_samples>413401474</num_samples>
+                                <ats_data_file>025_V01_C00_R000_TEx_BH_131072H.ats</ats_data_file>
+                                <ts_lsb>0.000305</ts_lsb>
+                                <channel_type>Ex</channel_type>
+                                <sensor_sernum>0</sensor_sernum>
+                                <sensor_type>EFP06</sensor_type>
+                                <sensor_cal_file>SENSOR.CAL</sensor_cal_file>
+                                <pos_x1>-50</pos_x1>
+                                <pos_y1>0</pos_y1>
+                                <pos_z1>0</pos_z1>
+                                <pos_x2>50</pos_x2>
+                                <pos_y2>0</pos_y2>
+                                <pos_z2>0</pos_z2>
+                            </channel>
+                            <channel id="1">
+                                <start_time>10:45:02</start_time>
+                                <start_date>2026-10-26</start_date>
+                                <sample_freq>131072</sample_freq>
+                                <num_samples>413401474</num_samples>
+                                <ats_data_file>025_V01_C01_R000_TEy_BH_131072H.ats</ats_data_file>
+                                <ts_lsb>0.000305</ts_lsb>
+                                <channel_type>Ey</channel_type>
+                                <sensor_sernum>0</sensor_sernum>
+                                <sensor_type>EFP06</sensor_type>
+                                <sensor_cal_file>SENSOR.CAL</sensor_cal_file>
+                                <pos_x1>0</pos_x1>
+                                <pos_y1>-50</pos_y1>
+                                <pos_z1>0</pos_z1>
+                                <pos_x2>0</pos_x2>
+                                <pos_y2>50</pos_y2>
+                                <pos_z2>0</pos_z2>
+                            </channel>
+                            <survey_header_name/>
+                            <meas_type>CSAMT</meas_type>
+                            <powerline_freq1>0</powerline_freq1>
+                            <powerline_freq2>0</powerline_freq2>
+                        </configuration>
+                        <comments>
+                            <site_name/>
+                            <site_name_rr/>
+                            <site_name_emap/>
+                            <client/>
+                            <contractor/>
+                            <area/>
+                            <survey_id/>
+                            <operator/>
+                            <weather/>
+                            <general_comments/>
+                        </comments>
+                        <output_file>
+                            <line_num/>
+                            <site_num/>
+                            <run_num>0</run_num>
+                            <ats_file_size>534773760</ats_file_size>
+                        </output_file>
+                    </ATSWriter>
+                </output>
+            </ProcessingTree>
+        </output>
+    </recording>
+    <calibration_channels>
+        <channel id="0">
+            <calibration/>
+        </channel>
+        <channel id="1">
+            <calibration/>
+        </channel>
+    </calibration_channels>
+    <calibration_sensors>
+        <channel id="0">
+            <calibration/>
+        </channel>
+        <channel id="1">
+            <calibration/>
+        </channel>
+    </calibration_sensors>
+    <coordinates_external>
+        <Latitude/>
+        <Longitude/>
+        <Elevation/>
+        <Ellipsoid>WGS84</Ellipsoid>
+        <UTM_Northing/>
+        <UTM_Easting/>
+        <UTM_Zone_Number/>
+        <UTM_Letter_Designator/>
+        <UTM_Reference_Meridian/>
+        <GK_Hochwert/>
+        <GK_Rechtswert/>
+        <GK_Reference_Median/>
+        <GPS_Elevation_Correction/>
+        <Inclination/>
+        <Declination/>
+        <Map/>
+    </coordinates_external>
+    <HwConfig GMS="11" Type="1" Name="ADU-11e" Version="2.0">
+        <CpuInfo>
+processor	: 0
+BogoMIPS	: 16.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+proces...
+</CpuInfo>
+        <MemInfo>
+MemTotal:        1707748 kB
+MemFree:         1031644 kB
+MemAvailable:    1108056 kB
+Buffers:           30988 kB
+Cached:           159884 kB
+SwapCached:            0 kB
+Active:            80016 ...
+</MemInfo>
+        <AdbBoards>
+            <channel id="0">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="1">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="2">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="3">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="4">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="5">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="6">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="7">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+        </AdbBoards>
+        <Board id="108">
+            <GMS>0</GMS>
+            <RevMain>1</RevMain>
+            <RevSub>0</RevSub>
+            <Serial>0</Serial>
+            <Type>108</Type>
+        </Board>
+        <Board id="15">
+            <GMS>11</GMS>
+            <RevMain>2</RevMain>
+            <RevSub>0</RevSub>
+            <Serial>2535820004</Serial>
+            <Type>15</Type>
+        </Board>
+        <Board id="16">
+            <GMS>11</GMS>
+            <RevMain>2</RevMain>
+            <RevSub>0</RevSub>
+            <Serial>2450820076</Serial>
+            <Type>16</Type>
+        </Board>
+        <Board id="4">
+            <GMS>11</GMS>
+            <RevMain>2</RevMain>
+            <RevSub>0</RevSub>
+            <Serial>25</Serial>
+            <Type>4</Type>
+        </Board>
+        <Board id="5">
+            <GMS>11</GMS>
+            <RevMain>2</RevMain>
+            <RevSub>0</RevSub>
+            <Serial>2450820126</Serial>
+            <Type>5</Type>
+        </Board>
+        <Device>
+            <GMS>11</GMS>
+            <RevMain>2</RevMain>
+            <RevSub>0</RevSub>
+            <Serial>25</Serial>
+            <Type>1</Type>
+        </Device>
+        <Sensors>
+            <channel id="0">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+            <channel id="1">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+            <channel id="2">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+            <channel id="3">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+            <channel id="4">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+            <channel id="5">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+            <channel id="6">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+            <channel id="7">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+        </Sensors>
+        <Software>
+            <CLK-MCP>N/A</CLK-MCP>
+            <CPU-MCP>1.0.100000.1.28</CPU-MCP>
+            <Date>ADU-11e MCP - Branch: WebinterfaceBFR - 2026-06-15 08:44:31</Date>
+            <FpgaVersion>N/A</FpgaVersion>
+            <McpVersion>1.0.100000.1.28</McpVersion>
+            <MicroVersion>N/A</MicroVersion>
+            <UsbVersion>N/A</UsbVersion>
+            <AdbBoards>
+                <channel id="0">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="1">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="2">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="3">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="4">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="5">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="6">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="7">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+            </AdbBoards>
+        </Software>
+    </HwConfig>
+    <HwStatus GMS="11" Type="1" Name="ADU-11e" Version="2.0">
+        <GPS>
+            <Date>2026-10-26</Date>
+            <DynamicMode>0</DynamicMode>
+            <Height>4628</Height>
+            <Latitude>180507543</Latitude>
+            <Longitude>44885996</Longitude>
+            <NumSats>22</NumSats>
+            <NumSatsBeiDou>0</NumSatsBeiDou>
+            <NumSatsGPS>11</NumSatsGPS>
+            <NumSatsGalileo>11</NumSatsGalileo>
+            <NumSatsGlonass>9</NumSatsGlonass>
+            <SyncState>4</SyncState>
+            <Time>10:45:03</Time>
+        </GPS>
+        <PowerStage>
+            <CurrCtrlGain>0.0</CurrCtrlGain>
+            <CurrCtrlTimeMillis>0.0</CurrCtrlTimeMillis>
+            <DCLinkVoltage>0.0</DCLinkVoltage>
+            <DCLinkVoltageMax>0.0</DCLinkVoltageMax>
+            <DCLinkVoltageWarning>0.0</DCLinkVoltageWarning>
+            <DriveOnline>0</DriveOnline>
+            <EmergencyStopActive>0</EmergencyStopActive>
+            <ErrorActive>0</ErrorActive>
+            <JobActive>0</JobActive>
+            <MotorIdentification>off</MotorIdentification>
+            <OutputCurrent>0.0</OutputCurrent>
+            <OutputCurrentMax>0.0</OutputCurrentMax>
+            <OutputCurrentNom>0.0</OutputCurrentNom>
+            <OutputCurrentU>0.0</OutputCurrentU>
+            <OutputCurrentV>0.0</OutputCurrentV>
+            <OutputCurrentW>0.0</OutputCurrentW>
+            <PWMActive>0</PWMActive>
+            <PowerStageEnable>0</PowerStageEnable>
+            <PowerStageTemp>0.0</PowerStageTemp>
+            <PowerStageTempMax>0.0</PowerStageTempMax>
+            <PowerStageTempWarning>0.0</PowerStageTempWarning>
+            <ElectrodeDipoleAngles>
+                <Electrode id="0">
+                    <DipoleAngle>0.0</DipoleAngle>
+                </Electrode>
+                <Electrode id="1">
+                    <DipoleAngle>0.0</DipoleAngle>
+                </Electrode>
+                <Electrode id="2">
+                    <DipoleAngle>0.0</DipoleAngle>
+                </Electrode>
+            </ElectrodeDipoleAngles>
+            <ElectrodeMaxCurrent>
+                <Electrode id="0">
+                    <Current>0.0</Current>
+                </Electrode>
+                <Electrode id="1">
+                    <Current>0.0</Current>
+                </Electrode>
+                <Electrode id="2">
+                    <Current>0.0</Current>
+                </Electrode>
+            </ElectrodeMaxCurrent>
+            <ElectrodeResistance>
+                <Electrode id="0">
+                    <Resistance>0.0</Resistance>
+                </Electrode>
+                <Electrode id="1">
+                    <Resistance>0.0</Resistance>
+                </Electrode>
+                <Electrode id="2">
+                    <Resistance>0.0</Resistance>
+                </Electrode>
+            </ElectrodeResistance>
+        </PowerStage>
+        <Recording>
+            <BadDataDetected>1</BadDataDetected>
+            <FlushActive>0</FlushActive>
+            <NumMeasActive>0</NumMeasActive>
+            <NumMeasRemaining>1</NumMeasRemaining>
+            <SDRAMActFill>0</SDRAMActFill>
+            <SDRAMFlushFill>0</SDRAMFlushFill>
+            <SDRAMMaxFill>0</SDRAMMaxFill>
+            <SDRAMOvlFill>0</SDRAMOvlFill>
+            <SDRAMStartStopFill>0</SDRAMStartStopFill>
+            <SecondsToFinishAll>5426</SecondsToFinishAll>
+            <SecondsToNextJob>26</SecondsToNextJob>
+            <SelftestActive>0</SelftestActive>
+        </Recording>
+        <System>
+            <BattState>1</BattState>
+            <BiosDate>2026-10-26</BiosDate>
+            <BiosTime>10:45:13</BiosTime>
+            <DiskFreeSpace>N/A</DiskFreeSpace>
+            <DiskFreeSpaceDB>1870508</DiskFreeSpaceDB>
+            <DiskFreeSpaceUSB1>N/A</DiskFreeSpaceUSB1>
+            <DiskFreeSpaceUSB2>N/A</DiskFreeSpaceUSB2>
+            <DiskSize>N/A</DiskSize>
+            <DiskSizeDB>1995624</DiskSizeDB>
+            <DiskSizeUSB1>N/A</DiskSizeUSB1>
+            <DiskSizeUSB2>N/A</DiskSizeUSB2>
+            <FullySynced>1</FullySynced>
+            <LANIP>N/A</LANIP>
+            <LANNetmask>N/A</LANNetmask>
+            <TSCopyPercentComplete>-1.000000</TSCopyPercentComplete>
+            <TSSDCardFormatStatus>2</TSSDCardFormatStatus>
+            <TSSDCardMountStatus>-1</TSSDCardMountStatus>
+            <Temperature>390</Temperature>
+            <TemperatureSensor>-1000</TemperatureSensor>
+            <Voltage>0</Voltage>
+            <VoltageBatt1>125</VoltageBatt1>
+            <VoltageBatt2>0</VoltageBatt2>
+            <WLANIP>192.168.110.25</WLANIP>
+            <WLANNetmask>255.255.255.0</WLANNetmask>
+        </System>
+    </HwStatus>
+    <Selftest GMS="11" Type="1" Name="ADU-11e" Version="2.0">
+        <AdbBoards>
+            <channel id="0">
+                <AdbError>43</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset> -0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>8</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>2241.43</MaxAmplitude>
+                <Message>Sensor Ground has bad contact - please check Sensor Ground electrode (bad Sensor Ground)</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>1123.74</Resistivity>
+                <Resistivity_connN_or_connE_connGND>14826365.58</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>14276666.58</Resistivity_connS_or_connW_connGND>
+                <Severity>Warning</Severity>
+            </channel>
+            <channel id="1">
+                <AdbError>12</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset> -0.34</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>8</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude> 31.89</MaxAmplitude>
+                <Message>ADU07-ADB-LF: DC level too high for gain (channel 1)</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>4819153.31</Resistivity>
+                <Resistivity_connN_or_connE_connGND>11224500.50</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>11111549.29</Resistivity_connS_or_connW_connGND>
+                <Severity>Warning</Severity>
+            </channel>
+            <channel id="2">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset> -0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>8</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>  0.32</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>  0.00</Resistivity>
+                <Resistivity_connN_or_connE_connGND>  0.00</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>  0.00</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+            <channel id="3">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset> -0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>8</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>  0.31</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>  0.00</Resistivity>
+                <Resistivity_connN_or_connE_connGND>  0.00</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>  0.00</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+            <channel id="4">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset> -0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>8</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>  0.33</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>  0.00</Resistivity>
+                <Resistivity_connN_or_connE_connGND>  0.00</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>  0.00</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+            <channel id="5">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset> -0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>8</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>  0.32</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>  0.00</Resistivity>
+                <Resistivity_connN_or_connE_connGND>  0.00</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>  0.00</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+            <channel id="6">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset> -0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>8</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>  0.30</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>  0.00</Resistivity>
+                <Resistivity_connN_or_connE_connGND>  0.00</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>  0.00</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+            <channel id="7">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset> -0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>8</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>  0.32</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>  0.00</Resistivity>
+                <Resistivity_connN_or_connE_connGND>  0.00</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>  0.00</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+        </AdbBoards>
+        <Board id="1">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Board id="108">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Board id="15">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Board id="16">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Board id="4">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Board id="5">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Device id="1">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Device>
+        <Limits>
+            <LimitValues id="0">
+                <AdbError>0,,,,</AdbError>
+                <Atten_HF_HP_500Hz>0.707107,,+/-,0.150000,</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0.707107,,+/-,0.150000,</Atten_LF_LP_4Hz>
+                <DCOffset>0.000000,mV,+/-,150.000000,mV</DCOffset>
+                <ExtDCOffsetComp>,N/A,,,</ExtDCOffsetComp>
+                <ExtOffsetComp>0.000000,mV,+/-,0.000000,mV</ExtOffsetComp>
+                <GMS>7</GMS>
+                <GainAmpl>1.0,,,,</GainAmpl>
+                <GainCheckHF16>320.000000,mV,+/-,9.600000,mV</GainCheckHF16>
+                <GainCheckHF4>80.000000,mV,+/-,2.400000,mV</GainCheckHF4>
+                <GainCheckHF8>160.000000,mV,+/-,4.800000,mV</GainCheckHF8>
+                <GainCheckLF16>320.000000,mV,+/-,9.600000,mV</GainCheckLF16>
+                <GainCheckLF4>80.000000,mV,+/-,2.400000,mV</GainCheckLF4>
+                <GainCheckLF8>160.000000,mV,+/-,4.800000,mV</GainCheckLF8>
+                <GainCorr>1.0,,,,</GainCorr>
+                <HF_LSB>0.000305,mV,,,</HF_LSB>
+                <InputDivCheckOff>400.000000,mV,&gt;,---,mV</InputDivCheckOff>
+                <InputDivCheckOn>2.870000,mV,+/-,0.500000,mV</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>,inc,,,</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>,inc,,,</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0,inc,+/-,300,inc</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>0,inc,+/-,300,inc</IntOffsetCorr_2_LF>
+                <LF_LSB>0.000305,mV,,,</LF_LSB>
+                <MaxAmplitude>,mV,,,</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000,%,,0.500000,%</NoiseCheckHF>
+                <NoiseCheckLF>0.000000,%,,0.500000,%</NoiseCheckLF>
+                <RFCheckStrong>---,deg,---,---,deg</RFCheckStrong>
+                <RFCheckWeak>---,deg,---,---,deg</RFCheckWeak>
+                <Resistivity>,Ohm,,,</Resistivity>
+                <Resistivity_connN_or_connE_connGND>N/A</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>N/A</Resistivity_connS_or_connW_connGND>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Severity>OK</Severity>
+                <Type>13</Type>
+            </LimitValues>
+        </Limits>
+    </Selftest>
+    <SystemHistory>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (clock/GPS board)</text>
+            <time>10:37:06</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (main backplane)</text>
+            <time>10:37:07</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>system is booting</text>
+            <time>10:37:07</time>
+        </message>
+        <message>
+            <component>GSM</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>Communication error with GSM modem</text>
+            <time>10:37:08</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (cpu board)</text>
+            <time>10:37:08</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (connector board)</text>
+            <time>10:37:08</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (LED board)</text>
+            <time>10:37:08</time>
+        </message>
+        <message>
+            <batt1_volt>126</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>126</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>290</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>10:37:08</time>
+        </message>
+        <message>
+            <component>GPS_MSG</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>GPS gained sync</text>
+            <time>10:37:09</time>
+        </message>
+        <message>
+            <DynamicMode>0</DynamicMode>
+            <component>GPS_STATUS</component>
+            <date>2026-10-26</date>
+            <height>4632</height>
+            <latitude>180507594</latitude>
+            <longitude>44886016</longitude>
+            <num_sats>5</num_sats>
+            <priority>info</priority>
+            <sync_state>3</sync_state>
+            <text>GPS Status report</text>
+            <time>10:37:09</time>
+        </message>
+        <message>
+            <component>SENSOR</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>no plug and play sensor found (sensor input Ex)</text>
+            <time>10:37:14</time>
+        </message>
+        <message>
+            <component>SENSOR</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>no plug and play sensor found (sensor input Ey)</text>
+            <time>10:37:14</time>
+        </message>
+        <message>
+            <component>SENSOR</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>no plug and play sensor found (sensor input Hx)</text>
+            <time>10:37:14</time>
+        </message>
+        <message>
+            <component>SENSOR</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>no plug and play sensor found (sensor input Hy)</text>
+            <time>10:37:14</time>
+        </message>
+        <message>
+            <component>SENSOR</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>no plug and play sensor found (sensor input Hz)</text>
+            <time>10:37:14</time>
+        </message>
+        <message>
+            <component>SENSOR</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>no plug and play sensor found (sensor input IN2-0)</text>
+            <time>10:37:14</time>
+        </message>
+        <message>
+            <component>SENSOR</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>no plug and play sensor found (sensor input IN2-1)</text>
+            <time>10:37:14</time>
+        </message>
+        <message>
+            <component>SENSOR</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>no plug and play sensor found (sensor input IN2-2)</text>
+            <time>10:37:14</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (ADB slot 0)</text>
+            <time>10:37:21</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (ADB slot 1)</text>
+            <time>10:37:21</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (ADB slot 2)</text>
+            <time>10:37:21</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (ADB slot 3)</text>
+            <time>10:37:21</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (ADB slot 4)</text>
+            <time>10:37:21</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (ADB slot 5)</text>
+            <time>10:37:21</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (ADB slot 6)</text>
+            <time>10:37:21</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>found new hardware (ADB slot 7)</text>
+            <time>10:37:22</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>system is ready</text>
+            <time>10:37:33</time>
+        </message>
+        <message>
+            <DynamicMode>0</DynamicMode>
+            <component>GPS_STATUS</component>
+            <date>2026-10-26</date>
+            <height>4591</height>
+            <latitude>180507559</latitude>
+            <longitude>44885982</longitude>
+            <num_sats>10</num_sats>
+            <priority>info</priority>
+            <sync_state>4</sync_state>
+            <text>GPS Status report</text>
+            <time>10:37:33</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>selftest is active (0)</text>
+            <time>10:37:50</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>320</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>10:38:16</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>selftest is active (1)</text>
+            <time>10:38:32</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>selftest is active (2)</text>
+            <time>10:39:18</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>340</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>10:39:18</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>360</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>10:40:20</time>
+        </message>
+        <message>
+            <component>ADB</component>
+            <date>2026-10-26</date>
+            <priority>exception</priority>
+            <text>Sensor Ground has bad contact - please check Sensor Ground electrode (bad Sensor Ground)</text>
+            <time>10:41:09</time>
+        </message>
+        <message>
+            <component>ADB</component>
+            <date>2026-10-26</date>
+            <priority>exception</priority>
+            <text>Probe Resistance is too high - check electrode and cable (channel 1)</text>
+            <time>10:41:09</time>
+        </message>
+        <message>
+            <component>ADB</component>
+            <date>2026-10-26</date>
+            <priority>exception</priority>
+            <text>Sensor Ground has bad contact - please check Sensor Ground electrode (bad Sensor Ground)</text>
+            <time>10:41:09</time>
+        </message>
+        <message>
+            <component>ADB</component>
+            <date>2026-10-26</date>
+            <priority>exception</priority>
+            <text>Probe Resistance big anisotropy between Ex and Ey - check elecrode and cable (channel 1)</text>
+            <time>10:41:09</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>selftest is active (3)</text>
+            <time>10:41:28</time>
+        </message>
+        <message>
+            <component>ADB</component>
+            <date>2026-10-26</date>
+            <priority>exception</priority>
+            <text>ADU07-ADB-LF: DC level too high for gain (channel 1)</text>
+            <time>10:42:04</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>selftest is active (3)</text>
+            <time>10:42:23</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>380</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>10:42:30</time>
+        </message>
+        <message>
+            <component>ADB</component>
+            <date>2026-10-26</date>
+            <priority>exception</priority>
+            <text>ADU07-ADB-LF: DC level too high for gain (channel 1)</text>
+            <time>10:42:59</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>selftest is active (999)</text>
+            <time>10:43:18</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>selftest result:  NOK</text>
+            <time>10:43:46</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>new meas started (index = 0 @ 131072Hz - , 0, 1)</text>
+            <time>10:44:52</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>400</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>10:45:34</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>420</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>10:48:37</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>440</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>10:53:42</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>430</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>10:55:44</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>450</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>10:57:45</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>440</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>10:58:47</time>
+        </message>
+        <message>
+            <DynamicMode>0</DynamicMode>
+            <component>GPS_STATUS</component>
+            <date>2026-10-26</date>
+            <height>4592</height>
+            <latitude>180507495</latitude>
+            <longitude>44886045</longitude>
+            <num_sats>24</num_sats>
+            <priority>info</priority>
+            <sync_state>4</sync_state>
+            <text>GPS Status report</text>
+            <time>11:07:27</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>430</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>11:14:02</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>420</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>11:20:07</time>
+        </message>
+        <message>
+            <batt1_volt>124</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>124</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <temp>410</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>11:32:21</time>
+        </message>
+        <message>
+            <DynamicMode>0</DynamicMode>
+            <component>GPS_STATUS</component>
+            <date>2026-10-26</date>
+            <height>4577</height>
+            <latitude>180507462</latitude>
+            <longitude>44886027</longitude>
+            <num_sats>22</num_sats>
+            <priority>info</priority>
+            <sync_state>4</sync_state>
+            <text>GPS Status report</text>
+            <time>11:37:19</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-10-26</date>
+            <priority>info</priority>
+            <text>meas ended (index = 0)</text>
+            <time>11:37:40</time>
+        </message>
+    </SystemHistory>
+</measurement>

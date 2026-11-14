@@ -16,10 +16,15 @@ if(TARGET Qt6::PrintSupport)
     target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::PrintSupport)
 endif()
 
-#include(GNUInstallDirs)
+include(GNUInstallDirs)
+if(WIN32 AND MSVC AND MTHOTEL_WINDOWS_SPLIT_DEPLOYMENT)
+    set(_mthotel_runtime_destination ${CMAKE_INSTALL_LIBDIR})
+else()
+    set(_mthotel_runtime_destination ${CMAKE_INSTALL_BINDIR})
+endif()
 install(TARGETS ${PROJECT_NAME}
     LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}  # Library files (*.so)
-    RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}  # Runtime binaries
+    RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/${_mthotel_runtime_destination}
 )
 
 
@@ -28,4 +33,3 @@ message ("no headers to install")
 ELSE()
 install(FILES ${HEADERS_INSTALL} DESTINATION ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_INCLUDEDIR})
 ENDIF()
-

@@ -34,6 +34,8 @@ qtcsettings.cmake
 !cpp/qt6/pstplotter/**
 !cpp/qt6/cal-plot/
 !cpp/qt6/cal-plot/**
+!cpp/qt6/ats2survey_gui/
+!cpp/qt6/ats2survey_gui/**
 doc/mthotel/build/
 doc/mthotel/html
 sync_to_server.zsh

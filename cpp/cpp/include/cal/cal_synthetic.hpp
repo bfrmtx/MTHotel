@@ -413,6 +413,12 @@ inline std::vector<std::complex<double>> gen_trf_adb_10e_lf(const std::vector<do
   return cal;
 }
 
+/// @brief Generate transfer function for ADU-11e
+/// @param freqs Vector of frequencies
+/// @param input_div Input divider setting, this is important for H (div_8) and E (div_1), H does not appear in the binary ats header
+/// @param resistance Resistance value
+/// @return Vector of complex transfer function values
+/// @throws std::invalid_argument if frequency vector is empty or input_div is unsupported
 inline std::vector<std::complex<double>> gen_trf_adb_11e(const std::vector<double> &freqs, const ADU &input_div, const double &resistance) {
   if (freqs.empty()) {
     throw std::invalid_argument("Frequency vector is empty");

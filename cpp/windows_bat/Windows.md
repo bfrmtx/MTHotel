@@ -1,4 +1,23 @@
 # Windows
+
+Run `zwcl_build_release.bat` and then `zwcl_deploy_release.bat` from this
+directory. The default installation is `%USERPROFILE%\mtxsw\mthotel\install\MTHotel`;
+the deployment is in `mthotel_zip_dir\mthotel` and the archive is `mthotel.zip`
+under `%USERPROFILE%\mtxsw\mthotel`. Set `MTHOTEL_BASE` to change that root.
+The scripts also accept `QTDIR`, `BOOST_ROOT`, `FFTW_ROOT`, and `SQLite3_ROOT`
+to select dependency installations. Deployment requires 7-Zip.
+
+On MSVC, `MTHOTEL_WINDOWS_SPLIT_DEPLOYMENT` defaults to ON. `bin` contains
+launchers, `libexec` contains the real programs, `lib` contains project and
+dependency DLLs and Qt plugins, and `data` contains the databases. The launchers
+add `lib` to the child process DLL search path; no system PATH changes are
+needed. Use a clean install and deployment destination when switching from
+the old flat layout. The deploy script refuses to overwrite an existing
+deployment directory or archive.
+
+Set `MTHOTEL_WINDOWS_SPLIT_DEPLOYMENT=OFF` in CMake to retain the previous
+Windows installation layout. The deployment script requires the split layout.
+
 Path environment:
 ```{text}
 C:\Users\bfr\AppData\Local\Programs\Microsoft VS Code\bin

@@ -1,6 +1,13 @@
 cmake_minimum_required(VERSION 3.31)
 project(MTHotel)
 
+if(WIN32 AND MSVC)
+    option(MTHOTEL_WINDOWS_SPLIT_DEPLOYMENT "Install Windows launchers separately from executables and DLLs" ON)
+    if(MTHOTEL_WINDOWS_SPLIT_DEPLOYMENT)
+        include(${CMAKE_SOURCE_DIR}/cmake/windows_deployment.cmake)
+    endif()
+endif()
+
 # we have only one choice:
 # for header only classes WE CAN use Qt in a non Qt project
 # for a LIBRARY we can NOT
@@ -22,6 +29,9 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # that should be default
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
+
+# Finds Eigen 5.0 (the CMake package is still named Eigen3)
+find_package(Eigen3 5.0 REQUIRED NO_MODULE)
 
 #
 # for your orientation, the project structure
@@ -111,8 +121,12 @@ IF(WIN32)
     # need to find required package boost
     # include <boost/math/distributions/students_t.hpp>
     # on windows, boost is not found by default, it should be installed in C:\boost
-    set(Boost_ROOT "C:/devel/boost")
-    find_package(Boost REQUIRED)
+    if(NOT Boost_ROOT)
+        set(Boost_DIR "C:/devel/boost/lib/cmake/Boost-1.92.0") # Adjust the subfolder path to where BoostConfig.cmake lives
+    endif()
+    #find_package(Boost REQUIRED)
+    find_package(Boost CONFIG REQUIRED COMPONENTS system filesystem)
+    include_directories(${Boost_INCLUDE_DIRS})
     set(Vulkan_INCLUDE_DIR "C:/devel/VulkanSDK/")
     if(MSVC)
         # _USE_MATH_DEFINES is only needed for MSVC to expose math constants in <cmath>
@@ -122,16 +136,16 @@ IF(WIN32)
         # my vulkan
         # /arch:AVX2 is supported by Intel and AMD processors that support AVX2 instructions.
         # It is supported by MSVC on Windows for both Intel and AMD CPUs with AVX2.
-        add_compile_options(/arch:AVX2 /std:c++latest /wd4267)
+        add_compile_options(/arch:AVX2 /wd4267)
         # Force static build for all libraries
         set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build static libraries" FORCE)
         # SHARED targets on Windows need exported symbols to produce an import library (.lib)
-        set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
+        # set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
         # Windows does not natively support pthreads; use -pthread only on POSIX systems.
         # For MSVC, threading is handled by the runtime, so you do not need to add -pthread.
         # If you need POSIX threads on Windows, you would need to use a library like pthreads-w32, but that's uncommon.
         # Typically, do not add -pthread for MSVC.
-        add_compile_options(/EHsc /Ox)
+        # add_compile_options(/EHsc /Ox)
     elseif(MINGW)
         message("Detected MinGW")
         # Add MinGW/MSYS2 specific options here if needed
@@ -218,6 +232,7 @@ ENDIF(BUILD_QT_PROJECT)
 
 ## tests
 # Enable testing for the project
+enable_testing()
 add_subdirectory(${CPP_PROJECT_DIR}/tests)
     
         # Add Qt include directories globally for header-only usage

@@ -58,7 +58,7 @@ inline constexpr std::size_t run_digits = 3; // number of digits for run formatt
 //
 #define JSON_MAX_IVALUE 9007199254740991
 #define JSON_MIN_IVALUE -9007199254740991
-const double mue0 = 4.0 * M_PI * 1.0E-7;
+const double mue0 = 4.0 * M_PI * 1.0E-7; // Magnetic permeability of free space (H/m)
 const double min_fft_wl = 64;
 const double treat_as_null = 1E-32;
 /// @brief Threshold value used to identify out-of-range measurements in EDI files
@@ -344,17 +344,31 @@ enum class ChopperStatus : int {
 ///< @enum tns provides access to the MT tensor elements
 enum class tns : std::size_t {
 
-  xx = 0,           ///< zxx component
-  xy = 1,           ///< zxy component and coherency for the tensor row xx xy
-  yx = 2,           ///< zyx component and coherency for the tensor row yx yy
-  yy = 3,           ///< zyy component
-  tns_size = 4,     ///< Z tensor without tipper (Hz)
-  tx = 4,           ///< tx component
-  ty = 5,           ///< ty component
-  tns_tip_size = 6, ///< Z tensor plus Tipper
-  xxxy = 1,         ///< coherency for the tensor row xx xy
-  yxyy = 2,         ///< coherency for the tensor row yx yy
-  tns_scalar = 0    ///< presently scalar NOT supported
+  xx = 0, ///< zxx component
+  xy = 1, ///< zxy component and coherency for the tensor row xx xy
+  yx = 2, ///< zyx component and coherency for the tensor row yx yy
+  yy = 3, ///< zyy component
+  tx = 4, ///< tx component
+  ty = 5, ///< ty component --------- complex double ends here
+  // possible elements for plotting
+  cexhy = 6,       ///< coherency x component
+  ceyhx = 7,       ///< coherency y component
+  xx_err = 8,      ///< zxx error component
+  xy_err = 9,      ///< zxy error component
+  yx_err = 10,     ///< zyx error component
+  yy_err = 11,     ///< zyy error component
+  tx_err = 12,     ///< tx error component
+  ty_err = 13,     ///< ty error component
+  xx_rhoa = 14,    ///< zxx resistivity component
+  xy_rhoa = 15,    ///< zxy resistivity component
+  yx_rhoa = 16,    ///< zyx resistivity component
+  yy_rhoa = 17,    ///< zyy resistivity component,
+  xx_phi_deg = 18, ///< zxx phase component
+  xy_phi_deg = 19, ///< zxy phase component
+  yx_phi_deg = 20, ///< zyx phase component
+  yy_phi = 21,     ///< zyy phase component
+
+  invalid = SIZE_MAX ///< invalid tensor element
 };
 
 enum class ADU : std::uint8_t {

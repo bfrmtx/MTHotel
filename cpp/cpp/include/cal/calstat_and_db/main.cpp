@@ -12,7 +12,7 @@ int main(int argc, char *argv[]) {
 
   std::filesystem::path input;
   if (argc != 2) {
-    std::cerr << "Usage: cal_stat_and_db <calibration-file-or-directory | FGS>\n"
+    std::cerr << "Usage: cal_stat_and_db <calibration-file-or-directory \n or simply FGS>\n"
                  "FGS writes one database per sensor in the user's home directory and does not replace existing databases.\n";
     return 1;
   } else

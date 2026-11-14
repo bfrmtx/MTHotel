@@ -19,6 +19,11 @@ target_link_libraries (${PROJECT_NAME}
     PRIVATE read_cal_xml
 )
 # Install the ats2survey executable
+include(GNUInstallDirs)
+if(WIN32 AND MSVC AND MTHOTEL_WINDOWS_SPLIT_DEPLOYMENT)
+    mthotel_install_windows_executable(ats2survey)
+else()
 install(TARGETS ats2survey
-    RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/bin
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+endif()

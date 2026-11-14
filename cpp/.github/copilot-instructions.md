@@ -3,7 +3,7 @@
 In the cpp directory we only accept C++ source and header files.
 Users without Qt libraries installed shall be able to use this part.
 
-Also here takes place all the "number crushing" , computations, and low-level data manipulations.
+Also here takes place all the "number crunching" , computations, and low-level data manipulations.
 
 # qt6 directory
 

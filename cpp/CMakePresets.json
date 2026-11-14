@@ -15,6 +15,20 @@
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
         "BUILD_QT_PROJECT": "ON"
       }
+    },
+    {
+            "name": "windows",
+            "displayName": "windows",
+            "description": "Using compilers for Visual Studio 17 2022 (x64 architecture)",
+            "generator": "Visual Studio 17 2022",
+            "toolset": "host=x64",
+            "architecture": "x64",
+            "binaryDir": "${sourceDir}/out/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
+                "CMAKE_C_COMPILER": "cl.exe",
+                "CMAKE_CXX_COMPILER": "cl.exe"
+            }
     }
   ],
   "buildPresets": [

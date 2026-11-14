@@ -131,7 +131,8 @@ To correct the low pass character of the ADU-11e[^adc_type], the following trans
 
 ### Board
 
-The board switches two "Radio Filters" depending on the DIV setting and the type of sensor connected. These filters are denoted as RF1 and RF2 and are used to shape the frequency response of the input signal before it reaches the ADC, in order to protect the ADC from aliasing and to limit high-frequency noise.
+The board switches two "Radio Filters" depending on the DIV setting and the type of sensor connected. These filters are denoted as RF1 and RF2 and are used to shape the frequency response of the input signal before it reaches the ADC, in order to protect the ADC from aliasing and to limit high-frequency noise.<br>
+The RF1 for **H, DIV-8** is always on, even not mentioned explicitly in the binary *atsheader*.<br>
 
 $F_{Board} = [G_{2}]  \cdot F_{1} \cdot F_{2} = [G_{2}]  \cdot \frac{1}{1 + P_{1}} \cdot \frac{1}{1 + P_{2}}$
 
@@ -142,7 +143,7 @@ $F_{1} = \frac{1}{1 + P_{1}}$; $F_{2} = \frac{1}{1 + P_{2}}$
 
 $C_1 = 1 \cdot E^{-9}$
 
-For **H** and **DIV-8 on**, always RF-1H (default for **coil**, not used for E) <br>
+For **H** and **DIV-8 on**, always RF-1 (default for **coil**, not used for E) <br>
  $P_{1} = i \cdot 2 \pi f \cdot 2200 \cdot 1 \cdot C_1$
 
  $P_{2} = i \cdot 2 \pi f \cdot 1100 \cdot 1 \cdot C_1$

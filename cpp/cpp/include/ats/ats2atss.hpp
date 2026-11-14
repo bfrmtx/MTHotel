@@ -42,6 +42,17 @@ public:
     chan->tilt = ats_file->pos2tilt();
     chan->resistance = ats_file->atsheader["rho_probe_ohm"]; // contact resistance
     chan->filter = ats_file->get_ats_filter("ADB-");
+    // add LF-RF-1 filter if H channel, as it is not present in the binary ats header
+    if (chan->is_type("H")) {
+      if (chan->filter.find("LF-RF-1") == std::string::npos) {
+        // chan->add_filter("LF-RF-1");
+        if (chan->filter.empty()) {
+          chan->filter = "LF-RF-1";
+        } else {
+          chan->filter += ",LF-RF-1";
+        }
+      }
+    }
     chan->set_filter(true); // check the filter settings in a heuristic way; e.g. 500Hz HP will be added for ADU-08e, HF board
     chan->set_osr(ats_file->get_orig_sample_rate());
     this->measdocxml = ats_file->get_xmlpath();

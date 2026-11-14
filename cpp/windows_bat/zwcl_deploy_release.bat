@@ -1,74 +1,88 @@
 @echo off
-rem This script deploys the Qt application built with MSVC 2022
-rem I use the powershell with option programming
-setlocal EnableExtensions EnableDelayedExpansion
+setlocal EnableExtensions
+
 set "VSBT=%ProgramFiles(x86)%\Microsoft Visual Studio\2022\BuildTools"
 call "%VSBT%\VC\Auxiliary\Build\vcvars64.bat"
-if errorlevel 1 exit /b %errorlevel%
-set "base=%HOMEDRIVE%%HOMEPATH%\mtxsw\mthotel"
-set "installdir=%base%\install\procmt"
-set "bindir=%installdir%\bin"
-set "libdir=%installdir%\lib"
-rem exit if bindir does not exist
-if not exist "%bindir%" (
-    echo The directory "%bindir%" does not exist.
-    exit /b 1
-)
-rem now we crete the directory if not existing mthotel_zip_dir in base
-set "procmt_zip_root=%base%\mthotel_zip_dir"
-set "procmt_zip_dir=%procmt_zip_root%\mthotel"
-if not exist "%procmt_zip_root%" (
-    mkdir "%procmt_zip_root%"
-)
-if not exist "%procmt_zip_dir%" (
-    mkdir "%procmt_zip_dir%"
-)
-rem copy all files from bindir to procmt_zip_dir recursively
-xcopy /E /Y /I "%bindir%\*" "%procmt_zip_dir%\"
-rem set the bindir to the procmt_zip_dir
-set "bindir=%procmt_zip_dir%"
-rem call windeployqt
-set "qtdir=C:\Qt\6.12.0\msvc2022_64\bin"
-set "windeployqt=%qtdir%\windeployqt.exe"
-if not exist "%windeployqt%" set "windeployqt=%qtdir%\windeployqt6.exe"
+if errorlevel 1 exit /b 1
+
+if not defined QTDIR set "QTDIR=C:\Qt\6.12.0\msvc2022_64"
+if not defined FFTW_ROOT set "FFTW_ROOT=C:\devel\fftw"
+if not defined SQLite3_ROOT set "SQLite3_ROOT=C:\devel\sqlite3"
+if not defined MTHOTEL_BASE set "MTHOTEL_BASE=%HOMEDRIVE%%HOMEPATH%\mtxsw\mthotel"
+set "installdir=%MTHOTEL_BASE%\install\MTHotel"
+set "ziproot=%MTHOTEL_BASE%\mthotel_zip_dir"
+set "deploydir=%ziproot%\mthotel"
+set "zipfile=%MTHOTEL_BASE%\mthotel.zip"
+set "windeployqt=%QTDIR%\bin\windeployqt.exe"
+if not exist "%windeployqt%" set "windeployqt=%QTDIR%\bin\windeployqt6.exe"
 if not exist "%windeployqt%" (
-    echo windeployqt not found in "%qtdir%".
+    echo windeployqt not found in "%QTDIR%\bin".
     exit /b 1
 )
-for %%f in ("%bindir%\*.exe") do (
-    if /I not "%%~nxf"=="vc_redist.x64.exe" (
-        "%windeployqt%" --compiler-runtime --no-translations --dir "%bindir%" "%%~ff"
-        if errorlevel 1 exit /b %errorlevel%
+if not exist "%installdir%\libexec\qt.conf" (
+    echo Split deployment not found in "%installdir%". Build and install first.
+    exit /b 1
+)
+for /R "%installdir%\bin" %%f in (*.dll) do (
+    if exist "%%~ff" (
+        echo Old DLL found: "%%~ff". Use a clean install directory before deploying.
+        exit /b 1
     )
 )
-set "extra_dlls=Qt6OpenGL.dll Qt6OpenGLWidgets.dll Qt6PrintSupport.dll Qt6Xml.dll Qt6SvgWidgets.dll Qt6Svg.dll"
-rem copy the dll if not existing in bindir without confirmation
-for %%d in (%extra_dlls%) do (
-    if not exist "%bindir%\%%d" (
-        copy /Y "%qtdir%\%%d" "%bindir%"
-    )
+if exist "%deploydir%" (
+    echo Deployment destination already exists: "%deploydir%"
+    echo Move or remove that destination before deploying again.
+    exit /b 1
 )
-rem if bindir contains vc_redist.x64.exe, then make a subdirectory named vc_redist_x64 under procmt_zip_dir and move vc_redist.x64.exe to that directory
-if exist "%bindir%\vc_redist.x64.exe" (
-    if not exist "%procmt_zip_dir%\vc_redist_x64" (
-        mkdir "%procmt_zip_dir%\vc_redist_x64"
-    )
-    move /Y "%bindir%\vc_redist.x64.exe" "%procmt_zip_dir%\vc_redist_x64\"
-)
-rem now we zip the procmt_zip_dir
-set "zipfile=%base%\procmt.zip"
 if exist "%zipfile%" (
-    del /Q "%zipfile%"
-)
-rem use powershell to zip the procmt_zip_dir
-rem powershell -Command "Add-Type -A 'System.IO.Compression.FileSystem'; [IO.Compression.ZipFile]::CreateFromDirectory('%procmt_zip_dir%', '%zipfile%', [IO.Compression.CompressionLevel]::Optimal, $false)"
-rem we use the famous 7z to zip the procmt_zip_dir
-set zipper=C:\Program Files\7-Zip\7z.exe
-if not exist "%zipper%" (
-    echo 7-Zip not found at %zipper%. Please install 7-Zip and ensure it is in the specified path.
+    echo Archive already exists: "%zipfile%"
+    echo Move or remove that archive before deploying again.
     exit /b 1
 )
-"%zipper%" a -tzip "%zipfile%" "%procmt_zip_root%\mthotel" -mx=9 -mmt -aoa
-if errorlevel 1 exit /b %errorlevel%
-rem finished
-echo Deployment completed successfully. The zip file is located at %zipfile%.
+set "zipper=C:\Program Files\7-Zip\7z.exe"
+if not exist "%zipper%" (
+    echo 7-Zip not found at "%zipper%".
+    exit /b 1
+)
+if not exist "%FFTW_ROOT%\bin\fftw3.dll" (
+    echo FFTW runtime not found: "%FFTW_ROOT%\bin\fftw3.dll"
+    exit /b 1
+)
+if not exist "%SQLite3_ROOT%\bin\sqlite3.dll" (
+    echo SQLite runtime not found: "%SQLite3_ROOT%\bin\sqlite3.dll"
+    exit /b 1
+)
+
+mkdir "%deploydir%"
+if errorlevel 1 exit /b 1
+xcopy /E /I /Y "%installdir%\*" "%deploydir%\"
+if errorlevel 1 exit /b 1
+if not exist "%deploydir%\lib" mkdir "%deploydir%\lib"
+if errorlevel 1 exit /b 1
+copy /Y "%FFTW_ROOT%\bin\fftw3.dll" "%deploydir%\lib\" >nul
+if errorlevel 1 exit /b 1
+copy /Y "%SQLite3_ROOT%\bin\sqlite3.dll" "%deploydir%\lib\" >nul
+if errorlevel 1 exit /b 1
+
+set "PATH=%deploydir%\lib;%QTDIR%\bin;%PATH%"
+for %%f in (tsplotter pstplotter xy_plotter cal-plot ats2survey_gui) do (
+    if not exist "%deploydir%\libexec\%%f.exe" (
+        echo Qt executable missing: "%deploydir%\libexec\%%f.exe"
+        exit /b 1
+    )
+    "%windeployqt%" --release --compiler-runtime --no-translations --dir "%deploydir%\lib" --libdir "%deploydir%\lib" --plugindir "%deploydir%\lib\plugins" "%deploydir%\libexec\%%f.exe"
+    if errorlevel 1 exit /b 1
+)
+for %%d in (Qt6OpenGL.dll Qt6OpenGLWidgets.dll Qt6PrintSupport.dll Qt6Xml.dll Qt6SvgWidgets.dll Qt6Svg.dll) do (
+    if not exist "%QTDIR%\bin\%%d" (
+        echo Required Qt module missing: "%QTDIR%\bin\%%d"
+        exit /b 1
+    )
+    copy /Y "%QTDIR%\bin\%%d" "%deploydir%\lib\%%d" >nul
+    if errorlevel 1 exit /b 1
+)
+"%zipper%" a -tzip "%zipfile%" "%deploydir%" -mx=9 -mmt
+if errorlevel 1 exit /b 1
+echo Deployment completed: "%deploydir%"
+echo Archive created: "%zipfile%"
+exit /b 0

@@ -4,4 +4,29 @@ title: "C++ Developer Guide"
 
 The code is on github.
 
-## Survey Tree
+## FFTW
+
+FFTW uses $e^{-i\omega t}$.
+
+FFTW computes the forward discrete Fourier transform using a negative exponent:
+
+$$
+X_{k}=\sum_{n=0}^{N-1}x_{n}\,e^{-i2\pi kn/N}
+$$
+
+Because your forward transform carries $e^{-i\omega t}$, any monochromatic wave component reconstructs via the inverse transform as $e^{+i\omega t}$. In magnetotelluric convention, this corresponds to the $e^{+i\omega t}$ time dependence (since $\frac{\partial}{\partial t} \rightarrow +i\omega$), which is actually the most common convention in modern MT literature (e.g., Chave & Jones, Simpson & Bahr, and standard EDI files).
+
+### What this means for your Impedance Tensor ($\mathbf{Z}$)
+
+Over a homogeneous half-space of resistivity $\rho$, the impedance elements under FFTW's output behave as follows:
+
+- $Z_{xy}$ (first quadrant): Has positive real and positive imaginary parts ($Z_{xy} = \sqrt{\omega \mu_0 \rho}\, e^{+i\pi/4}$). Its phase $\phi_{xy} = \arg(Z_{xy})$ lies cleanly between $0^{\circ}$ and $90^{\circ}$ (45° for a uniform half-space).
+- $Z_{yx}$ (third quadrant): Has negative real and negative imaginary parts ($Z_{yx} = -\sqrt{\omega \mu_0 \rho}\, e^{+i\pi/4}$). Its raw `std::arg(Z_yx)` will fall between $-180^{\circ}$ and $-90^{\circ}$ (-135° for a uniform half-space), which is often shifted by $+180^{\circ}$ when plotting alongside $\phi_{xy}$.
+
+Under FFTW (r2c), for a plane wave propagating downward (+z), the electric and magnetic fields in the frequency domain are related by the impedance tensor $\mathbf{Z}$ as:
+
+$$
+\mathbf{E}(\omega) = \mathbf{Z}(\omega) \mathbf{H}(\omega)
+$$
+
+where $\mathbf{E} = \begin{pmatrix} E_x \\ E_y \end{pmatrix}$ and $\mathbf{H} = \begin{pmatrix} H_x \\ H_y \end{pmatrix}$. The signs and quadrants of the impedance elements follow the conventions described above for a homogeneous half-space.

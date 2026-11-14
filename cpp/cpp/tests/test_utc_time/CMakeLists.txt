@@ -10,4 +10,8 @@ add_executable(test_utc_time test_utc_time.cpp)
 
 target_link_libraries(test_utc_time PRIVATE fftw3)
 
-install(TARGETS ${PROJECT_NAME} DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
+if(WIN32 AND MSVC AND MTHOTEL_WINDOWS_SPLIT_DEPLOYMENT)
+    mthotel_install_windows_executable(${PROJECT_NAME})
+else()
+    install(TARGETS ${PROJECT_NAME} DESTINATION ${CMAKE_INSTALL_PREFIX}/bin)
+endif()
