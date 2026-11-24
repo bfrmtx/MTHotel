@@ -1,6 +1,6 @@
 #!/bin/zsh
 clear
-PROJ='MTHotel'
+PROJ='MTHotel_s'
 INTSTALLDIR='/usr/local/mthotel'
 # debug here
 # must be the top-level source dir: qt6/CMakeLists.txt relies on QT6_PROJECT_DIR and other

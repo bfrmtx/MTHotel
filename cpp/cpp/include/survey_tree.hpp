@@ -992,7 +992,7 @@ public:
     }
     pool->wait();
     for (auto &channel_scan : channel_scans) {
-      channel_scan.get();
+      static_cast<void>(channel_scan.get());
     }
     return;
   }
