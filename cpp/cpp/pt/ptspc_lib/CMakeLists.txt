@@ -10,6 +10,7 @@ set(SOURCES ptspc_lib.cpp)
 set(HEADERS_INSTALL ptspc_lib.hpp)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES}  ${HEADERS_INSTALL})
+set_target_properties(${PROJECT_NAME} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
 
 target_link_libraries(${PROJECT_NAME}
@@ -32,4 +33,3 @@ target_include_directories(${PROJECT_NAME}
 target_compile_definitions( ${PROJECT_NAME} PRIVATE PTSPC_LIB_LIBRARY)
 install(TARGETS ${PROJECT_NAME} DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)
 install(FILES ${HEADERS_INSTALL} DESTINATION ${CMAKE_INSTALL_PREFIX}/include)
-

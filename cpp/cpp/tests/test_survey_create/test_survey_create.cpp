@@ -1,6 +1,88 @@
 #include "survey_tree.hpp"
+#include <chrono>
 #include <filesystem>
 #include <iostream>
+#include <sstream>
+
+namespace {
+void require(bool condition, const char *message) {
+  if (!condition)
+    throw std::runtime_error(message);
+}
+
+void test_unicode_names() {
+  const auto temporary = std::filesystem::temp_directory_path() /
+                         ("mthotel-survey-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+  require(std::filesystem::create_directory(temporary), "could not create survey test directory");
+  struct cleanup_directory {
+    std::filesystem::path path;
+    ~cleanup_directory() {
+      std::error_code error;
+      std::filesystem::remove_all(path, error);
+      if (error)
+        std::cerr << "Could not remove survey test directory: " << error.message() << '\n';
+    }
+  } cleanup{temporary};
+
+  const auto survey_path = temporary / std::filesystem::path(u8"Survey_\u0131_\u6d4b_\U0001f332");
+  const std::string station_name = "Sar\xC4\xB1\xC3\xA7" "am";
+  const auto station_path = survey_path / "stations" / std::filesystem::path(u8"Sar\u0131\u00e7am");
+  auto pool = std::make_shared<BS::thread_pool<BS::tp::none>>(2);
+  auto survey = std::make_shared<survey_tree_d>(survey_path, pool, 3, false, true);
+  auto station = survey->add_child(station_name);
+  require(station->get_nodetype() == NodeType::station && station->get_name() == station_name &&
+              station->get_base_path() == station_path && std::filesystem::is_directory(station_path),
+          "UTF-8 station name did not create the native Unicode directory");
+  require(survey->add_child(station_name) == station, "UTF-8 station lookup created a duplicate");
+  auto run = station->add_child(7);
+  require(run->get_run_data()->get_run_number() == 7, "Unicode parent paths changed run numbering");
+  std::filesystem::create_directory(station_path / std::filesystem::path(u8"ignore_\u6d4b"));
+  require(station->getNextRunId(0, true) == 8, "run scanning failed with Unicode directory names");
+  survey->add_child("ASCII")->add_child(1);
+
+  const auto survey_text = mstr::path_to_utf8(survey_path);
+  auto loaded = std::make_shared<survey_tree_d>(survey_text, pool);
+  loaded->scan(true, true);
+  auto loaded_station = loaded->get_child(station_name);
+  require(loaded->get_name() == mstr::path_to_utf8(survey_path.filename()) &&
+              loaded->get_children().size() == 2 && loaded_station &&
+              loaded_station->get_base_path() == station_path && loaded_station->get_child(7),
+          "scanning did not preserve UTF-8 survey/station identity");
+  require(loaded->get_runs_data(station_name).size() == 1, "UTF-8 station selection failed");
+  auto selected = loaded->select_only({station_config(station_name)});
+  require(selected->get_children().size() == 1 && selected->get_child(station_name),
+          "selecting a Unicode station changed its identity");
+
+  const auto copy_path = temporary / std::filesystem::path(u8"Copy_\u6d4b");
+  auto copied = std::make_shared<survey_tree_d>(loaded, mstr::path_to_utf8(copy_path));
+  copied->copy_create_structure(loaded);
+  require(std::filesystem::is_directory(copy_path / "stations" / station_path.filename() / "run_007") &&
+              copied->get_child(station_name)->get_child(7),
+          "copying survey structure changed Unicode names");
+  auto from_chars = std::make_shared<survey_tree_d>(survey_text.c_str(), pool);
+  require(from_chars->get_base_path() == survey_path, "UTF-8 character path constructor lost Unicode");
+
+  std::ostringstream listing;
+  {
+    struct restore_output {
+      std::streambuf *previous;
+      ~restore_output() { std::cout.rdbuf(previous); }
+    } restore{std::cout.rdbuf(listing.rdbuf())};
+    loaded->ls();
+  }
+  require(listing.str().find(station_name) != std::string::npos &&
+              listing.str().find(survey_text) != std::string::npos,
+          "survey listing did not emit UTF-8 names and paths");
+  try {
+    loaded->add_child(station_name + "_missing");
+    throw std::runtime_error("missing Unicode station was accepted");
+  } catch (const std::runtime_error &error) {
+    require(std::string(error.what()).find("Directory does not exist (read-only mode): " +
+                                          mstr::path_to_utf8(station_path) + "_missing") != std::string::npos,
+            "Unicode station error lost its path");
+  }
+}
+} // namespace
 
 // std::recursive_mutex survey_d::survey_mutex; // Ensure the global mutex is initialized
 
@@ -28,6 +110,16 @@ void create_inside_thread(std::shared_ptr<survey_tree_d> &tree, const std::strin
 }
 
 int main(int argc, char **argv) {
+  if (argc > 1 && std::string(argv[1]) == "--unicode") {
+    try {
+      test_unicode_names();
+      std::cout << "Unicode survey tests passed\n";
+      return EXIT_SUCCESS;
+    } catch (const std::exception &error) {
+      std::cerr << error.what() << '\n';
+      return EXIT_FAILURE;
+    }
+  }
   // std::filesystem::path survey_path = "/home/bfr/tmp/Eastern_Mining/";
 
   bool small_test = false;

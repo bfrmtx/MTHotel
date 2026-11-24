@@ -1,6 +1,8 @@
 #ifndef SQLITE_HANDLER_HPP
 #define SQLITE_HANDLER_HPP
 
+#include "strings_etc.hpp"
+
 #include <charconv>
 #include <cmath>
 #include <cstdint>
@@ -87,7 +89,7 @@ public:
     const double values[]{frequency, amplitude, phase, amplitude_standard_deviation, phase_standard_deviation};
     for (const double value : values) {
       if (!std::isfinite(value)) {
-        throw std::invalid_argument("Calibration statistics must contain only finite values: " + db_name_.string());
+        throw std::invalid_argument("Calibration statistics must contain only finite values: " + mstr::path_to_utf8(db_name_));
       }
     }
     const std::string query = "INSERT INTO " + quote_identifier(table_name) +
@@ -209,8 +211,7 @@ public:
     if (db_name_.empty()) {
       throw std::invalid_argument("SQLite database path must not be empty");
     }
-    const auto utf8_filename = db_name_.u8string();
-    const std::string filename(utf8_filename.begin(), utf8_filename.end());
+    const std::string filename = mstr::path_to_utf8(db_name_);
     if (filename.find('\0') != std::string::npos) {
       throw std::invalid_argument("SQLite database paths must not contain NUL characters");
     }
@@ -219,7 +220,7 @@ public:
     const int rc = sqlite3_open_v2(filename.c_str(), &raw_database, flags, nullptr);
     database_ptr database(raw_database);
     if (rc != SQLITE_OK) {
-      throw std::runtime_error("Opening SQLite database " + db_name_.string() + ": " +
+      throw std::runtime_error("Opening SQLite database " + mstr::path_to_utf8(db_name_) + ": " +
                                (database ? sqlite3_errmsg(database.get()) : sqlite3_errstr(rc)) +
                                " (SQLite error " + std::to_string(rc) + ")");
     }
@@ -271,7 +272,7 @@ private:
   };
 
   [[noreturn]] void fail(const int rc, const std::string_view operation) {
-    const std::string message = std::string(operation) + " -> " + db_name_.string() + ": " +
+    const std::string message = std::string(operation) + " -> " + mstr::path_to_utf8(db_name_) + ": " +
                                 (database_ ? sqlite3_errmsg(database_.get()) : sqlite3_errstr(rc)) +
                                 " (SQLite error " + std::to_string(rc) + ")";
     close();
@@ -285,7 +286,7 @@ private:
   }
 
   [[noreturn]] void invalid_column(const int column, const std::string_view reason) const {
-    throw std::runtime_error("Invalid SQLite result column " + std::to_string(column + 1) + " in " + db_name_.string() + ": " + std::string(reason));
+    throw std::runtime_error("Invalid SQLite result column " + std::to_string(column + 1) + " in " + mstr::path_to_utf8(db_name_) + ": " + std::string(reason));
   }
 
   static void validate_query(const std::string &query) {
@@ -327,7 +328,7 @@ private:
       }
       const int columns = sqlite3_column_count(statement.get());
       if (expected_columns >= 0 && columns != expected_columns) {
-        throw std::runtime_error("SQLite query in " + db_name_.string() + " returned " + std::to_string(columns) +
+        throw std::runtime_error("SQLite query in " + mstr::path_to_utf8(db_name_) + " returned " + std::to_string(columns) +
                                  " columns; expected " + std::to_string(expected_columns));
       }
       int rc;

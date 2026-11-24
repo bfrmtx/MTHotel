@@ -1,3 +1,15 @@
+# for all
+
+## Windows UTF-8 Path Handling
+
+make sure to use UTF-8 encoding for file paths on Windows. Use functions `path_to_utf8` and `path_from_utf8` for conversions in mstr namespace.
+```cpp
+inline std::string path_to_utf8(const std::filesystem::path &path) 
+
+inline std::filesystem::path path_from_utf8(const std::string &text) 
+```
+We may add GUI software in zwcl_deploy_release.bat for QT deployment purposes.
+
 # cpp directory
 
 In the cpp directory we only accept C++ source and header files.

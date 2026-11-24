@@ -1,6 +1,7 @@
 #ifndef MT_STATION_HPP
 #define MT_STATION_HPP
 #include "mt_response.hpp"
+#include "mt_spectra.hpp"
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -24,36 +25,70 @@ public:
   ~MTStation() = default;
 
   size_t addResponse(const std::shared_ptr<MTResponse> &response) {
-    data.push_back(response);
-    return data.size();
+    zdata.push_back(response);
+    return zdata.size();
   }
 
   size_t addResponse(const MTResponse &response) {
-    data.emplace_back(std::make_shared<MTResponse>(response));
-    return data.size();
+    zdata.emplace_back(std::make_shared<MTResponse>(response));
+    return zdata.size();
   }
 
   size_t addResponses(const std::vector<std::shared_ptr<MTResponse>> &responses) {
     for (const auto &response : responses) {
-      data.push_back(response);
+      zdata.push_back(response);
     }
-    return data.size();
+    return zdata.size();
   }
   size_t addResponses(const std::vector<MTResponse> &responses) {
     for (const auto &response : responses) {
-      data.emplace_back(std::make_shared<MTResponse>(response));
+      zdata.emplace_back(std::make_shared<MTResponse>(response));
     }
-    return data.size();
+    return zdata.size();
   }
 
   std::shared_ptr<MTResponse> getResponse(size_t index) const {
-    if (index < data.size()) {
-      return data[index];
+    if (index < zdata.size()) {
+      return zdata[index];
     }
     return nullptr;
   }
   size_t size() const {
-    return data.size();
+    return zdata.size();
+  }
+
+  /// @brief Append one or more spectral estimates and return the total spectral count.
+  size_t addSpectra(const std::shared_ptr<MTSpectra> &spectrum) {
+    sdata.push_back(spectrum);
+    return sdata.size();
+  }
+
+  size_t addSpectra(const MTSpectra &spectrum) {
+    sdata.emplace_back(std::make_shared<MTSpectra>(spectrum));
+    return sdata.size();
+  }
+
+  size_t addSpectra(const std::vector<std::shared_ptr<MTSpectra>> &spectra) {
+    for (const auto &spectrum : spectra)
+      sdata.push_back(spectrum);
+    return sdata.size();
+  }
+
+  size_t addSpectra(const std::vector<MTSpectra> &spectra) {
+    for (const auto &spectrum : spectra)
+      sdata.emplace_back(std::make_shared<MTSpectra>(spectrum));
+    return sdata.size();
+  }
+
+  std::shared_ptr<MTSpectra> getSpectra(size_t index) const {
+    if (index < sdata.size())
+      return sdata[index];
+    return nullptr;
+  }
+
+  /// @brief Spectral count; size() continues to count impedance responses only.
+  size_t spectra_size() const {
+    return sdata.size();
   }
 
   /// @brief Collect aligned plotting vectors in response order for one independent curve.
@@ -62,13 +97,13 @@ public:
   /// @throws std::runtime_error on a null response or invalid plotting input.
   MTPlotData plot_data(const MTCurve curve) const {
     MTPlotData result;
-    result.f.reserve(data.size());
-    result.value.reserve(data.size());
-    result.error.reserve(data.size());
-    for (size_t i = 0; i < data.size(); ++i) {
-      if (!data[i])
+    result.f.reserve(zdata.size());
+    result.value.reserve(zdata.size());
+    result.error.reserve(zdata.size());
+    for (size_t i = 0; i < zdata.size(); ++i) {
+      if (!zdata[i])
         throw std::runtime_error("MTStation::plot_data: null response at index " + std::to_string(i));
-      const auto point = data[i]->plot_point(curve);
+      const auto point = zdata[i]->plot_point(curve);
       if (!std::isfinite(point.value))
         continue;
       result.f.push_back(point.f);
@@ -85,10 +120,10 @@ public:
   /// @param output Destination stream, defaulting to std::cout. Its formatting is unchanged.
   /// @throws std::runtime_error on a null response or output failure.
   void print_edi_blocks(std::ostream &output = std::cout) const {
-    for (size_t i = 0; i < data.size(); ++i)
-      if (!data[i])
+    for (size_t i = 0; i < zdata.size(); ++i)
+      if (!zdata[i])
         throw std::runtime_error("MTStation::print_edi_blocks: null response at index " + std::to_string(i));
-    if (data.empty())
+    if (zdata.empty())
       return;
 
     std::ostringstream text;
@@ -102,7 +137,7 @@ public:
                                              "TXR.EXP", "TXI.EXP", "TXVAR.EXP",
                                              "TYR.EXP", "TYI.EXP", "TYVAR.EXP"}) {
       std::vector<double> values;
-      for (const auto &response : data)
+      for (const auto &response : zdata)
         values.push_back(response->get_component(component));
       text << '>' << component;
       if (component.starts_with("Z") && component != "ZROT")
@@ -122,8 +157,46 @@ public:
       throw std::runtime_error("MTStation::print_edi_blocks: output failed");
   }
 
+  /// @brief Print Hermitian spectra as SEG-packed >SPECTRA debug blocks.
+  /// @details Preserve spectral order and parameters, with one matrix row per line.
+  /// Real parts go below the diagonal, imaginary parts above it; missing values
+  /// print as nan. This is not a complete EDI export: channel metadata is omitted.
+  /// @param output Destination stream, defaulting to std::cout. Its formatting is unchanged.
+  /// @throws std::runtime_error on a null spectrum, invalid matrix shape or output failure.
+  void print_spc_blocks(std::ostream &output = std::cout) const {
+    for (size_t i = 0; i < sdata.size(); ++i) {
+      if (!sdata[i])
+        throw std::runtime_error("MTStation::print_spc_blocks: null spectrum at index " + std::to_string(i));
+      if (sdata[i]->S.rows() == 0 || sdata[i]->S.rows() != sdata[i]->S.cols())
+        throw std::runtime_error("MTStation::print_spc_blocks: spectral matrix must be nonempty and square at index " + std::to_string(i));
+    }
+    if (sdata.empty())
+      return;
+
+    std::ostringstream text;
+    text.imbue(std::locale::classic());
+    text << std::scientific << std::setprecision(std::numeric_limits<double>::max_digits10 - 1);
+    for (const auto &spectrum : sdata) {
+      text << ">SPECTRA FREQ=" << spectrum->f << " BW=" << spectrum->bw
+           << " AVGT=" << spectrum->avgt << " AVGF=" << spectrum->avgf;
+      if (spectrum->rotspec)
+        text << " ROTSPEC=" << *spectrum->rotspec;
+      text << " //" << spectrum->S.size() << '\n';
+      for (ei row = 0; row < spectrum->S.rows(); ++row) {
+        for (ei col = 0; col < spectrum->S.cols(); ++col)
+          text << ' ' << std::setw(24) << (row < col ? spectrum->S(row, col).imag() : spectrum->S(row, col).real());
+        text << '\n';
+      }
+      text << '\n';
+    }
+    output << text.str();
+    if (!output)
+      throw std::runtime_error("MTStation::print_spc_blocks: output failed");
+  }
+
 private:
-  std::vector<std::shared_ptr<MTResponse>> data;
+  std::vector<std::shared_ptr<MTResponse>> zdata;
+  std::vector<std::shared_ptr<MTSpectra>> sdata;
 };
 
 #endif // MT_STATION_HPP

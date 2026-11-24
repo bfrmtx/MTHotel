@@ -380,17 +380,17 @@ void ptspc_lib::save(const fs::path &top_dir_, const std::string &sub_dir_) {
   if (sub_dir.empty()) {
     sub_dir = this->survey->get_name();
   }
-  fs::path survey_dir = top_dir / sub_dir;
+  fs::path survey_dir = top_dir / mstr::path_from_utf8(sub_dir);
   survey_dir = fs::absolute(survey_dir);
-  std::cout << "Saving survey data to " << survey_dir.string() << std::endl;
+  std::cout << "Saving survey data to " << mstr::path_to_utf8(survey_dir) << std::endl;
 
-  auto result_survey = std::make_shared<survey_tree_d>(this->survey, survey_dir.string());
+  auto result_survey = std::make_shared<survey_tree_d>(this->survey, mstr::path_to_utf8(survey_dir));
   // now we have the survey directory, we create station directories inside
   result_survey->copy_create_structure(this->survey); // create the structure in the new survey tree
   // Note: sa, sa_prz, sa_avg contain scalar data (double), not vectors, so we don't call save_ascii on them
   // The spectrum data will be saved via the proper data serialization mechanism
   for (const auto &run : runs) {
-    fs::path run_dir = survey_dir / "stations" / run->get_parent()->get_name() / run->get_name();
+    fs::path run_dir = survey_dir / "stations" / mstr::path_from_utf8(run->get_parent()->get_name()) / run->get_name();
     pool->detach_task([run, run_dir]() { run->get_raw_spectra()->sa.save_ascii(run_dir); });
     pool->detach_task([run, run_dir]() { run->get_raw_spectra()->sa_prz.save_ascii(run_dir); });
   }

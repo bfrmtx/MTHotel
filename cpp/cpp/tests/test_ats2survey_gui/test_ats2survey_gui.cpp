@@ -46,11 +46,12 @@ int main(int argc, char **argv) {
   if (!check(temporary.isValid(), "temporary directory")) {
     return 1;
   }
-  const QString inputPath = temporary.filePath("input with spaces");
-  const QString surveyPath = temporary.filePath("survey");
-  const QString directoryOutput = temporary.filePath("directory output");
-  const QString surveyOutput = temporary.filePath("survey output");
-  if (!check(QDir().mkpath(inputPath) && QDir().mkpath(surveyPath + "/ts"), "create input directories")) {
+  const QString stationName = QString::fromUtf8("Sar\xC4\xB1\xC3\xA7" "am");
+  const QString inputPath = temporary.filePath("input with spaces " + stationName);
+  const QString surveyPath = temporary.filePath("survey " + stationName);
+  const QString directoryOutput = temporary.filePath("directory output " + stationName);
+  const QString surveyOutput = temporary.filePath("survey output " + stationName);
+  if (!check(QDir().mkpath(inputPath) && QDir().mkpath(surveyPath + "/ts/" + stationName), "create input directories")) {
     return 1;
   }
 
@@ -116,7 +117,7 @@ int main(int argc, char **argv) {
   if (!check(process->arguments() == QStringList{"-i", inputPath, "-o", directoryOutput, "-r", "7"}, "directory arguments") ||
       !check(!start->isEnabled(), "disable controls while running") || !waitForProcess(process) ||
       !check(process->exitCode() == 0, "directory conversion exit code") ||
-      !check(QFileInfo(directoryOutput + "/input with spaces/run_007").isDir(), "directory run output") ||
+      !check(QFileInfo(directoryOutput + "/" + QFileInfo(inputPath).fileName() + "/run_007").isDir(), "directory run output") ||
       !check(log->toPlainText().contains("All conversion tasks finished."), "captured converter output") ||
       !check(start->isEnabled(), "re-enable controls")) {
     return 1;
@@ -136,7 +137,8 @@ int main(int argc, char **argv) {
   start->click();
   if (!check(process->arguments() == QStringList{"-s", surveyPath, "-u", surveyOutput}, "survey automatic arguments") ||
       !waitForProcess(process) || !check(process->exitCode() == 0, "survey conversion exit code") ||
-      !check(log->toPlainText().contains("Survey scanned, found 0 stations."), "survey output captured")) {
+      !check(log->toPlainText().contains("Survey scanned, found 1 stations."), "survey output captured") ||
+      !check(QFileInfo(surveyOutput + "/stations/" + stationName).isDir(), "Unicode station output")) {
     return 1;
   }
 

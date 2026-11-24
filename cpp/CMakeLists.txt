@@ -231,9 +231,11 @@ if(BUILD_QT_PROJECT)
 ENDIF(BUILD_QT_PROJECT)
 
 ## tests
-# Enable testing for the project
-enable_testing()
-add_subdirectory(${CPP_PROJECT_DIR}/tests)
+string(TOUPPER "${CMAKE_BUILD_TYPE}" MTHOTEL_BUILD_TYPE)
+if(NOT MTHOTEL_BUILD_TYPE STREQUAL "RELEASE")
+    enable_testing()
+    add_subdirectory(${CPP_PROJECT_DIR}/tests)
+endif()
     
         # Add Qt include directories globally for header-only usage
         #include_directories(${Qt6Core_INCLUDE_DIRS})

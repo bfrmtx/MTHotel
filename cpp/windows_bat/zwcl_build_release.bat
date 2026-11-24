@@ -1,15 +1,13 @@
 @echo off
 setlocal EnableExtensions
 
-set "VSBT=%ProgramFiles(x86)%\Microsoft Visual Studio\2022\BuildTools"
+call "%~dp0zwcl_config.bat"
+if errorlevel 1 exit /b 1
+
 call "%VSBT%\VC\Auxiliary\Build\vcvars64.bat"
 if errorlevel 1 exit /b 1
 
-if not defined QTDIR set "QTDIR=C:\Qt\6.12.0\msvc2022_64"
-if not defined FFTW_ROOT set "FFTW_ROOT=C:\devel\fftw"
-if not defined SQLite3_ROOT set "SQLite3_ROOT=C:\devel\sqlite3"
 if not defined BOOST_ROOT set "BOOST_ROOT=C:\devel\boost"
-if not defined MTHOTEL_BASE set "MTHOTEL_BASE=%HOMEDRIVE%%HOMEPATH%\mtxsw\mthotel"
 set "PATH=%QTDIR%\bin;%PATH%"
 set "INCLUDE=%FFTW_ROOT%\include;%SQLite3_ROOT%\include;%INCLUDE%"
 set "LIB=%FFTW_ROOT%\lib;%SQLite3_ROOT%\lib;%LIB%"
@@ -23,3 +21,18 @@ cmake --build "%builddir%"
 if errorlevel 1 exit /b 1
 cmake --install "%builddir%"
 if errorlevel 1 exit /b 1
+
+:deploy_prompt
+setlocal EnableDelayedExpansion
+set "deploy_answer="
+set /p "deploy_answer=Do you want to deploy now [Y/n] "
+if not defined deploy_answer (endlocal & goto deploy)
+if /i "!deploy_answer!"=="y" (endlocal & goto deploy)
+if /i "!deploy_answer!"=="n" (endlocal & exit /b 0)
+echo Please enter Y or N.
+endlocal
+goto deploy_prompt
+
+:deploy
+call "%~dp0zwcl_deploy_release.bat"
+exit /b %errorlevel%

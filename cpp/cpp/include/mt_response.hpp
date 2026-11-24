@@ -9,6 +9,7 @@ using std::complex;
 #include <complex>
 #include <iostream>
 #include <limits>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -53,7 +54,18 @@ struct MTResponse_struct {
   Tipper T;        // Tip vector (optional)
   TipperErr T_err; // Tip vector error (optional), standard deviations
   coherency C = coherency::Constant(std::numeric_limits<double>::quiet_NaN());
-  double f;        // Hz, this value can't be negative or zero
+  double f; // Hz, this value can't be negative or zero
+};
+
+/// @brief One spectral estimate, using S(i,j) = <channel_i * conjugate(channel_j)>.
+/// @details EDI adapter axes use Hx, Hy, Hz, Ex, Ey, Ez, remote order. Missing spectra are NaN.
+struct SPCResponse_struct {
+  Eigen::MatrixXcd S;
+  double avgt = 1.0;              ///< Number of independent averages in time (not seconds).
+  double avgf = 1.0;              ///< Number of independent averages in frequency.
+  std::optional<double> rotspec;  ///< Degrees from true north; absent means measurement directions.
+  double f = 0.0;                 ///< Center frequency in Hz.
+  double bw = 0.0;                ///< Half-power bandwidth in Hz.
 };
 
 class MTResponse {
@@ -68,6 +80,9 @@ public:
   double f;                                                                    // Hz, this value can't be negative or zero
   double zrot = 0;                                                             // Z rotation angle in degrees
   double trot = 0;                                                             // Tipper rotation angle in degrees
+  double bw;                                                                   // Bandwidth in Hz
+  double avgt;                                                                 // Averaging time in seconds
+  double rotspec;                                                              // ?
   // end of MTResponse_struct members as individual members
   static constexpr Eigen::Index xx = 0;    ///< Zxx component, also for error
   static constexpr Eigen::Index xy = 1;    ///< Zxy component, also for error

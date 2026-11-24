@@ -665,17 +665,17 @@ public:
     }
     // both must exist, otherwise we cannot read the header and the data
     if (!std::filesystem::exists(json_file)) {
-      std::cerr << "JSON file does not exist: " << json_file << std::endl;
+      std::cerr << "JSON file does not exist: " << mstr::path_to_utf8(json_file) << std::endl;
       return;
     }
     if (!std::filesystem::exists(atss_file)) {
-      std::cerr << "ATSS file does not exist: " << atss_file << std::endl;
+      std::cerr << "ATSS file does not exist: " << mstr::path_to_utf8(atss_file) << std::endl;
       std::cerr << "Samples will be set to 0" << std::endl;
       this->pt.samples = 0;
     } else {
       this->pt.samples = static_cast<size_t>(std::filesystem::file_size(atss_file) / sizeof(double));
       if (this->pt.samples == 0) {
-        std::cerr << "ATSS file has zero samples: " << atss_file << std::endl;
+        std::cerr << "ATSS file has zero samples: " << mstr::path_to_utf8(atss_file) << std::endl;
       }
     }
 
@@ -967,11 +967,11 @@ public:
 
     if (!std::filesystem::exists(in_json_file)) {
       std::ostringstream err_str((std::string("channel::") + __func__), std::ios_base::ate);
-      err_str << "::file not exists " << in_json_file;
+      err_str << "::file not exists " << mstr::path_to_utf8(in_json_file);
       throw std::runtime_error(err_str.str());
     }
 
-    std::stringstream ss(in_json_file.stem().string());
+    std::stringstream ss(mstr::path_to_utf8(in_json_file.stem()));
     std::string item;
     size_t i = 0;
     while (std::getline(ss, item, '_')) {
@@ -990,7 +990,7 @@ public:
 
     if (i != 5) {
       std::ostringstream err_str((std::string("channel::") + __func__), std::ios_base::ate);
-      err_str << "::error parsing filename " << in_json_file;
+      err_str << "::error parsing filename " << mstr::path_to_utf8(in_json_file);
       this->pt.clear();
       throw std::runtime_error(err_str.str());
     }
@@ -1003,12 +1003,12 @@ public:
 
   std::filesystem::path get_json_filepath() const {
     std::filesystem::path jsn(this->filepath_wo_ext.parent_path());
-    return jsn /= this->filename(".json");
+    return jsn /= mstr::path_from_utf8(this->filename(".json"));
   }
 
   std::filesystem::path get_atss_filepath() const {
     std::filesystem::path atsf(this->filepath_wo_ext.parent_path());
-    return atsf /= this->filename(".atss");
+    return atsf /= mstr::path_from_utf8(this->filename(".atss"));
   }
 
   /// @brief Get the file path without extension
@@ -1126,7 +1126,7 @@ public:
   }
 
   std::filesystem::path set_dir(const std::filesystem::path &dir_only) {
-    this->filepath_wo_ext = dir_only / this->filename();
+    this->filepath_wo_ext = dir_only / mstr::path_from_utf8(this->filename());
     return this->filepath_wo_ext;
   }
 
@@ -1518,7 +1518,7 @@ public:
 
     std::filesystem::path filepath = this->filepath_wo_ext;
     if (std::filesystem::is_directory(filepath))
-      filepath /= this->filename(".json");
+      filepath /= mstr::path_from_utf8(this->filename(".json"));
     else
       filepath.replace_extension(".json");
     std::ofstream file;
@@ -1675,7 +1675,7 @@ public:
     if (!this->infile.is_open()) {
       this->infile.close();
       std::ostringstream err_str(__func__, std::ios_base::ate);
-      err_str << "::can not open, file not open " << this->get_atss_filepath();
+      err_str << "::can not open, file not open " << mstr::path_to_utf8(this->get_atss_filepath());
       throw std::runtime_error(err_str.str());
     }
 
@@ -1698,13 +1698,13 @@ public:
 
     if (!this->infile.is_open()) {
       std::ostringstream err_str(__func__, std::ios_base::ate);
-      err_str << "::file is NOT open! " << this->get_atss_filepath();
+      err_str << "::file is NOT open! " << mstr::path_to_utf8(this->get_atss_filepath());
       throw std::runtime_error(err_str.str());
     }
 
     if (samples > this->samples()) {
       std::ostringstream err_str(__func__, std::ios_base::ate);
-      err_str << "::samples to skip are more than total samples " << this->get_atss_filepath();
+      err_str << "::samples to skip are more than total samples " << mstr::path_to_utf8(this->get_atss_filepath());
       throw std::runtime_error(err_str.str());
     }
 
@@ -1715,13 +1715,13 @@ public:
   int64_t shift_to_read_time(const p_timer &new_tt) {
     if (!this->infile.is_open()) {
       std::ostringstream err_str(__func__, std::ios_base::ate);
-      err_str << "::file is NOT open! " << this->get_atss_filepath();
+      err_str << "::file is NOT open! " << mstr::path_to_utf8(this->get_atss_filepath());
       throw std::runtime_error(err_str.str());
     }
 
     if (new_tt < this->pt) {
       std::ostringstream err_str(__func__, std::ios_base::ate);
-      err_str << "::new time is earlier than start time " << this->get_atss_filepath();
+      err_str << "::new time is earlier than start time " << mstr::path_to_utf8(this->get_atss_filepath());
       throw std::runtime_error(err_str.str());
     }
 

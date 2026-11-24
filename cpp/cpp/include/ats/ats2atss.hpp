@@ -131,7 +131,7 @@ public:
     // Extract station name safely from path hierarchy
     auto path = ats_file->get_ats_path();
     if (path.has_parent_path() && path.parent_path().has_parent_path()) {
-      this->chan->tmp_station = path.parent_path().parent_path().filename().string();
+      this->chan->tmp_station = mstr::path_to_utf8(path.parent_path().parent_path().filename());
       this->chan->tmp_origin = path.parent_path();
     } else {
       // Fallback if path hierarchy is insufficient
@@ -178,7 +178,7 @@ public:
       this->ats_file->prepare_read_data(); // opens the file, skips the header and seeks to the start of the data
       do {
         if (!samples_read) {
-          std::cout << "converted " << chan->get_atss_filepath() << " old LSB : " << lsb << std::endl;
+          std::cout << "converted " << mstr::path_to_utf8(chan->get_atss_filepath()) << " old LSB : " << lsb << std::endl;
         }
         dbls.resize(ats_file->ats_read_int_doubles(ints));
         // break if 0 is returned, that we have if EOF reached
@@ -227,11 +227,11 @@ public:
   ats_run_ats(const std::filesystem::path &measdocxml) :
       measdocxml(measdocxml) {
     if (!std::filesystem::exists(this->measdocxml)) {
-      throw std::runtime_error("measdocxml path does not exist: " + this->measdocxml.string());
+      throw std::runtime_error("measdocxml path does not exist: " + mstr::path_to_utf8(this->measdocxml));
     }
     this->measdocxml = std::filesystem::canonical(this->measdocxml);
     if (!std::filesystem::is_regular_file(this->measdocxml)) {
-      throw std::runtime_error("measdocxml path is not a regular file: " + this->measdocxml.string());
+      throw std::runtime_error("measdocxml path is not a regular file: " + mstr::path_to_utf8(this->measdocxml));
     }
   }
   std::vector<std::filesystem::path> extract_ats_files() {
@@ -240,7 +240,7 @@ public:
     std::ifstream in(this->measdocxml);
     std::string line;
     if (!in.is_open()) {
-      throw std::runtime_error("Failed to open measdoc.xml: " + this->measdocxml.string());
+      throw std::runtime_error("Failed to open measdoc.xml: " + mstr::path_to_utf8(this->measdocxml));
     }
     // this regex matches the <ats_data_file>...</ats_data_file> tags, ([^<]+) means any characters except '<'
     std::regex re("<ats_data_file>([^<]+)</ats_data_file>");
@@ -248,7 +248,7 @@ public:
       std::smatch match;
       if (std::regex_search(line, match, re)) {
         std::string ats_file = match[1].str();
-        files.push_back(this->measdocxml.parent_path() / ats_file);
+        files.push_back(this->measdocxml.parent_path() / mstr::path_from_utf8(ats_file));
         if (files.size() > max_runs) {
           std::cerr << "Warning: More than " << max_runs << " ATS files found in measdoc.xml, only the first " << max_runs << " will be processed." << std::endl;
           break; // limit to max_runs
@@ -267,14 +267,14 @@ public:
     this->ats_files.clear(); // clear the old files
     auto ats_files_tmp = this->extract_ats_files();
     if (ats_files_tmp.empty()) {
-      std::cerr << "No ATS files found in measdoc.xml: " << this->measdocxml << std::endl;
+      std::cerr << "No ATS files found in measdoc.xml: " << mstr::path_to_utf8(this->measdocxml) << std::endl;
       return; // no ATS files, nothing to do
     }
     for (const auto &ats_file : ats_files_tmp) {
       auto ats_conv = std::make_shared<ats2atss>(ats_file);
       auto chan = ats_conv->convert_header();
       if (chan == nullptr) {
-        std::cerr << "Failed to convert ATS file: " << ats_file << std::endl;
+        std::cerr << "Failed to convert ATS file: " << mstr::path_to_utf8(ats_file) << std::endl;
         continue; // skip this file
       } else {
         ats_files.push_back(ats_file);
@@ -297,7 +297,7 @@ public:
     std::shared_lock lock(mutex_);
 
     if (!std::filesystem::exists(out_dir)) {
-      throw std::runtime_error("Output directory does not exist: " + out_dir.string());
+      throw std::runtime_error("Output directory does not exist: " + mstr::path_to_utf8(out_dir));
     }
     for (auto &chan : channels) {
       if (chan) {
@@ -373,11 +373,11 @@ public:
   station_ats(const std::filesystem::path &basePath) :
       basePath(basePath) {
     if (!std::filesystem::exists(this->basePath)) {
-      throw std::runtime_error("station path does not exist: " + this->basePath.string());
+      throw std::runtime_error("station path does not exist: " + mstr::path_to_utf8(this->basePath));
     }
     this->basePath = std::filesystem::canonical(this->basePath);
     if (!std::filesystem::is_directory(this->basePath)) {
-      throw std::runtime_error("station path is not a directory: " + this->basePath.string());
+      throw std::runtime_error("station path is not a directory: " + mstr::path_to_utf8(this->basePath));
     }
   }
 
@@ -391,7 +391,7 @@ public:
         run->scan();
       }
     }
-    std::cout << "Found " << runs.size() << " measdoc.xml files in " << basePath << std::endl;
+    std::cout << "Found " << runs.size() << " measdoc.xml files in " << mstr::path_to_utf8(basePath) << std::endl;
   }
 
   void ls() const {
@@ -413,18 +413,18 @@ public:
   survey_ats(const std::filesystem::path &basePath) :
       basePath(basePath) {
     if (!std::filesystem::exists(basePath)) {
-      throw std::runtime_error("survey path does not exist: " + basePath.string());
+      throw std::runtime_error("survey path does not exist: " + mstr::path_to_utf8(basePath));
     }
     this->basePath = std::filesystem::canonical(this->basePath);
     if (!std::filesystem::is_directory(this->basePath)) {
-      throw std::runtime_error("survey path is not a directory: " + this->basePath.string());
+      throw std::runtime_error("survey path is not a directory: " + mstr::path_to_utf8(this->basePath));
     }
     this->basePath = this->basePath / "ts";
     if (!std::filesystem::exists(this->basePath)) {
-      throw std::runtime_error("survey path does not contain 'ts' directory: " + this->basePath.string());
+      throw std::runtime_error("survey path does not contain 'ts' directory: " + mstr::path_to_utf8(this->basePath));
     }
     if (!std::filesystem::is_directory(this->basePath)) {
-      throw std::runtime_error("survey path 'ts' is not a directory: " + this->basePath.string());
+      throw std::runtime_error("survey path 'ts' is not a directory: " + mstr::path_to_utf8(this->basePath));
     }
   }
 
@@ -433,7 +433,7 @@ public:
     for (const auto &entry : std::filesystem::directory_iterator(basePath)) {
       if (entry.is_directory()) {
         auto station = std::make_shared<station_ats>(entry.path());
-        stations[entry.path().filename().string()] = station;
+        stations[mstr::path_to_utf8(entry.path().filename())] = station;
         station->scan(); // scan the station for runs
       }
     }
@@ -442,17 +442,18 @@ public:
   void ls() const {
     std::shared_lock lock(mutex_);
     for (const auto &[station_name, station] : stations) {
-      std::cout << "Station: " << station_name << " in " << station->basePath << "\n";
+      std::cout << "Station: " << station_name << " in " << mstr::path_to_utf8(station->basePath) << "\n";
       station->ls(); // list runs in the station
     }
   }
 
   std::filesystem::path basePath;                               ///< base path for the survey, e.g. /survey/Northern_Mining/ts
-  std::map<std::string, std::shared_ptr<station_ats>> stations; ///< map of station names to station objects
+  std::map<std::string, std::shared_ptr<station_ats>> stations; ///< map of UTF-8 station names to station objects
   mutable std::shared_mutex mutex_;
   const bool verbose = false; ///< verbose output
 };
 
+/// Arguments contain UTF-8 bytes; the Windows executable converts its native wide arguments.
 class command_line_options_ats2atss {
 public:
   command_line_options_ats2atss(int argc, char **argv) {

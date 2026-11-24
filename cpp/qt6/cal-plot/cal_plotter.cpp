@@ -70,7 +70,7 @@ QString inputDividerLabel(const ADU inputDiv) {
 
 QString calibrationName(const calibration &source) {
   if (!source.file_path_in.empty()) {
-    const QString fileName = QString::fromStdString(source.file_path_in.filename().string());
+    const QString fileName = QString::fromStdString(mstr::path_to_utf8(source.file_path_in.filename()));
     if (fileName.endsWith(".txt", Qt::CaseInsensitive) || fileName.endsWith(".xml", Qt::CaseInsensitive)) {
       return QString("%1 | %2, chopper %3")
           .arg(fileName, QString::fromStdString(source.get_sensor_and_serial()), QString::fromStdString(source.chopper2string()));
@@ -410,7 +410,7 @@ bool CalPlotter::loadFile(const QString &fileName, QString &error) {
     }
     calibration source;
     QList<calibration> pending;
-    const std::filesystem::path path(fileName.toStdString());
+    const std::filesystem::path path = mstr::path_from_utf8(fileName.toUtf8().toStdString());
     const bool chopperOn = chopperButton->isChecked();
     const ChopperStatus chopper = chopperOn ? ChopperStatus::on : ChopperStatus::off;
     if (fileName.endsWith(".json", Qt::CaseInsensitive)) {
@@ -641,7 +641,7 @@ void CalPlotter::updateTree() {
                                           .arg(entry.get_resistance())
                                           .arg(entry.get_capacitance()) // in nF as it is labelled and stored
                                           .arg(entry.get_sampling_rate())
-                                    : QString::fromStdString(entry.file_path_in.string());
+                                    : QString::fromStdString(mstr::path_to_utf8(entry.file_path_in));
     item->setToolTip(0, description);
     item->setData(0, calibrationIndexRole, index);
     item->setFlags(item->flags() | Qt::ItemIsUserCheckable);

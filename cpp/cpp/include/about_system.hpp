@@ -7,7 +7,7 @@
 #if !defined(_WIN32)
 #include <unistd.h>
 #endif
-#if defined(_MSC_VER)
+#if defined(_WIN32)
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
@@ -24,6 +24,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <string>
+#include <system_error>
 #include <vector>
 
 std::filesystem::path get_exec_dir() {
@@ -31,9 +32,17 @@ std::filesystem::path get_exec_dir() {
   // Get the path to the currently running executable
   std::filesystem::path result;
 #if defined(_WIN32)
-  char buffer[MAX_PATH];
-  GetModuleFileNameA(NULL, buffer, MAX_PATH);
-  result = std::filesystem::path(buffer);
+  std::vector<wchar_t> buffer(MAX_PATH);
+  for (;;) {
+    const DWORD length = GetModuleFileNameW(nullptr, buffer.data(), static_cast<DWORD>(buffer.size()));
+    if (length == 0)
+      throw std::system_error(static_cast<int>(GetLastError()), std::system_category(), "GetModuleFileNameW");
+    if (length < buffer.size()) {
+      result = std::filesystem::path(std::wstring(buffer.data(), length));
+      break;
+    }
+    buffer.resize(buffer.size() * 2);
+  }
 #elif defined(__APPLE__)
   char buffer[PATH_MAX];
   uint32_t size = sizeof(buffer);
@@ -102,10 +111,16 @@ std::filesystem::path working_dir_data(const std::string filename) {
   result /= "data";
 
   if (!std::filesystem::exists(result)) {
+#if defined(_WIN32)
+    if (const wchar_t *env_p = _wgetenv(L"MTHotel_data")) {
+      result = std::filesystem::path(env_p);
+    }
+#else
     if (const char *env_p = std::getenv("MTHotel_data")) {
       std::cout << "Your PATH is: " << env_p << '\n';
       result = std::string(env_p);
     }
+#endif
   }
 
   // procmt we have procmt/bin procmt/data and so on - want maybe data info.db or cal MFS.txt

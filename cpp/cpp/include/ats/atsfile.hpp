@@ -133,7 +133,7 @@ public:
       :
       ats_filename(ats_filename) {
     if (!std::filesystem::exists(ats_filename)) {
-      throw std::runtime_error("File does not exist: " + ats_filename.string());
+      throw std::runtime_error("File does not exist: " + mstr::path_to_utf8(ats_filename));
     }
     this->read_atsheader();
   }
@@ -176,7 +176,7 @@ public:
   /// @note replaces old set_new_filename(...) function with exists_check = false to be called
   void set_ats_filename(const std::filesystem::path &ats_filename, const bool exists_check = false) {
     if (exists_check && !std::filesystem::exists(ats_filename)) {
-      throw std::runtime_error("File does not exist: " + ats_filename.string());
+      throw std::runtime_error("File does not exist: " + mstr::path_to_utf8(ats_filename));
     }
     this->ats_read_count = 0;        // reset read count
     this->ats_write_count = 0;       // reset write count
@@ -195,12 +195,12 @@ public:
     }
     this->ats_data_in_file.open(this->ats_filename, std::ios::binary);
     if (!this->ats_data_in_file.is_open()) {
-      throw std::runtime_error("Could not open file for reading: " + this->ats_filename.string());
+      throw std::runtime_error("Could not open file for reading: " + mstr::path_to_utf8(this->ats_filename));
     }
     // Seek to start of data (header size)
     this->ats_data_in_file.seekg(sizeof(ATSHeader_80), std::ios::beg);
     if (!this->ats_data_in_file.good()) {
-      throw std::runtime_error("Failed to seek to start of data in file: " + this->ats_filename.string());
+      throw std::runtime_error("Failed to seek to start of data in file: " + mstr::path_to_utf8(this->ats_filename));
     }
     this->ats_read_count = 0; // reset read count
     return true;
@@ -258,14 +258,14 @@ public:
         break; // EOF reached: stop, but keep the samples already collected in this (last) chunk
       }
       if (this->ats_data_in_file.bad()) {
-        throw std::runtime_error("Failed to read sample from file: " + this->ats_filename.string());
+        throw std::runtime_error("Failed to read sample from file: " + mstr::path_to_utf8(this->ats_filename));
       }
       // convert to double if needed
       data.push_back(sample);
       ++read_count; // increment read count
     }
     if (read_count == 0) {
-      std::cerr << "Number of samples read from file: " << this->ats_filename << std::endl;
+      std::cerr << "Number of samples read from file: " << mstr::path_to_utf8(this->ats_filename) << std::endl;
       return 0; // no samples read
     }
     // if data.size() != ints_doubles.size(), we resize it
@@ -297,12 +297,12 @@ public:
     }
     this->ats_data_out_file.open(this->ats_filename, std::ios::binary | std::ios::out | std::ios::trunc);
     if (!this->ats_data_out_file.is_open()) {
-      throw std::runtime_error("Could not open file for writing: " + this->ats_filename.string());
+      throw std::runtime_error("Could not open file for writing: " + mstr::path_to_utf8(this->ats_filename));
     }
     // Write the header first
     this->ats_data_out_file.write(reinterpret_cast<const char *>(&this->atsheader_bin), sizeof(ATSHeader_80));
     if (!this->ats_data_out_file.good()) {
-      throw std::runtime_error("Failed to write ATS header to file: " + this->ats_filename.string());
+      throw std::runtime_error("Failed to write ATS header to file: " + mstr::path_to_utf8(this->ats_filename));
     }
     this->ats_write_count = 0; // reset write count
     return true;
@@ -375,12 +375,12 @@ public:
   void read_atsheader() {
     std::ifstream file(this->ats_filename, std::ios::binary);
     if (!file.is_open()) {
-      throw std::runtime_error("Could not open file: " + this->ats_filename.string());
+      throw std::runtime_error("Could not open file: " + mstr::path_to_utf8(this->ats_filename));
     }
     // Read the header
     file.read(reinterpret_cast<char *>(&this->atsheader_bin), sizeof(this->atsheader_bin));
     if (file.gcount() != sizeof(this->atsheader_bin)) {
-      throw std::runtime_error("Failed to read ATS header from file: " + this->ats_filename.string());
+      throw std::runtime_error("Failed to read ATS header from file: " + mstr::path_to_utf8(this->ats_filename));
     }
     file.close();
     this->is_ok = true; // Mark the header as successfully read
@@ -400,17 +400,17 @@ public:
     if (new_file) {
       file.open(this->ats_filename, std::ios::binary | std::ios::trunc);
     } else if (!std::filesystem::exists(this->ats_filename)) {
-      throw std::runtime_error("File does not exist: " + this->ats_filename.string());
+      throw std::runtime_error("File does not exist: " + mstr::path_to_utf8(this->ats_filename));
     } else {
       file.open(this->ats_filename, std::ios::binary | std::ios::in | std::ios::out);
     }
     if (!file.is_open()) {
-      throw std::runtime_error("Could not open file for writing: " + this->ats_filename.string());
+      throw std::runtime_error("Could not open file for writing: " + mstr::path_to_utf8(this->ats_filename));
     }
     // Write the header
     file.write(reinterpret_cast<const char *>(&this->atsheader_bin), sizeof(this->atsheader_bin));
     if (!file) {
-      throw std::runtime_error("Failed to write ATS header to file: " + this->ats_filename.string());
+      throw std::runtime_error("Failed to write ATS header to file: " + mstr::path_to_utf8(this->ats_filename));
     }
     file.close();
     is_ok = true; // Mark the header as successfully written / read
@@ -731,7 +731,7 @@ public:
       throw std::runtime_error("ATS header not read successfully.");
     }
     if (!name_only) {
-      return gen_xmlfilename().string(); // return the full path
+      return mstr::path_to_utf8(gen_xmlfilename()); // return the full path
     }
     return gen_xmlfilename().filename().string(); // return only the filename
   }
@@ -764,7 +764,7 @@ public:
   /// @brief Get the site name from the ATS filename; file is in ts/site_name/meas_date_time/xxx.ats
   /// @return The site_name as a std::string
   std::string site_name_ats() const {
-    return this->ats_filename.parent_path().parent_path().filename().string();
+    return mstr::path_to_utf8(this->ats_filename.parent_path().parent_path().filename());
   }
 
   std::string get_ats_filename(const size_t &run = 99) const {
@@ -1081,7 +1081,7 @@ public:
   /// @brief Get the run number from the ATS filename
   /// @return int64_t indicating the run number
   int64_t get_ats_run() const {
-    if (!this->ats_filename.string().size())
+    if (this->ats_filename.empty())
       return 0;
     std::string base = this->ats_filename.stem().string();
 

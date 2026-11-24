@@ -1,7 +1,9 @@
 # Windows
 
-Run `zwcl_build_release.bat` and then `zwcl_deploy_release.bat` from this
-directory. The default installation is `%USERPROFILE%\mtxsw\mthotel\install\MTHotel`;
+Run `zwcl_build_release.bat`; it offers to run `zwcl_deploy_release.bat` after
+installation. You can also run the deployment script separately. Both scripts load
+their shared defaults from `zwcl_config.bat` in the same directory. The default
+installation is `%USERPROFILE%\mtxsw\mthotel\install\MTHotel`;
 the deployment is in `mthotel_zip_dir\mthotel` and the archive is `mthotel.zip`
 under `%USERPROFILE%\mtxsw\mthotel`. Set `MTHOTEL_BASE` to change that root.
 The scripts also accept `QTDIR`, `BOOST_ROOT`, `FFTW_ROOT`, and `SQLite3_ROOT`

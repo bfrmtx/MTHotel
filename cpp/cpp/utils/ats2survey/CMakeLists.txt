@@ -11,6 +11,9 @@ project(ats2survey LANGUAGES CXX)
 
 # Executable
 add_executable(ats2survey main.cpp)
+if(MINGW)
+    target_link_options(ats2survey PRIVATE -municode)
+endif()
 #target_link_libraries(ats2survey PRIVATE ats2surv)
 target_link_libraries (${PROJECT_NAME}
     PRIVATE tinyxml2

@@ -153,12 +153,13 @@ public:
     pool = pool_ptr;
     // directory must exist or created before using it
     if (!fs::exists(basePath) || !fs::is_directory(basePath)) {
-      std::cerr << "Directory does not exist: " << basePath << "\n";
-      throw std::runtime_error("Directory does not exist: " + basePath.string());
+      std::cerr << "Directory does not exist: " << mstr::path_to_utf8(basePath) << "\n";
+      throw std::runtime_error("Directory does not exist: " + mstr::path_to_utf8(basePath));
     }
     // this->scan(channel_numbers);
     // this->logger << "run_d: Scanned " << basePath << ", found " << this->size() << " channels.\n";
-    this->number = std::regex_search(basePath.string(), std::regex(R"(run_(\d+))")) ? std::stoul(std::regex_replace(basePath.string(), std::regex(R"(.*run_(\d+).*)"), "$1")) : SIZE_MAX;
+    const auto path_text = mstr::path_to_utf8(basePath);
+    this->number = std::regex_search(path_text, std::regex(R"(run_(\d+))")) ? std::stoul(std::regex_replace(path_text, std::regex(R"(.*run_(\d+).*)"), "$1")) : SIZE_MAX;
   }
 
   size_t scan(const std::optional<std::vector<bool>> &channel_flags = std::nullopt) {
@@ -170,7 +171,7 @@ public:
 
     size_t count = 0;
     for (const auto &entry : fs::directory_iterator(basePath)) {
-      if (entry.is_regular_file() && entry.path().filename().string().ends_with(".json")) {
+      if (entry.is_regular_file() && entry.path().extension() == ".json") {
         size_t channel_no = mstr::channel_number_from_channel_file(entry.path());
         if (channel_no != SIZE_MAX && channel_no < max_survey_channels) {
           // If selective loading is requested, skip channels that are not flagged
@@ -303,7 +304,7 @@ public:
     std::shared_lock lock(mutex_);
     for (const auto &channel : channels) {
       if (channel) {
-        std::cout << indent_str << "Channel " << channel->get_channel_no() << ": " << channel->get_filepath_wo_ext() << "\n";
+        std::cout << indent_str << "Channel " << channel->get_channel_no() << ": " << mstr::path_to_utf8(channel->get_filepath_wo_ext()) << "\n";
       }
     }
   }
@@ -326,13 +327,13 @@ public:
 
   std::string get_name() const {
     std::shared_lock lock(mutex_);
-    if (this->basePath.filename().string().empty())
+    if (this->basePath.filename().empty())
       return "";
     // filename returns the last part of the path in case of a directory
     // in case of a file, it returns the file name with extension; w/o extension use stem()
     // a complete path would be this->basePath.string()
     // in many cases you use "canonical" paths, so the input is converted to absolute paths without symlinks
-    return this->basePath.filename().string();
+    return mstr::path_to_utf8(this->basePath.filename());
   }
 
   std::filesystem::path get_basepath() const {
@@ -471,6 +472,7 @@ private:
 /// @details The tree consists of nodes representing surveys, stations, and runs, each mapped to directories on the filesystem.
 /// @details Each node can have multiple child nodes, allowing for a flexible organization of survey data.
 /// @details The class provides thread-safe access and modification of the tree structure using shared mutexes.
+/// @details String paths and node names are UTF-8; filesystem paths retain their native encoding.
 class survey_tree_d : public std::enable_shared_from_this<survey_tree_d> {
 private:
   std::weak_ptr<survey_tree_d> parent;
@@ -491,11 +493,12 @@ public:
   /// @brief destructor
   ~survey_tree_d() = default;
 
-#if defined(_MSC_VER)
-  /// @brief Windows: std::filesystem::path does not convert implicitly to std::string
-  survey_tree_d(const std::filesystem::path &name_, std::shared_ptr<BS::thread_pool<BS::tp::none>> pool_ptr, size_t run_digits_ = 3, const bool &read_only_ = true, const bool &verbose_ = false)
-      : survey_tree_d(name_.string(), pool_ptr, run_digits_, read_only_, verbose_) {}
-#endif
+  survey_tree_d(const std::string &name_, std::shared_ptr<BS::thread_pool<BS::tp::none>> pool_ptr, size_t run_digits_ = 3, const bool &read_only_ = true, const bool &verbose_ = false)
+      : survey_tree_d(mstr::path_from_utf8(name_), pool_ptr, run_digits_, read_only_, verbose_) {}
+
+  survey_tree_d(const char *name_, std::shared_ptr<BS::thread_pool<BS::tp::none>> pool_ptr, size_t run_digits_ = 3, const bool &read_only_ = true, const bool &verbose_ = false)
+      : survey_tree_d(std::string(name_), pool_ptr, run_digits_, read_only_, verbose_) {}
+
   /// @brief Constructor for the main survey node (top-level)
   /// @param name_ Name of the survey and therefore the base directory
   /// @param pool_ptr Thread pool pointer for parallel tasks
@@ -504,22 +507,22 @@ public:
   /// @param verbose_ If true, verbose logging is enabled
   /// @throws runtime_error if the base directory does not exist in read-only mode or if directory creation fails in write mode
   /// @details This constructor initializes the survey_tree_d instance as the top-level survey node. IT DOES NOT SCAN FOR CHILD NODES! USE SCAN METHOD FOR THAT.
-  survey_tree_d(const std::string &name_, std::shared_ptr<BS::thread_pool<BS::tp::none>> pool_ptr, size_t run_digits_ = 3, const bool &read_only_ = true, const bool &verbose_ = false) {
+  survey_tree_d(const std::filesystem::path &name_, std::shared_ptr<BS::thread_pool<BS::tp::none>> pool_ptr, size_t run_digits_ = 3, const bool &read_only_ = true, const bool &verbose_ = false) {
     this->type = NodeType::survey;
     this->pool = pool_ptr;
     if (!pool_ptr) {
       throw std::runtime_error("Thread pool must be provided for survey level node");
     }
-    this->basePath = fs::path{name_};
+    this->basePath = name_;
     this->read_only = read_only_;
     this->verbose = verbose_;
     this->run_digits = run_digits_;
     if (this->read_only) {
       if (!fs::exists(this->basePath) || !fs::is_directory(this->basePath)) {
         if (verbose) {
-          logger << "Directory does not exist (read-only mode): " << this->basePath << "\n";
+          logger << "Directory does not exist (read-only mode): " << mstr::path_to_utf8(this->basePath) << "\n";
         }
-        throw std::runtime_error("Directory does not exist (read-only mode): " + this->basePath.string());
+        throw std::runtime_error("Directory does not exist (read-only mode): " + mstr::path_to_utf8(this->basePath));
       }
     } else {
       // create basePath directory if it does not exist
@@ -527,11 +530,11 @@ public:
         try {
           fs::create_directories(this->basePath);
         } catch (const fs::filesystem_error &e) {
-          logger << "Failed to create directory: " << this->basePath << " (" << e.what() << ")\n";
-          throw std::runtime_error("Failed to create directory: " + this->basePath.string() + " (" + e.what() + ")");
+          logger << "Failed to create directory: " << mstr::path_to_utf8(this->basePath) << " (" << e.what() << ")\n";
+          throw std::runtime_error("Failed to create directory: " + mstr::path_to_utf8(this->basePath) + " (" + e.what() + ")");
         }
         if (verbose) {
-          logger << "Created directory: " << this->basePath << "\n";
+          logger << "Created directory: " << mstr::path_to_utf8(this->basePath) << "\n";
         }
       }
     }
@@ -547,8 +550,8 @@ public:
       // check that stations directory exists
       fs::path stations_path = this->basePath / "stations";
       if (!fs::exists(stations_path) || !fs::is_directory(stations_path)) {
-        logger << "Stations directory does not exist (read-only mode): " << stations_path << "\n";
-        throw std::runtime_error("Stations directory does not exist (read-only mode): " + stations_path.string());
+        logger << "Stations directory does not exist (read-only mode): " << mstr::path_to_utf8(stations_path) << "\n";
+        throw std::runtime_error("Stations directory does not exist (read-only mode): " + mstr::path_to_utf8(stations_path));
       }
     }
   }
@@ -562,10 +565,10 @@ public:
     }
     this->type = NodeType::survey; // allow for survey only
     this->read_only = false;       // always false for copy constructor, because we create a new instance for working
-    this->basePath = fs::path{name_};
+    this->basePath = mstr::path_from_utf8(name_);
     // path can not be the same as rhs->basePath
     if (this->basePath == rhs->basePath) {
-      throw std::runtime_error("Cannot copy construct to the same basePath: " + this->basePath.string());
+      throw std::runtime_error("Cannot copy construct to the same basePath: " + mstr::path_to_utf8(this->basePath));
     }
     this->pool = rhs->pool;
     this->verbose = rhs->verbose;
@@ -575,11 +578,11 @@ public:
       try {
         fs::create_directories(this->basePath);
       } catch (const fs::filesystem_error &e) {
-        logger << "Failed to create directory: " << this->basePath << " (" << e.what() << ")\n";
-        throw std::runtime_error("Failed to create directory: " + this->basePath.string() + " (" + e.what() + ")");
+        logger << "Failed to create directory: " << mstr::path_to_utf8(this->basePath) << " (" << e.what() << ")\n";
+        throw std::runtime_error("Failed to create directory: " + mstr::path_to_utf8(this->basePath) + " (" + e.what() + ")");
       }
       if (verbose) {
-        logger << "Created directory: " << this->basePath << "\n";
+        logger << "Created directory: " << mstr::path_to_utf8(this->basePath) << "\n";
       }
     }
     // create survey subdirectories
@@ -627,7 +630,7 @@ public:
   /// @brief the delete indicates that there is NO DEFAULT CONSTRUCTOR
   survey_tree_d() = delete; // no default constructor
   /// @brief constructor for station and run nodes
-  /// @param name station or run name, where run name is like "run_001"
+  /// @param name_ UTF-8 station or run name, where run name is like "run_001"
   survey_tree_d(const std::string &name_, std::shared_ptr<survey_tree_d> parent_ptr) {
     this->parent = parent_ptr;
     if (parent_ptr == nullptr) {
@@ -640,7 +643,7 @@ public:
     // set the type according to parent type
     if (parent_ptr->type == NodeType::survey) {
       this->type = NodeType::station;
-      this->basePath = parent_ptr->basePath / "stations" / name_;
+      this->basePath = parent_ptr->basePath / "stations" / mstr::path_from_utf8(name_);
     } else if (parent_ptr->type == NodeType::station) {
       this->type = NodeType::run;
       this->basePath = parent_ptr->basePath / name_;
@@ -653,9 +656,9 @@ public:
     if (this->read_only) {
       if (!fs::exists(this->basePath) || !fs::is_directory(this->basePath)) {
         if (verbose) {
-          logger << "Directory does not exist (read-only mode): " << this->basePath << "\n";
+          logger << "Directory does not exist (read-only mode): " << mstr::path_to_utf8(this->basePath) << "\n";
         }
-        throw std::runtime_error("Directory does not exist (read-only mode): " + this->basePath.string());
+        throw std::runtime_error("Directory does not exist (read-only mode): " + mstr::path_to_utf8(this->basePath));
       }
     } else {
       // create basePath directory if it does not exist
@@ -663,11 +666,11 @@ public:
         try {
           fs::create_directories(this->basePath);
         } catch (const fs::filesystem_error &e) {
-          logger << "Failed to create directory: " << this->basePath << " (" << e.what() << ")\n";
-          throw std::runtime_error("Failed to create directory: " + this->basePath.string() + " (" + e.what() + ")");
+          logger << "Failed to create directory: " << mstr::path_to_utf8(this->basePath) << " (" << e.what() << ")\n";
+          throw std::runtime_error("Failed to create directory: " + mstr::path_to_utf8(this->basePath) + " (" + e.what() + ")");
         }
         if (verbose) {
-          logger << "Created directory: " << this->basePath << "\n";
+          logger << "Created directory: " << mstr::path_to_utf8(this->basePath) << "\n";
         }
       }
     }
@@ -680,11 +683,11 @@ public:
     }
   }
   /// @brief Get the name of the node
-  /// @return The name of the node
+  /// @return The name of the node as UTF-8 bytes
   /// @details For survey level, this is the survey name; for station level, the station name; for run level, the run name like "run_001", use get_basepath to get the full path
   std::string get_name() const {
     std::shared_lock lock(mutex_);
-    return this->basePath.filename().string();
+    return mstr::path_to_utf8(this->basePath.filename());
   }
 
   std::filesystem::path get_basepath() const {
@@ -904,7 +907,7 @@ public:
   }
 
   /// @brief adds a child node with the given name if it does not exist
-  /// @param child_name
+  /// @param child_name UTF-8 node name
   /// @return pointer to the child node
   std::shared_ptr<survey_tree_d> add_child(const std::string &child_name) {
     std::unique_lock lock(mutex_);
@@ -959,14 +962,14 @@ public:
     // scan directory
     if (!fs::exists(dir_path) || !fs::is_directory(dir_path)) {
       if (this->verbose) {
-        logger << "directory does not exist: " << dir_path << "\n";
+        logger << "directory does not exist: " << mstr::path_to_utf8(dir_path) << "\n";
       }
-      throw std::runtime_error(" directory does not exist: " + dir_path.string());
+      throw std::runtime_error(" directory does not exist: " + mstr::path_to_utf8(dir_path));
     }
     std::vector<std::future<size_t>> channel_scans;
     for (const auto &entry : fs::directory_iterator(dir_path)) {
       if (entry.is_directory()) {
-        std::string station_name_run = entry.path().filename().string();
+        std::string station_name_run = mstr::path_to_utf8(entry.path().filename());
         if (this->type == NodeType::station) {
           // we are at station level, so the child must be a run
           if (!std::regex_match(station_name_run, std::regex(R"(run_\d{1,})"))) {
@@ -1026,7 +1029,7 @@ public:
   void ls(const bool recursive = true, const size_t &indent = 3) const {
     std::shared_lock lock(mutex_);
     std::string indent_str(indent, ' ');
-    std::cout << indent_str << "Node: " << basePath.filename().string() << " (Type: ";
+    std::cout << indent_str << "Node: " << mstr::path_to_utf8(basePath.filename()) << " (Type: ";
     switch (type) {
     case NodeType::survey:
       std::cout << "Survey";
@@ -1041,7 +1044,7 @@ public:
       std::cout << "Unknown";
       break;
     }
-    std::cout << ", Path: " << basePath << ")\n";
+    std::cout << ", Path: " << mstr::path_to_utf8(basePath) << ")\n";
     if (type == NodeType::run && run_data != nullptr) {
       std::cout << indent_str << "  Channels:\n";
       std::string indent_str_channels = indent_str + "    ";
@@ -1075,11 +1078,11 @@ public:
     if (scanDisk) {
       fs::path dir_path = this->basePath;
       if (!fs::exists(dir_path) || !fs::is_directory(dir_path)) {
-        throw std::runtime_error(" directory does not exist: " + dir_path.string());
+        throw std::runtime_error(" directory does not exist: " + mstr::path_to_utf8(dir_path));
       }
       for (const auto &entry : fs::directory_iterator(dir_path)) {
         if (entry.is_directory()) {
-          std::string station_name_run = entry.path().filename().string();
+          std::string station_name_run = mstr::path_to_utf8(entry.path().filename());
           std::smatch match;
           if (std::regex_match(station_name_run, match, std::regex(R"(run_(\d{1,}))"))) {
             int runId = std::stoi(match[1]);

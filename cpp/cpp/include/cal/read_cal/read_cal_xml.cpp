@@ -6,6 +6,21 @@
 #include "tinyxml2.h"
 #include <sstream>
 
+namespace {
+tinyxml2::XMLError load_xml_file(tinyxml2::XMLDocument &document, const fs::path &filename) {
+  std::ifstream input(filename, std::ios::binary);
+  if (!input)
+    throw std::runtime_error("Cannot open XML file: " + mstr::path_to_utf8(filename));
+  std::string text;
+  char buffer[4096];
+  while (input.read(buffer, sizeof(buffer)) || input.gcount() != 0)
+    text.append(buffer, static_cast<std::size_t>(input.gcount()));
+  if (input.bad() || !input.eof())
+    throw std::runtime_error("Cannot read XML file: " + mstr::path_to_utf8(filename));
+  return document.Parse(text.data(), text.size());
+}
+} // namespace
+
 read_cal::read_cal() {
   std::filesystem::path dbfile;
 
@@ -52,14 +67,15 @@ std::shared_ptr<calibration> read_cal::read_std_mtx_txt(const fs::path &filename
   }
   if (!fs::exists(filename)) {
     std::ostringstream err_str(__func__, std::ios_base::ate);
-    err_str << ":: file not found -> " << filename;
+    err_str << ":: file not found -> " << mstr::path_to_utf8(filename);
     throw std::runtime_error(err_str.str());
   }
 
   fs::path name(filename.filename());
   name.replace_extension("");
-  std::string calfilename = name.string();
-  std::transform(calfilename.begin(), calfilename.end(), calfilename.begin(), ::tolower);
+  std::string calfilename = mstr::path_to_utf8(name);
+  std::transform(calfilename.begin(), calfilename.end(), calfilename.begin(),
+                 [](unsigned char ch) { return static_cast<char>(ch >= 'A' && ch <= 'Z' ? ch + ('a' - 'A') : ch); });
 
   for (const auto &pairs : this->sensor_aliases) {
     bool ok = false;
@@ -113,7 +129,7 @@ std::shared_ptr<calibration> read_cal::read_std_mtx_txt(const fs::path &filename
     if (header) {
       found = line.find("break");
       if (found != std::string::npos) {
-        std::cerr << "file contains break! corrupted " << filename.string() << '\n';
+        std::cerr << "file contains break! corrupted " << mstr::path_to_utf8(filename) << '\n';
         failed = true;
         break;
       }
@@ -210,7 +226,7 @@ std::shared_ptr<calibration> read_cal::read_std_mtx_txt(const fs::path &filename
   if (failed) {
     cal->clear();
     std::ostringstream err_str(__func__, std::ios_base::ate);
-    err_str << ":: FAILED to read inside file, check BREAK or numbers -> " << filename;
+    err_str << ":: FAILED to read inside file, check BREAK or numbers -> " << mstr::path_to_utf8(filename);
     throw std::runtime_error(err_str.str());
   }
 
@@ -312,23 +328,23 @@ std::vector<std::shared_ptr<calibration>> read_cal::read_std_xml(const fs::path 
   // ... OR IN MAIN BLOCK CATCH
   // try {
 
-  bool loaded = tir->LoadFile(filename.string().c_str());
+  const auto loaded = load_xml_file(*tir, filename);
   if (loaded) {
     std::ostringstream err_str(__func__, std::ios_base::ate);
-    err_str << ":: error loading XML file " << filename;
+    err_str << ":: error loading XML file " << mstr::path_to_utf8(filename);
     throw std::runtime_error(err_str.str());
   }
   auto proot = tir->RootElement(); // that is the envelope, mostly "measurement"
   if (proot == nullptr) {
     std::ostringstream err_str(__func__, std::ios_base::ate);
-    err_str << "::Root Element XML_ERROR_FILE_READ_ERROR" << filename;
+    err_str << "::Root Element XML_ERROR_FILE_READ_ERROR" << mstr::path_to_utf8(filename);
     throw std::runtime_error(err_str.str());
   }
 
   auto pscal_sens = open_node(proot, "calibration_sensors", true);
   if (pscal_sens == nullptr) {
     std::ostringstream err_str(__func__, std::ios_base::ate);
-    err_str << "::calibration_sensors entry not there, " << filename;
+    err_str << "::calibration_sensors entry not there, " << mstr::path_to_utf8(filename);
     throw std::runtime_error(err_str.str());
   }
   auto pchan = open_node(pscal_sens, "channel");
@@ -479,16 +495,16 @@ std::vector<std::shared_ptr<calibration>> read_cal::read_std_xml_single(const st
 
   try {
 
-    bool loaded = tir->LoadFile(filename.string().c_str());
+    const auto loaded = load_xml_file(*tir, filename);
     if (loaded) {
       std::ostringstream err_str(__func__, std::ios_base::ate);
-      err_str << ":: error loading XML file " << filename;
+      err_str << ":: error loading XML file " << mstr::path_to_utf8(filename);
       throw std::runtime_error(err_str.str());
     }
     auto proot = tir->RootElement(); // that is the envelope, mostly "calibration"
     if (proot == nullptr) {
       std::ostringstream err_str(__func__, std::ios_base::ate);
-      err_str << "::Root Element XML_ERROR_FILE_READ_ERROR " << filename;
+      err_str << "::Root Element XML_ERROR_FILE_READ_ERROR " << mstr::path_to_utf8(filename);
       throw std::runtime_error(err_str.str());
     }
 

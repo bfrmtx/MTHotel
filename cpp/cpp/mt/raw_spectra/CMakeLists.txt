@@ -8,6 +8,7 @@ set(SOURCES raw_spectra.cpp)
 set(HEADERS_INSTALL raw_spectra.hpp)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES}  ${HEADERS_INSTALL})
+set_target_properties(${PROJECT_NAME} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
 
 target_link_directories(${PROJECT_NAME} PRIVATE ${CMAKE_INSTALL_PREFIX}/lib )

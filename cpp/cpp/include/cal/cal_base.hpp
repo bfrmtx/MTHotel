@@ -390,7 +390,7 @@ public:
 
   size_t check_duplicates(const std::filesystem::path &source = {}) {
     if ((this->f.size() != this->a.size()) || (this->f.size() != this->p.size())) {
-      throw std::runtime_error("calibration vectors f, a, and p have different sizes ->" + std::filesystem::absolute(source).string());
+      throw std::runtime_error("calibration vectors f, a, and p have different sizes ->" + mstr::path_to_utf8(std::filesystem::absolute(source)));
     }
 
     size_t removed = 0;
@@ -398,8 +398,8 @@ public:
     while (i < this->f.size()) {
       if (this->f[i] < this->f[i - 1]) {
         std::cerr << "Error: calibration frequencies are not strictly increasing at index " << i << " for " << this->get_sensor_and_serial() << " (chopper " << this->get_chopper_status() << " " << f[i - 1] << " <-> " << f[i]
-                  << ") ->" << std::filesystem::absolute(source) << std::endl;
-        throw std::runtime_error("calibration frequencies are not increasing ->" + std::filesystem::absolute(source).string());
+                  << ") ->" << mstr::path_to_utf8(std::filesystem::absolute(source)) << std::endl;
+        throw std::runtime_error("calibration frequencies are not increasing ->" + mstr::path_to_utf8(std::filesystem::absolute(source)));
       }
       if (this->f[i] != this->f[i - 1]) {
         ++i;
@@ -418,12 +418,12 @@ public:
         error << "duplicate calibration frequency " << this->f[i] << " Hz for " << this->get_sensor_and_serial() << " (chopper " << this->get_chopper_status()
               << ") has conflicting values: (a=" << this->a[i - 1] << ", p=" << this->p[i - 1]
               << ") and (a=" << this->a[i] << ", p=" << this->p[i] << "), deviations: a=" << amplitude_deviation * 100.0 << "%, p=" << phase_deviation * 100.0
-              << "% ->" << std::filesystem::absolute(source);
+              << "% ->" << mstr::path_to_utf8(std::filesystem::absolute(source));
         throw std::runtime_error(error.str());
       }
 
       std::cerr << "Warning: removing duplicate calibration entry within 1% at " << this->f[i] << " Hz for " << this->get_sensor_and_serial() << " (chopper " << this->get_chopper_status()
-                << "), deviations: a=" << amplitude_deviation * 100.0 << "%, p=" << phase_deviation * 100.0 << "% ->" << std::filesystem::absolute(source) << std::endl;
+                << "), deviations: a=" << amplitude_deviation * 100.0 << "%, p=" << phase_deviation * 100.0 << "% ->" << mstr::path_to_utf8(std::filesystem::absolute(source)) << std::endl;
       this->f.erase(this->f.begin() + static_cast<std::ptrdiff_t>(i));
       this->a.erase(this->a.begin() + static_cast<std::ptrdiff_t>(i));
       this->p.erase(this->p.begin() + static_cast<std::ptrdiff_t>(i));
@@ -956,10 +956,11 @@ public:
   int extract_from_filename(const std::filesystem::path &filepath) {
     std::filesystem::path name(filepath.filename());
     name.replace_extension("");
-    std::string calfilename = name.string();
+    std::string calfilename = mstr::path_to_utf8(name);
     std::string tmpcalfilename(calfilename);
 
-    std::transform(tmpcalfilename.begin(), tmpcalfilename.end(), tmpcalfilename.begin(), ::tolower);
+    std::transform(tmpcalfilename.begin(), tmpcalfilename.end(), tmpcalfilename.begin(),
+                   [](unsigned char ch) { return static_cast<char>(ch >= 'A' && ch <= 'Z' ? ch + ('a' - 'A') : ch); });
     bool has_chopname = false;
     if (mstr::ends_with(tmpcalfilename, "_chopper_off")) {
       has_chopname = true;
@@ -1061,19 +1062,19 @@ public:
     if ((this->f.size() != this->a.size()) || (this->f.size() != this->p.size())) {
       this->clear();
       std::ostringstream err_str(__func__, std::ios_base::ate);
-      err_str << ":: calibration vecors f,a, are inconsistent ->" << std::filesystem::absolute(filepath);
+      err_str << ":: calibration vecors f,a, are inconsistent ->" << mstr::path_to_utf8(std::filesystem::absolute(filepath));
       throw std::runtime_error(err_str.str());
     }
     if (!this->f.empty()) {
       for (size_t i = 0; i < this->f.size(); ++i) {
         if (!std::isfinite(this->f[i]) || !std::isfinite(this->a[i]) || !std::isfinite(this->p[i])) {
-          throw std::runtime_error(std::string(__func__) + ":: calibration contains a non-finite value ->" + std::filesystem::absolute(filepath).string());
+          throw std::runtime_error(std::string(__func__) + ":: calibration contains a non-finite value ->" + mstr::path_to_utf8(std::filesystem::absolute(filepath)));
         }
         if (i > 0 && this->f[i] == this->f[i - 1]) {
-          throw std::runtime_error(std::string(__func__) + ":: duplicate calibration frequency " + std::to_string(this->f[i]) + " Hz ->" + std::filesystem::absolute(filepath).string());
+          throw std::runtime_error(std::string(__func__) + ":: duplicate calibration frequency " + std::to_string(this->f[i]) + " Hz ->" + mstr::path_to_utf8(std::filesystem::absolute(filepath)));
         }
         if (i > 0 && this->f[i] < this->f[i - 1]) {
-          throw std::runtime_error(std::string(__func__) + ":: calibration frequencies are not strictly increasing ->" + std::filesystem::absolute(filepath).string());
+          throw std::runtime_error(std::string(__func__) + ":: calibration frequencies are not strictly increasing ->" + mstr::path_to_utf8(std::filesystem::absolute(filepath)));
         }
       }
     }
@@ -1105,13 +1106,13 @@ public:
     this->clear();
     if (!std::filesystem::exists(filepath)) {
       std::ostringstream err_str(__func__, std::ios_base::ate);
-      err_str << ":: file not found ->" << std::filesystem::absolute(filepath);
+      err_str << ":: file not found ->" << mstr::path_to_utf8(std::filesystem::absolute(filepath));
       throw std::runtime_error(err_str.str());
     }
 
     if (!this->extract_from_filename(filepath)) {
       std::ostringstream err_str(__func__, std::ios_base::ate);
-      err_str << ":: filename can not be parsed! -> " << std::filesystem::absolute(filepath);
+      err_str << ":: filename can not be parsed! -> " << mstr::path_to_utf8(std::filesystem::absolute(filepath));
       throw std::runtime_error(err_str.str());
     }
 

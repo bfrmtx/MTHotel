@@ -2,7 +2,21 @@
 #include "ats2atss.hpp"
 #include "survey_tree.hpp"
 
+#ifdef _WIN32
+int wmain(int argc, wchar_t **wide_argv) {
+  std::vector<std::string> arguments;
+  arguments.reserve(argc);
+  for (int i = 0; i < argc; ++i)
+    arguments.push_back(mstr::path_to_utf8(std::filesystem::path(wide_argv[i])));
+  std::vector<char *> utf8_argv;
+  utf8_argv.reserve(arguments.size() + 1);
+  for (auto &argument : arguments)
+    utf8_argv.push_back(argument.data());
+  utf8_argv.push_back(nullptr);
+  char **argv = utf8_argv.data();
+#else
 int main(int argc, char **argv) {
+#endif
   // Your code here
   command_line_options_ats2atss options(argc, argv);
   auto pool = std::make_shared<BS::thread_pool<BS::tp::none>>();
@@ -17,20 +31,20 @@ int main(int argc, char **argv) {
     // we do a simple directory conversion
     try {
       // we go for bare metal here and make a vector of ats2atss objects for each ats file in the in_directory
-      std::filesystem::path in_dir(options.in_directory);
-      std::filesystem::path out_dir(options.out_directory);
+      auto in_dir = mstr::path_from_utf8(options.in_directory);
+      auto out_dir = mstr::path_from_utf8(options.out_directory);
       // check that in_dir exists
       if (!std::filesystem::exists(in_dir) || !std::filesystem::is_directory(in_dir)) {
-        std::cerr << "Input directory does not exist or is not a directory: " << in_dir << std::endl;
+        std::cerr << "Input directory does not exist or is not a directory: " << mstr::path_to_utf8(in_dir) << std::endl;
         return EXIT_FAILURE;
       }
       // create output directory if it does not exist
       if (!std::filesystem::exists(out_dir)) {
         std::filesystem::create_directories(out_dir);
-        std::cout << "Created output directory: " << out_dir << std::endl;
+        std::cout << "Created output directory: " << mstr::path_to_utf8(out_dir) << std::endl;
       }
       if (!std::filesystem::is_directory(out_dir) || !std::filesystem::exists(out_dir)) {
-        std::cerr << "Output path is not a directory / or could not be created: " << out_dir << std::endl;
+        std::cerr << "Output path is not a directory / or could not be created: " << mstr::path_to_utf8(out_dir) << std::endl;
         return EXIT_FAILURE;
       }
       // append the lowest level directory name from in_dir to out_dir to create a new subdirectory
@@ -40,7 +54,7 @@ int main(int argc, char **argv) {
         std::filesystem::create_directories(out_dir);
       }
       if (!std::filesystem::is_directory(out_dir) || !std::filesystem::exists(out_dir)) {
-        std::cerr << "Output path is not a directory / or could not be created: " << out_dir << std::endl;
+        std::cerr << "Output path is not a directory / or could not be created: " << mstr::path_to_utf8(out_dir) << std::endl;
         return EXIT_FAILURE;
       }
 
@@ -50,7 +64,7 @@ int main(int argc, char **argv) {
           std::filesystem::create_directories(out_dir);
         }
         if (!std::filesystem::is_directory(out_dir) || !std::filesystem::exists(out_dir)) {
-          std::cerr << "Output path is not a directory / or could not be created: " << out_dir << std::endl;
+          std::cerr << "Output path is not a directory / or could not be created: " << mstr::path_to_utf8(out_dir) << std::endl;
           return EXIT_FAILURE;
         }
       }
@@ -59,7 +73,7 @@ int main(int argc, char **argv) {
       std::vector<std::shared_ptr<channel>> channels;
       for (const auto &entry : std::filesystem::directory_iterator(in_dir)) {
         if (entry.is_regular_file() && entry.path().extension() == ".ats") {
-          std::cout << "Found ATS file: " << entry.path() << std::endl;
+          std::cout << "Found ATS file: " << mstr::path_to_utf8(entry.path()) << std::endl;
           auto conversion = std::make_shared<ats2atss>(entry.path());
           auto chan = conversion->convert_header();
           if (options.no_e && chan->is_type("E")) {
@@ -104,14 +118,14 @@ int main(int argc, char **argv) {
     }
     return EXIT_SUCCESS;
   }
-  std::filesystem::path survey_path_ats = options.survey_path_ats;
-  std::filesystem::path survey_tree_path = options.survey_tree_path;
+  auto survey_path_ats = mstr::path_from_utf8(options.survey_path_ats);
+  auto survey_tree_path = mstr::path_from_utf8(options.survey_tree_path);
 
   bool verbose = options.verbose;
   bool no_e = options.no_e;
   size_t start_run = options.start_run;
   std::vector<std::string> stations = options.stations;
-  std::cout << "Scanning ATSS target survey directory: " << survey_tree_path << std::endl;
+  std::cout << "Scanning ATSS target survey directory: " << mstr::path_to_utf8(survey_tree_path) << std::endl;
   auto survey = std::make_shared<survey_tree_d>(survey_tree_path, pool, 3, false, verbose);
   survey->scan(true, true); // Scan the directory to populate the tree
   if (verbose) {
@@ -124,7 +138,7 @@ int main(int argc, char **argv) {
     std::cerr << "Error initializing ATS survey: " << e.what() << std::endl;
     return EXIT_FAILURE;
   }
-  std::cout << "Scanning ATS survey directory: " << survey_path_ats << std::endl;
+  std::cout << "Scanning ATS survey directory: " << mstr::path_to_utf8(survey_path_ats) << std::endl;
   try {
     ats_survey->scan(); // Scan the ATS survey directory to populate the stations
   } catch (const std::exception &e) {

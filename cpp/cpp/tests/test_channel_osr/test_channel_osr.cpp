@@ -233,6 +233,57 @@ void test_ats_conversion(const std::filesystem::path &directory, const std::stri
   require(loaded.read_all_at_once() == std::vector<double>({1.0, 2.0}), "ATS data conversion changed");
 }
 
+void test_unicode_survey_conversion(const std::filesystem::path &directory) {
+  const auto survey_path = directory / std::filesystem::path(u8"ATS_\u6d4b");
+  const auto measurement = survey_path / "ts" / std::filesystem::path(u8"Sar\u0131\u00e7am") / "meas_001";
+  require(std::filesystem::create_directories(measurement), "could not create Unicode ATS survey");
+  test_ats_conversion(measurement, "ADU08", "HF");
+  const auto xml_path = measurement / "missing.xml";
+  {
+    std::ofstream xml(xml_path);
+    xml << "<measurement><recording><ats_data_file>input.ats</ats_data_file></recording>"
+           "<calibration_sensors><channel id=\"2\"><calibration>"
+           "<calibrated_item><ci>MFS06e</ci><ci_serial_number>0</ci_serial_number>"
+           "<ci_date>2020-01-01</ci_date><ci_time>00:00:00</ci_time></calibrated_item>";
+    for (int frequency : {1, 2, 4})
+      xml << "<caldata chopper=\"off\"><c1 unit=\"Hz\">" << frequency << "</c1>"
+             "<c2 unit=\"V/(nT*Hz)\">1</c2><c3 unit=\"deg\">0</c3></caldata>";
+    xml << "</calibration></channel></calibration_sensors></measurement>";
+    xml.close();
+    require(static_cast<bool>(xml), "could not write Unicode XML fixture");
+  }
+  survey_ats source(survey_path);
+  source.scan();
+  const std::string station_name = "Sar\xC4\xB1\xC3\xA7" "am";
+  require(source.stations.size() == 1 && source.stations.contains(station_name),
+          "ATS scan did not retain the UTF-8 station name");
+  const auto station = source.stations.at(station_name);
+  require(station->runs.size() == 1, "Unicode ATS station did not load its measurement");
+  const auto run = station->runs.begin()->second;
+  require(run->channels.size() == 1 && run->channels[0]->tmp_station == station_name &&
+              run->channels[0]->cal && run->channels[0]->cal->f.size() == 3,
+          "Unicode ATS conversion lost station metadata or XML calibration");
+  atsfile input(measurement / "input.ats");
+  require(input.site_name_ats() == station_name && input.get_ats_run() == 0,
+          "ATS station or run access narrowed a Unicode path");
+
+  const auto output_path = directory / std::filesystem::path(u8"ATSS_\u0131_\u6d4b");
+  auto pool = std::make_shared<BS::thread_pool<BS::tp::none>>(2);
+  auto output = std::make_shared<survey_tree_d>(output_path, pool, 3, false, true);
+  auto target = output->add_child(station_name)->addAutoRun(1, true);
+  run->set_output_dir(target->get_base_path());
+  run->write_headers();
+  run->convert_data(pool);
+  pool->wait();
+  output->scan(true, true);
+  const auto converted = output->get_run_data(1, station_name);
+  require(converted && converted->size() == 1, "Unicode ATSS output did not reload through the survey tree");
+  const auto channel = converted->get_channel(2);
+  require(channel && channel->cal && channel->cal->f.size() == 3 &&
+              channel->read_all_at_once() == std::vector<double>({1.0, 2.0}),
+          "Unicode survey conversion changed samples or dropped calibration");
+}
+
 } // namespace
 
 int main() {
@@ -247,6 +298,7 @@ int main() {
     test_ats_conversion(directory.path, "ADU08", "LF");
     test_ats_conversion(directory.path, "ADU11", "HF");
     test_ats_conversion(directory.path, "ADU11e", "LF");
+    test_unicode_survey_conversion(directory.path);
     std::cout << "channel OSR tests passed\n";
   } catch (const std::exception &error) {
     std::cerr << error.what() << '\n';

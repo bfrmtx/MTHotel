@@ -23,6 +23,17 @@
 /// @brief
 namespace mstr {
 
+/// Convert native filesystem paths to UTF-8 bytes for names, metadata and diagnostics.
+inline std::string path_to_utf8(const std::filesystem::path &path) {
+  const auto utf8 = path.u8string();
+  return std::string(utf8.begin(), utf8.end());
+}
+
+/// Interpret string bytes as UTF-8, not the Windows local code page.
+inline std::filesystem::path path_from_utf8(const std::string &text) {
+  return std::filesystem::path(std::u8string(text.begin(), text.end()));
+}
+
 /// @brief zero frac: round to zero; we assume that values smaller than this are zero if a TIME is given
 /// @details this is used to round values to zero in the time series, e.g. if start time fraction is smaller than this value, we set the fraction part to zero.
 static const double zero_frac = 1.0 / 1048576.0; // 1048576 is 1 MHz sample frequency (power of two) "0.00000095367431640625"
@@ -486,7 +497,7 @@ std::vector<std::stringstream> field_width_right_adjusted_doubles(const std::vec
 inline size_t channel_number_from_channel_file(const std::filesystem::path &p) {
   // leading/084_ADU-07e_C000_TEx_128Hz.extension
   // get the filename without extension
-  std::string filename = p.filename().string();
+  std::string filename = path_to_utf8(p.filename());
   // channel number is the first number after '_C'
   auto pos_a = filename.find("_C");
   // find next '_'

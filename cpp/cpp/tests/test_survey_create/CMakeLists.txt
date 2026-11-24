@@ -10,6 +10,8 @@ include_directories(${CMAKE_SOURCE_DIR}/cpp/pt/ptspc_lib)
 add_executable(test_survey_create test_survey_create.cpp)
 
 target_link_libraries(test_survey_create PRIVATE fftw3)
+add_test(NAME test_survey_unicode COMMAND test_survey_create --unicode)
+set_tests_properties(test_survey_unicode PROPERTIES TIMEOUT 60)
 
 if(WIN32 AND MSVC AND MTHOTEL_WINDOWS_SPLIT_DEPLOYMENT)
     mthotel_install_windows_executable(${PROJECT_NAME})

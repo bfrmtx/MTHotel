@@ -1,6 +1,6 @@
 #!/bin/zsh
 clear
-PROJ='MTHotel'
+PROJ='MTHotel_s'
 INTSTALLDIR='/usr/local/mthotel'
 # debug here
 SRC_DIR='./'

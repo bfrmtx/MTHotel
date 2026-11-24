@@ -146,7 +146,8 @@ QString write_fixture(const QTemporaryDir &directory, const QString &name, const
 
 QByteArray read_export(const QString &path) {
   QFile file(path);
-  require(file.open(QIODevice::ReadOnly), "could not read exported file");
+  if (!file.open(QIODevice::ReadOnly))
+    throw std::runtime_error("could not read exported file: " + path.toUtf8().toStdString());
   return file.readAll();
 }
 
@@ -348,7 +349,7 @@ void test_file_imports(const QString &sample) {
     window.loadFiles({uppercaseJson});
     ui.checkMode(false, 1);
     calibration expected;
-    expected.read_file(std::filesystem::path(sample.toStdString()));
+    expected.read_file(mstr::path_from_utf8(sample.toUtf8().toStdString()));
     require(expected.is_chopper_on(), "JSON test fixture must be chopper on");
     check_samples(ui, 0, expected.f, expected.a, expected.p);
 
@@ -408,6 +409,67 @@ void test_file_imports(const QString &sample) {
     require(window.statusBar()->currentMessage().contains("Loaded 3 calibration file(s)"),
             "mixed JSON/TXT/XML batch did not load all files");
   }
+}
+
+void test_unicode_imports(const QString &sample) {
+  QTemporaryDir directory;
+  require(directory.isValid(), "could not create Unicode import fixture directory");
+  const QString subdir = QStringLiteral("Sar\u0131\u00e7am_\u6d4b");
+  require(QDir(directory.path()).mkdir(subdir), "could not create Unicode import subdirectory");
+  const QString json = directory.filePath(subdir + QStringLiteral("/s\u00e9nsor_123.json"));
+  const QString txt = write_fixture(directory, subdir + QStringLiteral("/MFS06e_123_\u6d4b.txt"),
+                                    "Calibration measurement with NumetriQ\n"
+                                    "Magnetometer MFS06e#123 Date: 26/10/18 Time: 12:34:56\n"
+                                    "FREQUENCY MAGNITUDE PHASE\nHz V/(nT*Hz) deg\nChopper On\n"
+                                    "1 0.002 10\n10 0.003 20\n");
+  const QString xml = write_fixture(directory, subdir + QStringLiteral("/measurement_\u6d4b.xml"), xml_fixture());
+  const QString invalidXml = write_fixture(directory, subdir + QStringLiteral("/invalid_\u6d4b.xml"), xml_fixture(true, true));
+  calibration invalid;
+  invalid.f = {1.0, 1.0};
+  invalid.a = {1.0, 1.0};
+  invalid.p = {0.0, 0.0};
+  const QString invalidJson = write_fixture(directory, subdir + QStringLiteral("/s\u00e9nsor_124.json"),
+                                            QByteArray::fromStdString(invalid.toJson_embedd().dump()));
+  require(QFile::copy(sample, json), "could not copy Unicode JSON fixture");
+  require(QFile::copy(QString::fromUtf8(MTHOTEL_TEST_SOURCE_DIR) + "/cpp/data/info.db",
+                      directory.filePath(subdir + "/info.db")),
+          "could not copy sensor database to Unicode directory");
+#if defined(_WIN32)
+  const wchar_t *previousData = _wgetenv(L"MTHotel_data");
+  struct RestoreDataEnvironment {
+    std::wstring previous;
+    ~RestoreDataEnvironment() { _wputenv_s(L"MTHotel_data", previous.c_str()); }
+  } restore{previousData ? previousData : L""};
+  require(_wputenv_s(L"MTHotel_data", directory.filePath(subdir).toStdWString().c_str()) == 0,
+          "could not set Unicode sensor database path");
+#else
+  struct RestoreDataEnvironment {
+    QByteArray previous;
+    ~RestoreDataEnvironment() { qputenv("MTHotel_data", previous); }
+  } restore{qgetenv("MTHotel_data")};
+  require(qputenv("MTHotel_data", directory.filePath(subdir).toUtf8()), "could not set Unicode sensor database path");
+#endif
+
+  for (const auto &fixture : {json, txt, xml}) {
+    CalPlotter window;
+    Controls ui(window);
+    window.loadFiles({fixture});
+    const int count = fixture == xml ? 3 : 1;
+    require(ui.tree->topLevelItemCount() == count && ui.amplitude->graphCount() == count,
+            "Unicode calibration file did not load");
+    require(ui.tree->topLevelItem(0)->toolTip(0) == fixture &&
+                ui.tree->topLevelItem(0)->text(0).contains(QFileInfo(fixture).fileName()),
+            "Unicode calibration path or filename was not displayed");
+  }
+  CalPlotter window;
+  window.loadFiles({invalidXml});
+  require(window.statusBar()->currentMessage().contains(invalidXml) &&
+              window.statusBar()->currentMessage().contains("not increasing"),
+          "Unicode calibration error did not preserve the path and cause");
+  window.loadFiles({invalidJson});
+  require(window.statusBar()->currentMessage().contains(invalidJson) &&
+              window.statusBar()->currentMessage().contains("duplicate calibration frequency"),
+          "Unicode JSON calibration error did not preserve the path and cause");
 }
 
 void test_generation_and_modes(const QString &sample) {
@@ -560,18 +622,30 @@ int main(int argc, char *argv[]) {
   try {
     QTemporaryDir home;
     require(home.isValid(), "could not create isolated export HOME");
-    require(qputenv("HOME", QFile::encodeName(home.path())), "could not configure export HOME");
+    const bool unicodeOnly = argc > 1 && std::string(argv[1]) == "--unicode";
+    const bool importsOnly = argc > 1 && std::string(argv[1]) == "--imports";
+    if (!unicodeOnly && !importsOnly)
+      require(qputenv("HOME", QFile::encodeName(home.path())), "could not configure export HOME");
     QApplication application(argc, argv);
-    require(QDir::homePath() == home.path(), "export tests would write outside the isolated HOME");
+    if (!unicodeOnly && !importsOnly)
+      require(QDir::homePath() == home.path(), "export tests would write outside the isolated HOME");
     const QString sample = QString::fromUtf8(MTHOTEL_TEST_SOURCE_DIR) +
                            QStringLiteral("/cpp/doc/new_survey_structure/Northern_Mining/stations/Sar\u0131\u00e7am/"
                                           "run_001/084_ADU-07e_C003_THy_128Hz.json");
     require(qputenv("MTHotel_data", QByteArray(MTHOTEL_TEST_SOURCE_DIR "/cpp/data")), "could not configure test sensor database");
-    test_exports();
-    test_file_imports(sample);
-    test_generation_and_modes(sample);
-    test_errors_and_lifetime(sample);
-    std::cout << "cal-plot export, import and synthetic calibration tests passed\n";
+    if (unicodeOnly) {
+      test_unicode_imports(sample);
+      std::cout << "cal-plot Unicode import tests passed\n";
+    } else if (importsOnly) {
+      test_file_imports(sample);
+      std::cout << "cal-plot import tests passed\n";
+    } else {
+      test_exports();
+      test_file_imports(sample);
+      test_generation_and_modes(sample);
+      test_errors_and_lifetime(sample);
+      std::cout << "cal-plot export, import and synthetic calibration tests passed\n";
+    }
   } catch (const std::exception &error) {
     std::cerr << error.what() << '\n';
     return EXIT_FAILURE;

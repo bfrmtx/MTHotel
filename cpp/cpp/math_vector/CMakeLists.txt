@@ -9,6 +9,7 @@ set(SOURCES math_vector.cpp)
 set(HEADERS_INSTALL math_vector.hpp)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES}  ${HEADERS_INSTALL})
+set_target_properties(${PROJECT_NAME} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_directories(${PROJECT_NAME} PRIVATE ${CMAKE_INSTALL_PREFIX}/lib )
 
