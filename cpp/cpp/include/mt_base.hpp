@@ -624,4 +624,13 @@ inline std::string new_to_old_sensor_name(const std::string &new_name) {
   return old_name;
 }
 
+// Sensors with a chopper.
+static std::vector<std::string> sensors_with_chopper = {
+    "MFS-05",
+    "MFS-06",
+    "MFS-06e",
+    "MFS-07",
+    "MFS-07e",
+    "MFS-10e"};
+
 #endif

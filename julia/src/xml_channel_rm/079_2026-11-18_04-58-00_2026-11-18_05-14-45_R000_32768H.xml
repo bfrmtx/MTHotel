@@ -1,0 +1,3867 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<measurement>
+    <recording>
+        <start_time>04:58:00</start_time>
+        <stop_time>05:14:45</stop_time>
+        <start_date>2026-11-18</start_date>
+        <stop_date>2026-11-18</stop_date>
+        <target_directory>/mtdata/data</target_directory>
+        <CyclicEvent>0</CyclicEvent>
+        <Cycle>60</Cycle>
+        <Granularity>seconds</Granularity>
+        <input GMS="11" Type="1" Name="ADU-11e">
+            <Hardware GMS="11" Type="1" Name="ADU-11e">
+                <global_config>
+                    <meas_channels>8</meas_channels>
+                    <sample_freq>32768</sample_freq>
+                    <buffer>131072</buffer>
+                    <start_stop_mode/>
+                    <calon>0</calon>
+                    <atton>0</atton>
+                    <calref>0</calref>
+                    <calint>0</calint>
+                    <calfreq>1</calfreq>
+                    <short_circuit>0</short_circuit>
+                    <decimation>0</decimation>
+                    <flush_fill>64</flush_fill>
+                    <ovl_fill>1024</ovl_fill>
+                    <start_stop_fill>512</start_stop_fill>
+                </global_config>
+                <channel_config>
+                    <channel id="0">
+                        <gain_stage1>1</gain_stage1>
+                        <gain_stage2>8</gain_stage2>
+                        <ext_gain>1</ext_gain>
+                        <filter_type>LF_RF_2</filter_type>
+                        <hchopper>0</hchopper>
+                        <echopper>0</echopper>
+                        <dac_val>0</dac_val>
+                        <dac_on>0</dac_on>
+                        <input>0</input>
+                        <input_divider>0</input_divider>
+                    </channel>
+                    <channel id="1">
+                        <gain_stage1>1</gain_stage1>
+                        <gain_stage2>8</gain_stage2>
+                        <ext_gain>1</ext_gain>
+                        <filter_type>LF_RF_2</filter_type>
+                        <hchopper>0</hchopper>
+                        <echopper>0</echopper>
+                        <dac_val>0</dac_val>
+                        <dac_on>0</dac_on>
+                        <input>0</input>
+                        <input_divider>0</input_divider>
+                    </channel>
+                    <channel id="2">
+                        <gain_stage1>1</gain_stage1>
+                        <gain_stage2>8</gain_stage2>
+                        <ext_gain>1</ext_gain>
+                        <filter_type/>
+                        <hchopper>0</hchopper>
+                        <echopper>0</echopper>
+                        <dac_val>0</dac_val>
+                        <dac_on>0</dac_on>
+                        <input>0</input>
+                        <input_divider>1</input_divider>
+                    </channel>
+                    <channel id="3">
+                        <gain_stage1>1</gain_stage1>
+                        <gain_stage2>8</gain_stage2>
+                        <ext_gain>1</ext_gain>
+                        <filter_type/>
+                        <hchopper>0</hchopper>
+                        <echopper>0</echopper>
+                        <dac_val>0</dac_val>
+                        <dac_on>0</dac_on>
+                        <input>0</input>
+                        <input_divider>1</input_divider>
+                    </channel>
+                    <channel id="4">
+                        <gain_stage1>1</gain_stage1>
+                        <gain_stage2>8</gain_stage2>
+                        <ext_gain>1</ext_gain>
+                        <filter_type/>
+                        <hchopper>0</hchopper>
+                        <echopper>0</echopper>
+                        <dac_val>0</dac_val>
+                        <dac_on>0</dac_on>
+                        <input>0</input>
+                        <input_divider>1</input_divider>
+                    </channel>
+                    <channel id="5">
+                        <gain_stage1>1</gain_stage1>
+                        <gain_stage2>8</gain_stage2>
+                        <ext_gain>1</ext_gain>
+                        <filter_type/>
+                        <hchopper>0</hchopper>
+                        <echopper>0</echopper>
+                        <dac_val>0</dac_val>
+                        <dac_on>0</dac_on>
+                        <input>1</input>
+                        <input_divider>1</input_divider>
+                    </channel>
+                    <channel id="6">
+                        <gain_stage1>1</gain_stage1>
+                        <gain_stage2>8</gain_stage2>
+                        <ext_gain>1</ext_gain>
+                        <filter_type/>
+                        <hchopper>0</hchopper>
+                        <echopper>0</echopper>
+                        <dac_val>0</dac_val>
+                        <dac_on>0</dac_on>
+                        <input>1</input>
+                        <input_divider>1</input_divider>
+                    </channel>
+                    <channel id="7">
+                        <gain_stage1>1</gain_stage1>
+                        <gain_stage2>8</gain_stage2>
+                        <ext_gain>1</ext_gain>
+                        <filter_type/>
+                        <hchopper>0</hchopper>
+                        <echopper>0</echopper>
+                        <dac_val>0</dac_val>
+                        <dac_on>0</dac_on>
+                        <input>1</input>
+                        <input_divider>1</input_divider>
+                    </channel>
+                </channel_config>
+            </Hardware>
+            <TXM22Hardware GMS="7" Type="20" Name="TXM-22">
+                <Waveform>
+                    <Name>DefaultRect</Name>
+                    <MaxAmplitude>2</MaxAmplitude>
+                    <NumSamplPoints>0</NumSamplPoints>
+                    <SamplePointList/>
+                </Waveform>
+                <Sequence>
+                    <Name>Template</Name>
+                    <ActivateRotDipole>0</ActivateRotDipole>
+                    <ActivateAltDipole>1</ActivateAltDipole>
+                    <DipoleRotFreq>1</DipoleRotFreq>
+                    <TransmissionList>
+                        <Cycle id="0">
+                            <BaseFrequency>1</BaseFrequency>
+                            <Iterations>1800</Iterations>
+                            <Polarisation dipole="0">0</Polarisation>
+                        </Cycle>
+                    </TransmissionList>
+                </Sequence>
+                <ElectrodePositions>
+                    <E1>
+                        <Position id="0">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                        <Position id="1">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                    </E1>
+                    <E2>
+                        <Position id="0">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                        <Position id="1">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                    </E2>
+                    <E3>
+                        <Position id="0">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                        <Position id="1">
+                            <Longitude>0</Longitude>
+                            <Latitude>0</Latitude>
+                            <Elevation>0</Elevation>
+                        </Position>
+                    </E3>
+                </ElectrodePositions>
+            </TXM22Hardware>
+        </input>
+        <output>
+            <ProcessingTree id="0">
+                <configuration>
+                    <processings>mt_auto</processings>
+                </configuration>
+                <output>
+                    <ATSWriter>
+                        <configuration>
+                            <channel id="0">
+                                <start_time>04:58:00</start_time>
+                                <start_date>2026-11-18</start_date>
+                                <sample_freq>32768</sample_freq>
+                                <num_samples>32931840</num_samples>
+                                <ats_data_file>079_V01_C00_R000_TEx_BH_32768H.ats</ats_data_file>
+                                <ts_lsb>0.000038</ts_lsb>
+                                <channel_type>Ex</channel_type>
+                                <sensor_sernum>1</sensor_sernum>
+                                <sensor_type>EFP06</sensor_type>
+                                <sensor_cal_file>SENSOR.CAL</sensor_cal_file>
+                                <pos_x1>-20</pos_x1>
+                                <pos_y1>0</pos_y1>
+                                <pos_z1>0</pos_z1>
+                                <pos_x2>22</pos_x2>
+                                <pos_y2>0</pos_y2>
+                                <pos_z2>0</pos_z2>
+                            </channel>
+                            <channel id="1">
+                                <start_time>04:58:00</start_time>
+                                <start_date>2026-11-18</start_date>
+                                <sample_freq>32768</sample_freq>
+                                <num_samples>32931840</num_samples>
+                                <ats_data_file>079_V01_C01_R000_TEy_BH_32768H.ats</ats_data_file>
+                                <ts_lsb>0.000038</ts_lsb>
+                                <channel_type>Ey</channel_type>
+                                <sensor_sernum>2</sensor_sernum>
+                                <sensor_type>EFP06</sensor_type>
+                                <sensor_cal_file>SENSOR.CAL</sensor_cal_file>
+                                <pos_x1>-20</pos_x1>
+                                <pos_y1>0</pos_y1>
+                                <pos_z1>0</pos_z1>
+                                <pos_x2>22</pos_x2>
+                                <pos_y2>0</pos_y2>
+                                <pos_z2>0</pos_z2>
+                            </channel>
+                            <channel id="2">
+                                <start_time>04:58:00</start_time>
+                                <start_date>2026-11-18</start_date>
+                                <sample_freq>32768</sample_freq>
+                                <num_samples>32931840</num_samples>
+                                <ats_data_file>079_V01_C02_R000_THx_BH_32768H.ats</ats_data_file>
+                                <ts_lsb>0.000153</ts_lsb>
+                                <channel_type>Hx</channel_type>
+                                <sensor_sernum>112</sensor_sernum>
+                                <sensor_type>MFS12e</sensor_type>
+                                <sensor_cal_file>SENSOR.CAL</sensor_cal_file>
+                                <pos_x1>-20</pos_x1>
+                                <pos_y1>0</pos_y1>
+                                <pos_z1>0</pos_z1>
+                                <pos_x2>22</pos_x2>
+                                <pos_y2>0</pos_y2>
+                                <pos_z2>0</pos_z2>
+                            </channel>
+                            <channel id="3">
+                                <start_time>04:58:00</start_time>
+                                <start_date>2026-11-18</start_date>
+                                <sample_freq>32768</sample_freq>
+                                <num_samples>32931840</num_samples>
+                                <ats_data_file>079_V01_C03_R000_THy_BH_32768H.ats</ats_data_file>
+                                <ts_lsb>0.000153</ts_lsb>
+                                <channel_type>Hy</channel_type>
+                                <sensor_sernum>111</sensor_sernum>
+                                <sensor_type>MFS12e</sensor_type>
+                                <sensor_cal_file>SENSOR.CAL</sensor_cal_file>
+                                <pos_x1>-20</pos_x1>
+                                <pos_y1>0</pos_y1>
+                                <pos_z1>0</pos_z1>
+                                <pos_x2>22</pos_x2>
+                                <pos_y2>0</pos_y2>
+                                <pos_z2>0</pos_z2>
+                            </channel>
+                            <channel id="4">
+                                <start_time>04:58:00</start_time>
+                                <start_date>2026-11-18</start_date>
+                                <sample_freq>32768</sample_freq>
+                                <num_samples>32931840</num_samples>
+                                <ats_data_file>079_V01_C04_R000_THz_BH_32768H.ats</ats_data_file>
+                                <ts_lsb>0.000153</ts_lsb>
+                                <channel_type>Hz</channel_type>
+                                <sensor_sernum>113</sensor_sernum>
+                                <sensor_type>MFS12e</sensor_type>
+                                <sensor_cal_file>SENSOR.CAL</sensor_cal_file>
+                                <pos_x1>-20</pos_x1>
+                                <pos_y1>0</pos_y1>
+                                <pos_z1>0</pos_z1>
+                                <pos_x2>22</pos_x2>
+                                <pos_y2>0</pos_y2>
+                                <pos_z2>0</pos_z2>
+                            </channel>
+                            <channel id="5">
+                                <start_time>04:58:00</start_time>
+                                <start_date>2026-11-18</start_date>
+                                <sample_freq>32768</sample_freq>
+                                <num_samples>32931840</num_samples>
+                                <ats_data_file>079_V01_C05_R000_THx_BH_32768H.ats</ats_data_file>
+                                <ts_lsb>0.000153</ts_lsb>
+                                <channel_type>Hx</channel_type>
+                                <sensor_sernum>6</sensor_sernum>
+                                <sensor_type>FGS03e</sensor_type>
+                                <sensor_cal_file>SENSOR.CAL</sensor_cal_file>
+                                <pos_x1>-20</pos_x1>
+                                <pos_y1>0</pos_y1>
+                                <pos_z1>0</pos_z1>
+                                <pos_x2>22</pos_x2>
+                                <pos_y2>0</pos_y2>
+                                <pos_z2>0</pos_z2>
+                            </channel>
+                            <channel id="6">
+                                <start_time>04:58:00</start_time>
+                                <start_date>2026-11-18</start_date>
+                                <sample_freq>32768</sample_freq>
+                                <num_samples>32931840</num_samples>
+                                <ats_data_file>079_V01_C06_R000_THy_BH_32768H.ats</ats_data_file>
+                                <ts_lsb>0.000153</ts_lsb>
+                                <channel_type>Hy</channel_type>
+                                <sensor_sernum>7</sensor_sernum>
+                                <sensor_type>FGS03e</sensor_type>
+                                <sensor_cal_file>SENSOR.CAL</sensor_cal_file>
+                                <pos_x1>-20</pos_x1>
+                                <pos_y1>0</pos_y1>
+                                <pos_z1>0</pos_z1>
+                                <pos_x2>22</pos_x2>
+                                <pos_y2>0</pos_y2>
+                                <pos_z2>0</pos_z2>
+                            </channel>
+                            <channel id="7">
+                                <start_time>04:58:00</start_time>
+                                <start_date>2026-11-18</start_date>
+                                <sample_freq>32768</sample_freq>
+                                <num_samples>32931840</num_samples>
+                                <ats_data_file>079_V01_C07_R000_THz_BH_32768H.ats</ats_data_file>
+                                <ts_lsb>0.000153</ts_lsb>
+                                <channel_type>Hz</channel_type>
+                                <sensor_sernum>8</sensor_sernum>
+                                <sensor_type>FGS03e</sensor_type>
+                                <sensor_cal_file>SENSOR.CAL</sensor_cal_file>
+                                <pos_x1>-20</pos_x1>
+                                <pos_y1>0</pos_y1>
+                                <pos_z1>0</pos_z1>
+                                <pos_x2>22</pos_x2>
+                                <pos_y2>0</pos_y2>
+                                <pos_z2>0</pos_z2>
+                            </channel>
+                            <survey_header_name/>
+                            <meas_type>MT</meas_type>\
+              <powerline_freq1>0</powerline_freq1>
+                            <powerline_freq2>0</powerline_freq2>
+                        </configuration>
+                        <comments>
+                            <site_name/>
+                            <site_name_rr/>
+                            <site_name_emap/>
+                            <client/>
+                            <contractor/>
+                            <area/>
+                            <survey_id/>
+                            <operator/>
+                            <weather/>
+                            <general_comments/>
+                        </comments>
+                        <output_file>
+                            <line_num/>
+                            <site_num/>
+                            <run_num>0</run_num>
+                            <ats_file_size>534773760</ats_file_size>
+                        </output_file>
+                    </ATSWriter>
+                </output>
+            </ProcessingTree>
+        </output>
+    </recording>
+    <calibration_channels>
+        <channel id="0">
+            <calibration/>
+        </channel>
+        <channel id="1">
+            <calibration/>
+        </channel>
+        <channel id="2">
+            <calibration/>
+        </channel>
+        <channel id="3">
+            <calibration/>
+        </channel>
+        <channel id="4">
+            <calibration/>
+        </channel>
+        <channel id="5">
+            <calibration/>
+        </channel>
+        <channel id="6">
+            <calibration/>
+        </channel>
+        <channel id="7">
+            <calibration/>
+        </channel>
+    </calibration_channels>
+    <calibration_sensors>
+        <channel id="0">
+            <calibration/>
+        </channel>
+        <channel id="1">
+            <calibration/>
+        </channel>
+        <channel id="2">
+            <calibration>
+                <cal_version>1.0</cal_version>
+                <creator>software chcal 1.3</creator>
+                <user>metronix</user>
+                <calibrated_item>
+                    <ci identifier="coil">MFS12e</ci>
+                    <ci_serial_number>112</ci_serial_number>
+                    <ci_revision/>
+                    <ci_date>2026-09-23</ci_date>
+                    <ci_time>11:45:00</ci_time>
+                    <ci_calibration_valid_until/>
+                    <ci_next_calibration/>
+                    <ci_tag/>
+                    <ci_owner/>
+                    <ci_owners_address/>
+                    <ci_manufacturer>metronix</ci_manufacturer>
+                    <ci_manufacturers_address>Kocher Str. 3, 38120 Braunschweig, Germany</ci_manufacturers_address>
+                    <ci_comments/>
+                </calibrated_item>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9961E-02</c2>
+                    <c3 unit="deg">+8.9548E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2328E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+5.0004E-02</c2>
+                    <c3 unit="deg">+8.9453E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9995E-02</c2>
+                    <c3 unit="deg">+8.9317E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9977E-02</c2>
+                    <c3 unit="deg">+8.9204E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9935E-02</c2>
+                    <c3 unit="deg">+8.9006E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9959E-02</c2>
+                    <c3 unit="deg">+8.8833E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5111E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9924E-02</c2>
+                    <c3 unit="deg">+8.8521E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3287E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9850E-02</c2>
+                    <c3 unit="deg">+8.8272E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9882E-02</c2>
+                    <c3 unit="deg">+8.7954E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9746E-02</c2>
+                    <c3 unit="deg">+8.7465E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9720E-02</c2>
+                    <c3 unit="deg">+8.7024E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9616E-02</c2>
+                    <c3 unit="deg">+8.6288E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9516E-02</c2>
+                    <c3 unit="deg">+8.5548E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9426E-02</c2>
+                    <c3 unit="deg">+8.4566E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9300E-02</c2>
+                    <c3 unit="deg">+8.3334E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9118E-02</c2>
+                    <c3 unit="deg">+8.1970E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8880E-02</c2>
+                    <c3 unit="deg">+7.9995E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8481E-02</c2>
+                    <c3 unit="deg">+7.7919E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7963E-02</c2>
+                    <c3 unit="deg">+7.5191E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7196E-02</c2>
+                    <c3 unit="deg">+7.2014E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.6131E-02</c2>
+                    <c3 unit="deg">+6.8276E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.4538E-02</c2>
+                    <c3 unit="deg">+6.3773E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2484E-02</c2>
+                    <c3 unit="deg">+5.8757E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.0049E-02</c2>
+                    <c3 unit="deg">+5.3800E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.7162E-02</c2>
+                    <c3 unit="deg">+4.9738E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.2840E-02</c2>
+                    <c3 unit="deg">+4.0811E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.9164E-02</c2>
+                    <c3 unit="deg">+3.5072E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.4991E-02</c2>
+                    <c3 unit="deg">+3.0255E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.1097E-02</c2>
+                    <c3 unit="deg">+2.4784E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.7814E-02</c2>
+                    <c3 unit="deg">+2.0016E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.4733E-02</c2>
+                    <c3 unit="deg">+1.6624E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2187E-02</c2>
+                    <c3 unit="deg">+1.3368E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+9.9228E-03</c2>
+                    <c3 unit="deg">+1.0327E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+8.1175E-03</c2>
+                    <c3 unit="deg">+8.0628E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+6.5932E-03</c2>
+                    <c3 unit="deg">+5.9890E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4800E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+5.5356E-03</c2>
+                    <c3 unit="deg">+4.1862E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+4.3707E-03</c2>
+                    <c3 unit="deg">+2.6936E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+3.5477E-03</c2>
+                    <c3 unit="deg">+1.1501E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.8750E-03</c2>
+                    <c3 unit="deg">-2.9876E-01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.3346E-03</c2>
+                    <c3 unit="deg">-1.8552E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.8915E-03</c2>
+                    <c3 unit="deg">-3.3426E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5327E-03</c2>
+                    <c3 unit="deg">-4.9955E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2405E-03</c2>
+                    <c3 unit="deg">-6.9121E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.0026E-03</c2>
+                    <c3 unit="deg">-9.0667E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.0858E-04</c2>
+                    <c3 unit="deg">-1.1622E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+6.5117E-04</c2>
+                    <c3 unit="deg">-1.4657E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.2187E-04</c2>
+                    <c3 unit="deg">-1.8273E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+4.1586E-04</c2>
+                    <c3 unit="deg">-2.2554E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+3.2877E-04</c2>
+                    <c3 unit="deg">-2.7591E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+2.5712E-04</c2>
+                    <c3 unit="deg">-3.3436E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.9846E-04</c2>
+                    <c3 unit="deg">-4.0140E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5068E-04</c2>
+                    <c3 unit="deg">-4.7657E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.1244E-04</c2>
+                    <c3 unit="deg">-5.5945E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.2403E-05</c2>
+                    <c3 unit="deg">-6.4970E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.9420E-05</c2>
+                    <c3 unit="deg">-7.4774E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2191E-05</c2>
+                    <c3 unit="deg">-8.5644E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.9495E-05</c2>
+                    <c3 unit="deg">-9.8037E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.0161E-05</c2>
+                    <c3 unit="deg">-1.1270E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2856E-05</c2>
+                    <c3 unit="deg">-1.2956E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+7.7695E-06</c2>
+                    <c3 unit="deg">-1.4776E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.3370E-06</c2>
+                    <c3 unit="deg">-1.6538E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.3053E-06</c2>
+                    <c3 unit="deg">-1.8030E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2182E-06</c2>
+                    <c3 unit="deg">-1.9171E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+7.1813E-07</c2>
+                    <c3 unit="deg">-2.0292E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.3582E-07</c2>
+                    <c3 unit="deg">-2.2517E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.0861E-07</c2>
+                    <c3 unit="deg">-2.4697E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+05</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2069E-07</c2>
+                    <c3 unit="deg">-2.5192E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9961E-02</c2>
+                    <c3 unit="deg">+8.9548E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2328E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+5.0004E-02</c2>
+                    <c3 unit="deg">+8.9453E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9995E-02</c2>
+                    <c3 unit="deg">+8.9317E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9977E-02</c2>
+                    <c3 unit="deg">+8.9204E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9935E-02</c2>
+                    <c3 unit="deg">+8.9006E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9959E-02</c2>
+                    <c3 unit="deg">+8.8833E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5111E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9924E-02</c2>
+                    <c3 unit="deg">+8.8521E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3287E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9850E-02</c2>
+                    <c3 unit="deg">+8.8272E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9882E-02</c2>
+                    <c3 unit="deg">+8.7954E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9746E-02</c2>
+                    <c3 unit="deg">+8.7465E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9720E-02</c2>
+                    <c3 unit="deg">+8.7024E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9616E-02</c2>
+                    <c3 unit="deg">+8.6288E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9516E-02</c2>
+                    <c3 unit="deg">+8.5548E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9426E-02</c2>
+                    <c3 unit="deg">+8.4566E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9300E-02</c2>
+                    <c3 unit="deg">+8.3334E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9118E-02</c2>
+                    <c3 unit="deg">+8.1970E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8880E-02</c2>
+                    <c3 unit="deg">+7.9995E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8481E-02</c2>
+                    <c3 unit="deg">+7.7919E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7963E-02</c2>
+                    <c3 unit="deg">+7.5191E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7196E-02</c2>
+                    <c3 unit="deg">+7.2014E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.6131E-02</c2>
+                    <c3 unit="deg">+6.8276E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.4538E-02</c2>
+                    <c3 unit="deg">+6.3773E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2484E-02</c2>
+                    <c3 unit="deg">+5.8757E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.0049E-02</c2>
+                    <c3 unit="deg">+5.3800E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.7162E-02</c2>
+                    <c3 unit="deg">+4.9738E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.2840E-02</c2>
+                    <c3 unit="deg">+4.0811E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.9164E-02</c2>
+                    <c3 unit="deg">+3.5072E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.4991E-02</c2>
+                    <c3 unit="deg">+3.0255E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.1097E-02</c2>
+                    <c3 unit="deg">+2.4784E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.7814E-02</c2>
+                    <c3 unit="deg">+2.0016E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.4733E-02</c2>
+                    <c3 unit="deg">+1.6624E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2187E-02</c2>
+                    <c3 unit="deg">+1.3368E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+9.9228E-03</c2>
+                    <c3 unit="deg">+1.0327E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+8.1175E-03</c2>
+                    <c3 unit="deg">+8.0628E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+6.5932E-03</c2>
+                    <c3 unit="deg">+5.9890E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4800E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+5.5356E-03</c2>
+                    <c3 unit="deg">+4.1862E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+4.3707E-03</c2>
+                    <c3 unit="deg">+2.6936E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+3.5477E-03</c2>
+                    <c3 unit="deg">+1.1501E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.8750E-03</c2>
+                    <c3 unit="deg">-2.9876E-01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.3346E-03</c2>
+                    <c3 unit="deg">-1.8552E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.8915E-03</c2>
+                    <c3 unit="deg">-3.3426E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5327E-03</c2>
+                    <c3 unit="deg">-4.9955E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2405E-03</c2>
+                    <c3 unit="deg">-6.9121E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.0026E-03</c2>
+                    <c3 unit="deg">-9.0667E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.0858E-04</c2>
+                    <c3 unit="deg">-1.1622E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+6.5117E-04</c2>
+                    <c3 unit="deg">-1.4657E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.2187E-04</c2>
+                    <c3 unit="deg">-1.8273E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+4.1586E-04</c2>
+                    <c3 unit="deg">-2.2554E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+3.2877E-04</c2>
+                    <c3 unit="deg">-2.7591E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+2.5712E-04</c2>
+                    <c3 unit="deg">-3.3436E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.9846E-04</c2>
+                    <c3 unit="deg">-4.0140E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5068E-04</c2>
+                    <c3 unit="deg">-4.7657E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.1244E-04</c2>
+                    <c3 unit="deg">-5.5945E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.2403E-05</c2>
+                    <c3 unit="deg">-6.4970E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.9420E-05</c2>
+                    <c3 unit="deg">-7.4774E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2191E-05</c2>
+                    <c3 unit="deg">-8.5644E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.9495E-05</c2>
+                    <c3 unit="deg">-9.8037E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.0161E-05</c2>
+                    <c3 unit="deg">-1.1270E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2856E-05</c2>
+                    <c3 unit="deg">-1.2956E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+7.7695E-06</c2>
+                    <c3 unit="deg">-1.4776E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.3370E-06</c2>
+                    <c3 unit="deg">-1.6538E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.3053E-06</c2>
+                    <c3 unit="deg">-1.8030E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2182E-06</c2>
+                    <c3 unit="deg">-1.9171E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+7.1813E-07</c2>
+                    <c3 unit="deg">-2.0292E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.3582E-07</c2>
+                    <c3 unit="deg">-2.2517E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.0861E-07</c2>
+                    <c3 unit="deg">-2.4697E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+05</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2069E-07</c2>
+                    <c3 unit="deg">-2.5192E+02</c3>
+                </caldata>
+            </calibration>
+            <calibration/>
+        </channel>
+        <channel id="3">
+            <calibration>
+                <cal_version>1.0</cal_version>
+                <creator>software chcal 1.3</creator>
+                <user>metronix</user>
+                <calibrated_item>
+                    <ci identifier="coil">MFS12e</ci>
+                    <ci_serial_number>111</ci_serial_number>
+                    <ci_revision/>
+                    <ci_date>2026-09-23</ci_date>
+                    <ci_time>11:05:58</ci_time>
+                    <ci_calibration_valid_until/>
+                    <ci_next_calibration/>
+                    <ci_tag/>
+                    <ci_owner/>
+                    <ci_owners_address/>
+                    <ci_manufacturer>metronix</ci_manufacturer>
+                    <ci_manufacturers_address>Kocher Str. 3, 38120 Braunschweig, Germany</ci_manufacturers_address>
+                    <ci_comments/>
+                </calibrated_item>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9990E-02</c2>
+                    <c3 unit="deg">+8.9601E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2328E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9961E-02</c2>
+                    <c3 unit="deg">+8.9444E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9998E-02</c2>
+                    <c3 unit="deg">+8.9299E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9967E-02</c2>
+                    <c3 unit="deg">+8.9173E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9954E-02</c2>
+                    <c3 unit="deg">+8.9106E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9944E-02</c2>
+                    <c3 unit="deg">+8.8881E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5111E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9722E-02</c2>
+                    <c3 unit="deg">+8.8948E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3287E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9848E-02</c2>
+                    <c3 unit="deg">+8.8232E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9784E-02</c2>
+                    <c3 unit="deg">+8.7869E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9730E-02</c2>
+                    <c3 unit="deg">+8.7553E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9692E-02</c2>
+                    <c3 unit="deg">+8.6761E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9616E-02</c2>
+                    <c3 unit="deg">+8.6172E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9493E-02</c2>
+                    <c3 unit="deg">+8.5481E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9426E-02</c2>
+                    <c3 unit="deg">+8.4533E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9295E-02</c2>
+                    <c3 unit="deg">+8.3349E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9101E-02</c2>
+                    <c3 unit="deg">+8.1914E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8897E-02</c2>
+                    <c3 unit="deg">+7.9965E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8481E-02</c2>
+                    <c3 unit="deg">+7.7885E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7941E-02</c2>
+                    <c3 unit="deg">+7.5180E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7168E-02</c2>
+                    <c3 unit="deg">+7.2002E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.6052E-02</c2>
+                    <c3 unit="deg">+6.8263E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.4467E-02</c2>
+                    <c3 unit="deg">+6.3832E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2381E-02</c2>
+                    <c3 unit="deg">+5.8710E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.9646E-02</c2>
+                    <c3 unit="deg">+5.2811E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.7914E-02</c2>
+                    <c3 unit="deg">+4.9748E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.2916E-02</c2>
+                    <c3 unit="deg">+4.0781E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.8990E-02</c2>
+                    <c3 unit="deg">+3.5176E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.4913E-02</c2>
+                    <c3 unit="deg">+3.0057E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.1143E-02</c2>
+                    <c3 unit="deg">+2.4795E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.7878E-02</c2>
+                    <c3 unit="deg">+2.0564E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.4721E-02</c2>
+                    <c3 unit="deg">+1.6782E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2155E-02</c2>
+                    <c3 unit="deg">+1.3083E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+9.9239E-03</c2>
+                    <c3 unit="deg">+1.0669E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+8.1157E-03</c2>
+                    <c3 unit="deg">+8.3493E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+6.6031E-03</c2>
+                    <c3 unit="deg">+6.1949E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4800E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+5.5063E-03</c2>
+                    <c3 unit="deg">+4.3052E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+4.3767E-03</c2>
+                    <c3 unit="deg">+2.7193E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+3.5538E-03</c2>
+                    <c3 unit="deg">+1.1999E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.8836E-03</c2>
+                    <c3 unit="deg">-2.1949E-01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.3422E-03</c2>
+                    <c3 unit="deg">-1.5448E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.8943E-03</c2>
+                    <c3 unit="deg">-3.2608E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5350E-03</c2>
+                    <c3 unit="deg">-4.9158E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2416E-03</c2>
+                    <c3 unit="deg">-6.8124E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.0041E-03</c2>
+                    <c3 unit="deg">-8.9620E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.1007E-04</c2>
+                    <c3 unit="deg">-1.1477E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+6.5200E-04</c2>
+                    <c3 unit="deg">-1.4509E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.2259E-04</c2>
+                    <c3 unit="deg">-1.8066E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+4.1653E-04</c2>
+                    <c3 unit="deg">-2.2295E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+3.2926E-04</c2>
+                    <c3 unit="deg">-2.7281E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+2.5756E-04</c2>
+                    <c3 unit="deg">-3.3056E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.9878E-04</c2>
+                    <c3 unit="deg">-3.9672E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5096E-04</c2>
+                    <c3 unit="deg">-4.7093E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.1264E-04</c2>
+                    <c3 unit="deg">-5.5243E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.2593E-05</c2>
+                    <c3 unit="deg">-6.4039E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.9612E-05</c2>
+                    <c3 unit="deg">-7.3599E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2450E-05</c2>
+                    <c3 unit="deg">-8.4101E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.9792E-05</c2>
+                    <c3 unit="deg">-9.6187E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.0538E-05</c2>
+                    <c3 unit="deg">-1.1050E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.3234E-05</c2>
+                    <c3 unit="deg">-1.2718E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+8.0843E-06</c2>
+                    <c3 unit="deg">-1.4546E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.5529E-06</c2>
+                    <c3 unit="deg">-1.6340E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.4298E-06</c2>
+                    <c3 unit="deg">-1.7875E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2798E-06</c2>
+                    <c3 unit="deg">-1.9052E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+7.4740E-07</c2>
+                    <c3 unit="deg">-2.0139E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.6043E-07</c2>
+                    <c3 unit="deg">-2.2245E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.2465E-07</c2>
+                    <c3 unit="deg">-2.4537E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+05</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2639E-07</c2>
+                    <c3 unit="deg">-2.4979E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9990E-02</c2>
+                    <c3 unit="deg">+8.9601E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2328E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9961E-02</c2>
+                    <c3 unit="deg">+8.9444E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9998E-02</c2>
+                    <c3 unit="deg">+8.9299E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9967E-02</c2>
+                    <c3 unit="deg">+8.9173E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9954E-02</c2>
+                    <c3 unit="deg">+8.9106E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9944E-02</c2>
+                    <c3 unit="deg">+8.8881E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5111E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9722E-02</c2>
+                    <c3 unit="deg">+8.8948E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3287E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9848E-02</c2>
+                    <c3 unit="deg">+8.8232E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9784E-02</c2>
+                    <c3 unit="deg">+8.7869E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9730E-02</c2>
+                    <c3 unit="deg">+8.7553E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9692E-02</c2>
+                    <c3 unit="deg">+8.6761E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9616E-02</c2>
+                    <c3 unit="deg">+8.6172E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9493E-02</c2>
+                    <c3 unit="deg">+8.5481E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9426E-02</c2>
+                    <c3 unit="deg">+8.4533E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9295E-02</c2>
+                    <c3 unit="deg">+8.3349E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9101E-02</c2>
+                    <c3 unit="deg">+8.1914E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8897E-02</c2>
+                    <c3 unit="deg">+7.9965E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8481E-02</c2>
+                    <c3 unit="deg">+7.7885E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7941E-02</c2>
+                    <c3 unit="deg">+7.5180E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7168E-02</c2>
+                    <c3 unit="deg">+7.2002E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.6052E-02</c2>
+                    <c3 unit="deg">+6.8263E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.4467E-02</c2>
+                    <c3 unit="deg">+6.3832E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2381E-02</c2>
+                    <c3 unit="deg">+5.8710E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.9646E-02</c2>
+                    <c3 unit="deg">+5.2811E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.7914E-02</c2>
+                    <c3 unit="deg">+4.9748E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.2916E-02</c2>
+                    <c3 unit="deg">+4.0781E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.8990E-02</c2>
+                    <c3 unit="deg">+3.5176E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.4913E-02</c2>
+                    <c3 unit="deg">+3.0057E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.1143E-02</c2>
+                    <c3 unit="deg">+2.4795E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.7878E-02</c2>
+                    <c3 unit="deg">+2.0564E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.4721E-02</c2>
+                    <c3 unit="deg">+1.6782E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2155E-02</c2>
+                    <c3 unit="deg">+1.3083E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+9.9239E-03</c2>
+                    <c3 unit="deg">+1.0669E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+8.1157E-03</c2>
+                    <c3 unit="deg">+8.3493E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+6.6031E-03</c2>
+                    <c3 unit="deg">+6.1949E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4800E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+5.5063E-03</c2>
+                    <c3 unit="deg">+4.3052E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+4.3767E-03</c2>
+                    <c3 unit="deg">+2.7193E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+3.5538E-03</c2>
+                    <c3 unit="deg">+1.1999E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.8836E-03</c2>
+                    <c3 unit="deg">-2.1949E-01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.3422E-03</c2>
+                    <c3 unit="deg">-1.5448E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.8943E-03</c2>
+                    <c3 unit="deg">-3.2608E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5350E-03</c2>
+                    <c3 unit="deg">-4.9158E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2416E-03</c2>
+                    <c3 unit="deg">-6.8124E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.0041E-03</c2>
+                    <c3 unit="deg">-8.9620E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.1007E-04</c2>
+                    <c3 unit="deg">-1.1477E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+6.5200E-04</c2>
+                    <c3 unit="deg">-1.4509E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.2259E-04</c2>
+                    <c3 unit="deg">-1.8066E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+4.1653E-04</c2>
+                    <c3 unit="deg">-2.2295E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+3.2926E-04</c2>
+                    <c3 unit="deg">-2.7281E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+2.5756E-04</c2>
+                    <c3 unit="deg">-3.3056E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.9878E-04</c2>
+                    <c3 unit="deg">-3.9672E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5096E-04</c2>
+                    <c3 unit="deg">-4.7093E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.1264E-04</c2>
+                    <c3 unit="deg">-5.5243E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.2593E-05</c2>
+                    <c3 unit="deg">-6.4039E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.9612E-05</c2>
+                    <c3 unit="deg">-7.3599E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2450E-05</c2>
+                    <c3 unit="deg">-8.4101E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.9792E-05</c2>
+                    <c3 unit="deg">-9.6187E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.0538E-05</c2>
+                    <c3 unit="deg">-1.1050E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.3234E-05</c2>
+                    <c3 unit="deg">-1.2718E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+8.0843E-06</c2>
+                    <c3 unit="deg">-1.4546E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.5529E-06</c2>
+                    <c3 unit="deg">-1.6340E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.4298E-06</c2>
+                    <c3 unit="deg">-1.7875E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2798E-06</c2>
+                    <c3 unit="deg">-1.9052E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+7.4740E-07</c2>
+                    <c3 unit="deg">-2.0139E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.6043E-07</c2>
+                    <c3 unit="deg">-2.2245E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.2465E-07</c2>
+                    <c3 unit="deg">-2.4537E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+05</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2639E-07</c2>
+                    <c3 unit="deg">-2.4979E+02</c3>
+                </caldata>
+            </calibration>
+            <calibration/>
+        </channel>
+        <channel id="4">
+            <calibration>
+                <cal_version>1.0</cal_version>
+                <creator>software chcal 1.3</creator>
+                <user>metronix</user>
+                <calibrated_item>
+                    <ci identifier="coil">MFS12e</ci>
+                    <ci_serial_number>113</ci_serial_number>
+                    <ci_revision/>
+                    <ci_date>2026-09-28</ci_date>
+                    <ci_time>05:22:41</ci_time>
+                    <ci_calibration_valid_until/>
+                    <ci_next_calibration/>
+                    <ci_tag/>
+                    <ci_owner/>
+                    <ci_owners_address/>
+                    <ci_manufacturer>metronix</ci_manufacturer>
+                    <ci_manufacturers_address>Kocher Str. 3, 38120 Braunschweig, Germany</ci_manufacturers_address>
+                    <ci_comments/>
+                </calibrated_item>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9991E-02</c2>
+                    <c3 unit="deg">+8.9584E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2328E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9980E-02</c2>
+                    <c3 unit="deg">+8.9461E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9974E-02</c2>
+                    <c3 unit="deg">+8.9313E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9950E-02</c2>
+                    <c3 unit="deg">+8.9196E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9923E-02</c2>
+                    <c3 unit="deg">+8.9063E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9941E-02</c2>
+                    <c3 unit="deg">+8.8833E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5111E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9856E-02</c2>
+                    <c3 unit="deg">+8.8593E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3287E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9812E-02</c2>
+                    <c3 unit="deg">+8.8282E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9801E-02</c2>
+                    <c3 unit="deg">+8.7890E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9698E-02</c2>
+                    <c3 unit="deg">+8.7418E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9652E-02</c2>
+                    <c3 unit="deg">+8.6910E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9491E-02</c2>
+                    <c3 unit="deg">+8.6406E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9539E-02</c2>
+                    <c3 unit="deg">+8.5685E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9409E-02</c2>
+                    <c3 unit="deg">+8.4551E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9312E-02</c2>
+                    <c3 unit="deg">+8.3248E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9084E-02</c2>
+                    <c3 unit="deg">+8.1850E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8835E-02</c2>
+                    <c3 unit="deg">+8.0104E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8453E-02</c2>
+                    <c3 unit="deg">+7.8010E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7941E-02</c2>
+                    <c3 unit="deg">+7.5295E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7185E-02</c2>
+                    <c3 unit="deg">+7.2139E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.6147E-02</c2>
+                    <c3 unit="deg">+6.8506E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.4574E-02</c2>
+                    <c3 unit="deg">+6.3975E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2494E-02</c2>
+                    <c3 unit="deg">+5.8947E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.9733E-02</c2>
+                    <c3 unit="deg">+5.3299E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.7635E-02</c2>
+                    <c3 unit="deg">+5.0041E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.3067E-02</c2>
+                    <c3 unit="deg">+4.1489E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.8993E-02</c2>
+                    <c3 unit="deg">+3.5620E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.5003E-02</c2>
+                    <c3 unit="deg">+2.9923E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.1302E-02</c2>
+                    <c3 unit="deg">+2.4957E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.7861E-02</c2>
+                    <c3 unit="deg">+2.0577E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.4778E-02</c2>
+                    <c3 unit="deg">+1.6586E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2174E-02</c2>
+                    <c3 unit="deg">+1.3435E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+9.9743E-03</c2>
+                    <c3 unit="deg">+1.0435E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+8.1635E-03</c2>
+                    <c3 unit="deg">+8.2295E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+6.6404E-03</c2>
+                    <c3 unit="deg">+6.0507E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4800E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+5.5509E-03</c2>
+                    <c3 unit="deg">+4.2683E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+4.3863E-03</c2>
+                    <c3 unit="deg">+2.6844E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+3.5608E-03</c2>
+                    <c3 unit="deg">+1.1656E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.8879E-03</c2>
+                    <c3 unit="deg">-2.9571E-01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.3487E-03</c2>
+                    <c3 unit="deg">-1.7371E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.9007E-03</c2>
+                    <c3 unit="deg">-3.3046E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5392E-03</c2>
+                    <c3 unit="deg">-4.9955E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2451E-03</c2>
+                    <c3 unit="deg">-6.8961E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.0063E-03</c2>
+                    <c3 unit="deg">-9.0581E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.1213E-04</c2>
+                    <c3 unit="deg">-1.1609E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+6.5305E-04</c2>
+                    <c3 unit="deg">-1.4658E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.2337E-04</c2>
+                    <c3 unit="deg">-1.8244E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+4.1692E-04</c2>
+                    <c3 unit="deg">-2.2505E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+3.2957E-04</c2>
+                    <c3 unit="deg">-2.7507E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+2.5765E-04</c2>
+                    <c3 unit="deg">-3.3337E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.9876E-04</c2>
+                    <c3 unit="deg">-4.0007E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5085E-04</c2>
+                    <c3 unit="deg">-4.7474E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.1251E-04</c2>
+                    <c3 unit="deg">-5.5700E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.2422E-05</c2>
+                    <c3 unit="deg">-6.4616E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.9386E-05</c2>
+                    <c3 unit="deg">-7.4284E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2162E-05</c2>
+                    <c3 unit="deg">-8.4970E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.9437E-05</c2>
+                    <c3 unit="deg">-9.7105E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.0152E-05</c2>
+                    <c3 unit="deg">-1.1131E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2912E-05</c2>
+                    <c3 unit="deg">-1.2774E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+7.8776E-06</c2>
+                    <c3 unit="deg">-1.4557E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.4487E-06</c2>
+                    <c3 unit="deg">-1.6306E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.3898E-06</c2>
+                    <c3 unit="deg">-1.7814E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2656E-06</c2>
+                    <c3 unit="deg">-1.8979E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+7.4757E-07</c2>
+                    <c3 unit="deg">-2.0080E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.6295E-07</c2>
+                    <c3 unit="deg">-2.2266E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.2495E-07</c2>
+                    <c3 unit="deg">-2.4548E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="on" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+05</c1>
+                    <c2 unit="V/(nT*Hz)">+1.3054E-07</c2>
+                    <c3 unit="deg">-2.5099E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9991E-02</c2>
+                    <c3 unit="deg">+8.9584E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2328E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9980E-02</c2>
+                    <c3 unit="deg">+8.9461E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9974E-02</c2>
+                    <c3 unit="deg">+8.9313E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9950E-02</c2>
+                    <c3 unit="deg">+8.9196E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9923E-02</c2>
+                    <c3 unit="deg">+8.9063E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9941E-02</c2>
+                    <c3 unit="deg">+8.8833E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5111E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9856E-02</c2>
+                    <c3 unit="deg">+8.8593E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3287E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9812E-02</c2>
+                    <c3 unit="deg">+8.8282E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9801E-02</c2>
+                    <c3 unit="deg">+8.7890E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9698E-02</c2>
+                    <c3 unit="deg">+8.7418E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E-01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9652E-02</c2>
+                    <c3 unit="deg">+8.6910E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9491E-02</c2>
+                    <c3 unit="deg">+8.6406E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9539E-02</c2>
+                    <c3 unit="deg">+8.5685E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9409E-02</c2>
+                    <c3 unit="deg">+8.4551E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9312E-02</c2>
+                    <c3 unit="deg">+8.3248E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.9084E-02</c2>
+                    <c3 unit="deg">+8.1850E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8835E-02</c2>
+                    <c3 unit="deg">+8.0104E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.8453E-02</c2>
+                    <c3 unit="deg">+7.8010E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7941E-02</c2>
+                    <c3 unit="deg">+7.5295E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.7185E-02</c2>
+                    <c3 unit="deg">+7.2139E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.6147E-02</c2>
+                    <c3 unit="deg">+6.8506E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+00</c1>
+                    <c2 unit="V/(nT*Hz)">+4.4574E-02</c2>
+                    <c3 unit="deg">+6.3975E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2494E-02</c2>
+                    <c3 unit="deg">+5.8947E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.9733E-02</c2>
+                    <c3 unit="deg">+5.3299E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4000E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.7635E-02</c2>
+                    <c3 unit="deg">+5.0041E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+3.3067E-02</c2>
+                    <c3 unit="deg">+4.1489E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.8993E-02</c2>
+                    <c3 unit="deg">+3.5620E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.5003E-02</c2>
+                    <c3 unit="deg">+2.9923E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+2.1302E-02</c2>
+                    <c3 unit="deg">+2.4957E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.7861E-02</c2>
+                    <c3 unit="deg">+2.0577E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.4778E-02</c2>
+                    <c3 unit="deg">+1.6586E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2174E-02</c2>
+                    <c3 unit="deg">+1.3435E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+01</c1>
+                    <c2 unit="V/(nT*Hz)">+9.9743E-03</c2>
+                    <c3 unit="deg">+1.0435E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+8.1635E-03</c2>
+                    <c3 unit="deg">+8.2295E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+6.6404E-03</c2>
+                    <c3 unit="deg">+6.0507E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.4800E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+5.5509E-03</c2>
+                    <c3 unit="deg">+4.2683E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+4.3863E-03</c2>
+                    <c3 unit="deg">+2.6844E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+3.5608E-03</c2>
+                    <c3 unit="deg">+1.1656E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.8879E-03</c2>
+                    <c3 unit="deg">-2.9571E-01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+2.3487E-03</c2>
+                    <c3 unit="deg">-1.7371E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.9007E-03</c2>
+                    <c3 unit="deg">-3.3046E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5392E-03</c2>
+                    <c3 unit="deg">-4.9955E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2451E-03</c2>
+                    <c3 unit="deg">-6.8961E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+02</c1>
+                    <c2 unit="V/(nT*Hz)">+1.0063E-03</c2>
+                    <c3 unit="deg">-9.0581E+00</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.1213E-04</c2>
+                    <c3 unit="deg">-1.1609E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+6.5305E-04</c2>
+                    <c3 unit="deg">-1.4658E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.2337E-04</c2>
+                    <c3 unit="deg">-1.8244E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+4.1692E-04</c2>
+                    <c3 unit="deg">-2.2505E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+3.2957E-04</c2>
+                    <c3 unit="deg">-2.7507E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+2.5765E-04</c2>
+                    <c3 unit="deg">-3.3337E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.9876E-04</c2>
+                    <c3 unit="deg">-4.0007E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.5085E-04</c2>
+                    <c3 unit="deg">-4.7474E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+1.1251E-04</c2>
+                    <c3 unit="deg">-5.5700E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+8.2422E-05</c2>
+                    <c3 unit="deg">-6.4616E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+03</c1>
+                    <c2 unit="V/(nT*Hz)">+5.9386E-05</c2>
+                    <c3 unit="deg">-7.4284E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.2162E-05</c2>
+                    <c3 unit="deg">-8.4970E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.2329E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.9437E-05</c2>
+                    <c3 unit="deg">-9.7105E+01</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.5199E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.0152E-05</c2>
+                    <c3 unit="deg">-1.1131E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.8738E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2912E-05</c2>
+                    <c3 unit="deg">-1.2774E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.3101E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+7.8776E-06</c2>
+                    <c3 unit="deg">-1.4557E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+2.8480E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.4487E-06</c2>
+                    <c3 unit="deg">-1.6306E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+3.5112E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.3898E-06</c2>
+                    <c3 unit="deg">-1.7814E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+4.3288E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+1.2656E-06</c2>
+                    <c3 unit="deg">-1.8979E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+5.3367E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+7.4757E-07</c2>
+                    <c3 unit="deg">-2.0080E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+6.5793E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+4.6295E-07</c2>
+                    <c3 unit="deg">-2.2266E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+8.1113E+04</c1>
+                    <c2 unit="V/(nT*Hz)">+2.2495E-07</c2>
+                    <c3 unit="deg">-2.4548E+02</c3>
+                </caldata>
+                <caldata gain_1="0" gain_2="0" gain_3="0" chopper="off" impedance="(0,0)">
+                    <c0 unit="V">0.0000E+00</c0>
+                    <c1 unit="Hz">+1.0000E+05</c1>
+                    <c2 unit="V/(nT*Hz)">+1.3054E-07</c2>
+                    <c3 unit="deg">-2.5099E+02</c3>
+                </caldata>
+            </calibration>
+            <calibration/>
+        </channel>
+        <channel id="5">
+            <calibration/>
+        </channel>
+        <channel id="6">
+            <calibration/>
+        </channel>
+        <channel id="7">
+            <calibration/>
+        </channel>
+    </calibration_sensors>
+    <coordinates_external>
+        <Latitude/>
+        <Longitude/>
+        <Elevation/>
+        <Ellipsoid>WGS84</Ellipsoid>
+        <UTM_Northing/>
+        <UTM_Easting/>
+        <UTM_Zone_Number/>
+        <UTM_Letter_Designator/>
+        <UTM_Reference_Meridian/>
+        <GK_Hochwert/>
+        <GK_Rechtswert/>
+        <GK_Reference_Median/>
+        <GPS_Elevation_Correction/>
+        <Inclination/>
+        <Declination/>
+        <Map/>
+    </coordinates_external>
+    <HwConfig GMS="11" Type="1" Name="ADU-11e" Version="2.0">
+        <CpuInfo>
+processor	: 0
+BogoMIPS	: 16.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+proces...
+</CpuInfo>
+        <MemInfo>
+MemTotal:        1707748 kB
+MemFree:         1058024 kB
+MemAvailable:    1131820 kB
+Buffers:           28972 kB
+Cached:           158424 kB
+SwapCached:            0 kB
+Active:            76144 ...
+</MemInfo>
+        <AdbBoards>
+            <channel id="0">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="1">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="2">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="3">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="4">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="5">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="6">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+            <channel id="7">
+                <GMS>11</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>13</Type>
+            </channel>
+        </AdbBoards>
+        <Board id="108">
+            <GMS>0</GMS>
+            <RevMain>1</RevMain>
+            <RevSub>0</RevSub>
+            <Serial>0</Serial>
+            <Type>108</Type>
+        </Board>
+        <Board id="15">
+            <GMS>11</GMS>
+            <RevMain>3</RevMain>
+            <RevSub>0</RevSub>
+            <Serial>2631820036</Serial>
+            <Type>15</Type>
+        </Board>
+        <Board id="16">
+            <GMS>11</GMS>
+            <RevMain>3</RevMain>
+            <RevSub>1</RevSub>
+            <Serial>2611820088</Serial>
+            <Type>16</Type>
+        </Board>
+        <Board id="4">
+            <GMS>11</GMS>
+            <RevMain>3</RevMain>
+            <RevSub>0</RevSub>
+            <Serial>79</Serial>
+            <Type>4</Type>
+        </Board>
+        <Board id="5">
+            <GMS>11</GMS>
+            <RevMain>2</RevMain>
+            <RevSub>0</RevSub>
+            <Serial>2615820026</Serial>
+            <Type>5</Type>
+        </Board>
+        <Device>
+            <GMS>11</GMS>
+            <RevMain>3</RevMain>
+            <RevSub>0</RevSub>
+            <Serial>79</Serial>
+            <Type>1</Type>
+        </Device>
+        <Sensors>
+            <channel id="0">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+            <channel id="1">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+            <channel id="2">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>112</Serial>
+                <Type>214</Type>
+            </channel>
+            <channel id="3">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>111</Serial>
+                <Type>214</Type>
+            </channel>
+            <channel id="4">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>113</Serial>
+                <Type>214</Type>
+            </channel>
+            <channel id="5">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+            <channel id="6">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+            <channel id="7">
+                <GMS>7</GMS>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Serial>0</Serial>
+                <Type>203</Type>
+            </channel>
+        </Sensors>
+        <Software>
+            <CLK-MCP>N/A</CLK-MCP>
+            <CPU-MCP>1.0.100000.1.28</CPU-MCP>
+            <Date>ADU-11e MCP - Branch: WebinterfaceBFR - 2026-06-15 08:44:31</Date>
+            <FpgaVersion>N/A</FpgaVersion>
+            <McpVersion>1.0.100000.1.28</McpVersion>
+            <MicroVersion>N/A</MicroVersion>
+            <UsbVersion>N/A</UsbVersion>
+            <AdbBoards>
+                <channel id="0">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="1">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="2">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="3">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="4">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="5">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="6">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+                <channel id="7">
+                    <ADB-MCP>0.0.0.0.0</ADB-MCP>
+                </channel>
+            </AdbBoards>
+        </Software>
+    </HwConfig>
+    <HwStatus GMS="11" Type="1" Name="ADU-11e" Version="2.0">
+        <GPS>
+            <Date>2026-11-18</Date>
+            <DynamicMode>0</DynamicMode>
+            <Height>811</Height>
+            <Latitude>-49746889</Latitude>
+            <Longitude>-274261771</Longitude>
+            <NumSats>24</NumSats>
+            <NumSatsBeiDou>0</NumSatsBeiDou>
+            <NumSatsGPS>15</NumSatsGPS>
+            <NumSatsGalileo>12</NumSatsGalileo>
+            <NumSatsGlonass>8</NumSatsGlonass>
+            <SyncState>4</SyncState>
+            <Time>04:58:04</Time>
+        </GPS>
+        <PowerStage>
+            <CurrCtrlGain>0.0</CurrCtrlGain>
+            <CurrCtrlTimeMillis>0.0</CurrCtrlTimeMillis>
+            <DCLinkVoltage>0.0</DCLinkVoltage>
+            <DCLinkVoltageMax>0.0</DCLinkVoltageMax>
+            <DCLinkVoltageWarning>0.0</DCLinkVoltageWarning>
+            <DriveOnline>0</DriveOnline>
+            <EmergencyStopActive>0</EmergencyStopActive>
+            <ErrorActive>0</ErrorActive>
+            <JobActive>0</JobActive>
+            <MotorIdentification>off</MotorIdentification>
+            <OutputCurrent>0.0</OutputCurrent>
+            <OutputCurrentMax>0.0</OutputCurrentMax>
+            <OutputCurrentNom>0.0</OutputCurrentNom>
+            <OutputCurrentU>0.0</OutputCurrentU>
+            <OutputCurrentV>0.0</OutputCurrentV>
+            <OutputCurrentW>0.0</OutputCurrentW>
+            <PWMActive>0</PWMActive>
+            <PowerStageEnable>0</PowerStageEnable>
+            <PowerStageTemp>0.0</PowerStageTemp>
+            <PowerStageTempMax>0.0</PowerStageTempMax>
+            <PowerStageTempWarning>0.0</PowerStageTempWarning>
+            <ElectrodeDipoleAngles>
+                <Electrode id="0">
+                    <DipoleAngle>0.0</DipoleAngle>
+                </Electrode>
+                <Electrode id="1">
+                    <DipoleAngle>0.0</DipoleAngle>
+                </Electrode>
+                <Electrode id="2">
+                    <DipoleAngle>0.0</DipoleAngle>
+                </Electrode>
+            </ElectrodeDipoleAngles>
+            <ElectrodeMaxCurrent>
+                <Electrode id="0">
+                    <Current>0.0</Current>
+                </Electrode>
+                <Electrode id="1">
+                    <Current>0.0</Current>
+                </Electrode>
+                <Electrode id="2">
+                    <Current>0.0</Current>
+                </Electrode>
+            </ElectrodeMaxCurrent>
+            <ElectrodeResistance>
+                <Electrode id="0">
+                    <Resistance>0.0</Resistance>
+                </Electrode>
+                <Electrode id="1">
+                    <Resistance>0.0</Resistance>
+                </Electrode>
+                <Electrode id="2">
+                    <Resistance>0.0</Resistance>
+                </Electrode>
+            </ElectrodeResistance>
+        </PowerStage>
+        <Recording>
+            <BadDataDetected>1</BadDataDetected>
+            <FlushActive>0</FlushActive>
+            <NumMeasActive>0</NumMeasActive>
+            <NumMeasRemaining>1</NumMeasRemaining>
+            <SDRAMActFill>0</SDRAMActFill>
+            <SDRAMFlushFill>0</SDRAMFlushFill>
+            <SDRAMMaxFill>0</SDRAMMaxFill>
+            <SDRAMOvlFill>0</SDRAMOvlFill>
+            <SDRAMStartStopFill>0</SDRAMStartStopFill>
+            <SecondsToFinishAll>1027</SecondsToFinishAll>
+            <SecondsToNextJob>22</SecondsToNextJob>
+            <SelftestActive>0</SelftestActive>
+        </Recording>
+        <System>
+            <BattState>1</BattState>
+            <BiosDate>2026-11-18</BiosDate>
+            <BiosTime>04:58:07</BiosTime>
+            <DiskFreeSpace>N/A</DiskFreeSpace>
+            <DiskFreeSpaceDB>1870232</DiskFreeSpaceDB>
+            <DiskFreeSpaceUSB1>N/A</DiskFreeSpaceUSB1>
+            <DiskFreeSpaceUSB2>N/A</DiskFreeSpaceUSB2>
+            <DiskSize>N/A</DiskSize>
+            <DiskSizeDB>1998672</DiskSizeDB>
+            <DiskSizeUSB1>N/A</DiskSizeUSB1>
+            <DiskSizeUSB2>N/A</DiskSizeUSB2>
+            <FullySynced>1</FullySynced>
+            <LANIP>192.168.100.79</LANIP>
+            <LANNetmask>255.255.255.0</LANNetmask>
+            <TSCopyPercentComplete>-1.000000</TSCopyPercentComplete>
+            <TSSDCardFormatStatus>2</TSSDCardFormatStatus>
+            <TSSDCardMountStatus>-1</TSSDCardMountStatus>
+            <Temperature>520</Temperature>
+            <TemperatureSensor>-1000</TemperatureSensor>
+            <Voltage>0</Voltage>
+            <VoltageBatt1>125</VoltageBatt1>
+            <VoltageBatt2>0</VoltageBatt2>
+            <WLANIP>192.168.110.79</WLANIP>
+            <WLANNetmask>255.255.255.0</WLANNetmask>
+        </System>
+    </HwStatus>
+    <Selftest GMS="11" Type="1" Name="ADU-11e" Version="2.0">
+        <AdbBoards>
+            <channel id="0">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset>  0.01</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>15</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude> 42.09</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>118.12</Resistivity>
+                <Resistivity_connN_or_connE_connGND>2283.58</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>1989.36</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+            <channel id="1">
+                <AdbError>42</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset>  0.01</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>15</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude> 48.21</MaxAmplitude>
+                <Message>Probe Resistance big anisotropy between Ex and Ey - check elecrode and cable (channel 1)</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>2049.25</Resistivity>
+                <Resistivity_connN_or_connE_connGND>3936.69</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>2040.65</Resistivity_connS_or_connW_connGND>
+                <Severity>Warning</Severity>
+            </channel>
+            <channel id="2">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset>  0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>15</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>1370.07</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>4819353.31</Resistivity>
+                <Resistivity_connN_or_connE_connGND>4819353.31</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>4819353.31</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+            <channel id="3">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset> -0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>15</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>1054.80</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>4819353.31</Resistivity>
+                <Resistivity_connN_or_connE_connGND>4819353.31</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>4819353.31</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+            <channel id="4">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset>  0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>15</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude> 49.97</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>4819353.31</Resistivity>
+                <Resistivity_connN_or_connE_connGND>4819353.31</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>4819353.31</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+            <channel id="5">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset>  0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>15</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>  0.31</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>  1.32</Resistivity>
+                <Resistivity_connN_or_connE_connGND>  1.32</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>  0.00</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+            <channel id="6">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset>  0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>15</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>  0.35</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>  0.00</Resistivity>
+                <Resistivity_connN_or_connE_connGND>  0.00</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>  0.00</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+            <channel id="7">
+                <AdbError>0</AdbError>
+                <Atten_HF_HP_500Hz>0</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0</Atten_LF_LP_4Hz>
+                <DCOffset>  0.00</DCOffset>
+                <ExtOffsetComp>0</ExtOffsetComp>
+                <GainAmpl>1</GainAmpl>
+                <GainCheckHF16>0</GainCheckHF16>
+                <GainCheckHF4>0</GainCheckHF4>
+                <GainCheckHF8>0</GainCheckHF8>
+                <GainCheckLF16>0</GainCheckLF16>
+                <GainCheckLF4>0</GainCheckLF4>
+                <GainCheckLF8>0</GainCheckLF8>
+                <GainCorr>0</GainCorr>
+                <HF_LSB>3.055000e-04</HF_LSB>
+                <InputDivCheckOff>0</InputDivCheckOff>
+                <InputDivCheckOn>0</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>0</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>0</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>15</IntOffsetCorr_2_LF>
+                <LF_LSB>3.055000e-04</LF_LSB>
+                <MaxAmplitude>  0.32</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000</NoiseCheckHF>
+                <NoiseCheckLF>0.000000</NoiseCheckLF>
+                <RFCheckStrong>0</RFCheckStrong>
+                <RFCheckWeak>0</RFCheckWeak>
+                <Resistivity>  1.32</Resistivity>
+                <Resistivity_connN_or_connE_connGND>  1.32</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>  1.32</Resistivity_connS_or_connW_connGND>
+                <Severity>OK</Severity>
+            </channel>
+        </AdbBoards>
+        <Board id="1">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Board id="108">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Board id="15">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Board id="16">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Board id="4">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Board id="5">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Board>
+        <Device id="1">
+            <InitError>0</InitError>
+            <Message>---</Message>
+            <Severity>OK</Severity>
+        </Device>
+        <Limits>
+            <LimitValues id="0">
+                <AdbError>0,,,,</AdbError>
+                <Atten_HF_HP_500Hz>0.707107,,+/-,0.150000,</Atten_HF_HP_500Hz>
+                <Atten_LF_LP_4Hz>0.707107,,+/-,0.150000,</Atten_LF_LP_4Hz>
+                <DCOffset>0.000000,mV,+/-,150.000000,mV</DCOffset>
+                <ExtDCOffsetComp>,N/A,,,</ExtDCOffsetComp>
+                <ExtOffsetComp>0.000000,mV,+/-,0.000000,mV</ExtOffsetComp>
+                <GMS>7</GMS>
+                <GainAmpl>1.0,,,,</GainAmpl>
+                <GainCheckHF16>320.000000,mV,+/-,9.600000,mV</GainCheckHF16>
+                <GainCheckHF4>80.000000,mV,+/-,2.400000,mV</GainCheckHF4>
+                <GainCheckHF8>160.000000,mV,+/-,4.800000,mV</GainCheckHF8>
+                <GainCheckLF16>320.000000,mV,+/-,9.600000,mV</GainCheckLF16>
+                <GainCheckLF4>80.000000,mV,+/-,2.400000,mV</GainCheckLF4>
+                <GainCheckLF8>160.000000,mV,+/-,4.800000,mV</GainCheckLF8>
+                <GainCorr>1.0,,,,</GainCorr>
+                <HF_LSB>0.000305,mV,,,</HF_LSB>
+                <InputDivCheckOff>400.000000,mV,&gt;,---,mV</InputDivCheckOff>
+                <InputDivCheckOn>2.870000,mV,+/-,0.500000,mV</InputDivCheckOn>
+                <IntOffsetCorr_1_HF>,inc,,,</IntOffsetCorr_1_HF>
+                <IntOffsetCorr_1_LF>,inc,,,</IntOffsetCorr_1_LF>
+                <IntOffsetCorr_2_HF>0,inc,+/-,300,inc</IntOffsetCorr_2_HF>
+                <IntOffsetCorr_2_LF>0,inc,+/-,300,inc</IntOffsetCorr_2_LF>
+                <LF_LSB>0.000305,mV,,,</LF_LSB>
+                <MaxAmplitude>,mV,,,</MaxAmplitude>
+                <Message>---</Message>
+                <NoiseCheckHF>0.000000,%,,0.500000,%</NoiseCheckHF>
+                <NoiseCheckLF>0.000000,%,,0.500000,%</NoiseCheckLF>
+                <RFCheckStrong>---,deg,---,---,deg</RFCheckStrong>
+                <RFCheckWeak>---,deg,---,---,deg</RFCheckWeak>
+                <Resistivity>,Ohm,,,</Resistivity>
+                <Resistivity_connN_or_connE_connGND>N/A</Resistivity_connN_or_connE_connGND>
+                <Resistivity_connS_or_connW_connGND>N/A</Resistivity_connS_or_connW_connGND>
+                <RevMain>1</RevMain>
+                <RevSub>0</RevSub>
+                <Severity>OK</Severity>
+                <Type>13</Type>
+            </LimitValues>
+        </Limits>
+    </Selftest>
+    <SystemHistory>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>found new hardware (clock/GPS board)</text>
+            <time>04:48:20</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>found new hardware (main backplane)</text>
+            <time>04:48:21</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>system is booting</text>
+            <time>04:48:21</time>
+        </message>
+        <message>
+            <component>GSM</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>Communication error with GSM modem</text>
+            <time>04:48:22</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>found new hardware (cpu board)</text>
+            <time>04:48:22</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>found new hardware (connector board)</text>
+            <time>04:48:22</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>found new hardware (LED board)</text>
+            <time>04:48:22</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <temp>380</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>04:48:22</time>
+        </message>
+        <message>
+            <component>SENSOR</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>no plug and play sensor found (sensor input Ex)</text>
+            <time>04:48:30</time>
+        </message>
+        <message>
+            <component>SENSOR</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>no plug and play sensor found (sensor input Ey)</text>
+            <time>04:48:30</time>
+        </message>
+        <message>
+            <component>GPS_MSG</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>GPS gained sync</text>
+            <time>04:48:30</time>
+        </message>
+        <message>
+            <DynamicMode>0</DynamicMode>
+            <component>GPS_STATUS</component>
+            <date>2026-11-18</date>
+            <height>811</height>
+            <latitude>-49746840</latitude>
+            <longitude>-274261720</longitude>
+            <num_sats>9</num_sats>
+            <priority>info</priority>
+            <sync_state>3</sync_state>
+            <text>GPS Status report</text>
+            <time>04:48:30</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>system is ready</text>
+            <time>04:48:40</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>selftest is active (0)</text>
+            <time>04:48:57</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <temp>430</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>04:49:23</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>selftest is active (1)</text>
+            <time>04:49:39</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>selftest is active (2)</text>
+            <time>04:50:25</time>
+        </message>
+        <message>
+            <batt1_volt>124</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>124</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <temp>460</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>04:50:27</time>
+        </message>
+        <message>
+            <component>ADB</component>
+            <date>2026-11-18</date>
+            <priority>exception</priority>
+            <text>Probe Resistance big anisotropy between Ex and Ey - check elecrode and cable (channel 1)</text>
+            <time>04:52:16</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>selftest is active (3)</text>
+            <time>04:52:35</time>
+        </message>
+        <message>
+            <batt1_volt>124</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>124</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <temp>490</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>04:52:37</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>selftest is active (999)</text>
+            <time>04:54:25</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>selftest result:  NOK</text>
+            <time>04:54:53</time>
+        </message>
+        <message>
+            <batt1_volt>124</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>124</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <temp>520</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>04:55:38</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>new meas started (index = 0 @ 32768Hz - , 0, 1, 2, 3, 4, 5, 6, 7)</text>
+            <time>04:57:51</time>
+        </message>
+        <message>
+            <batt1_volt>124</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>124</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <temp>540</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>04:58:42</time>
+        </message>
+        <message>
+            <batt1_volt>124</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>124</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <temp>530</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>05:00:44</time>
+        </message>
+        <message>
+            <batt1_volt>124</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>124</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <temp>520</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>05:02:47</time>
+        </message>
+        <message>
+            <batt1_volt>125</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>125</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <temp>540</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>05:09:58</time>
+        </message>
+        <message>
+            <batt1_volt>124</batt1_volt>
+            <batt2_volt>0</batt2_volt>
+            <batt_state>1</batt_state>
+            <batt_volt>124</batt_volt>
+            <component>HW_STATUS</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <temp>530</temp>
+            <temp_sensor>-1000</temp_sensor>
+            <text>HW status report</text>
+            <time>05:10:58</time>
+        </message>
+        <message>
+            <component>MCP</component>
+            <date>2026-11-18</date>
+            <priority>info</priority>
+            <text>meas ended (index = 0)</text>
+            <time>05:14:48</time>
+        </message>
+    </SystemHistory>
+</measurement>

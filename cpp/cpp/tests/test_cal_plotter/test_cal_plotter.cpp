@@ -227,7 +227,7 @@ void test_exports() {
   calibration synthetic;
   synthetic.set_item("MFS-06e");
   synthetic.set_int_chopper(static_cast<int>(ChopperStatus::on));
-  synthetic.gen_freqs(1.0, 10000.0);
+  synthetic.gen_freqs(0.1, 10000.0);
   synthetic.gen_synthetic_cal({});
   synthetic.theo_to_data();
   synthetic.set_format(CalibrationType::mtx);
@@ -250,7 +250,7 @@ void test_exports() {
   system.set_sampling_rate(16384.0);
   system.set_div(8);
   system.set_int_chopper(static_cast<int>(ChopperStatus::off));
-  system.gen_freqs(1.0, 10000.0);
+  system.gen_freqs(0.1, 10000.0);
   system.gen_synthetic_cal({});
   system.theo_to_data();
   system.units_frequency = "Hz";
@@ -277,6 +277,66 @@ void test_exports() {
               !window.statusBar()->currentMessage().contains("Could not export"),
           "a different calibration group was not replaced before export");
   check_export(home.filePath("MFS-06e_0123_chopper_on_4.json"), sensor, true);
+}
+
+void test_json_export_names() {
+  QTemporaryDir directory;
+  require(directory.isValid(), "could not create JSON export fixture directory");
+  calibration sensor("MFS-12e", 131, ChopperStatus::off);
+  sensor.f = {1.0, 10.0};
+  sensor.a = {2.0, 3.0};
+  sensor.p = {-10.0, 20.0};
+  const auto outputDirectory = mstr::path_from_utf8(directory.path().toUtf8().toStdString());
+  for (const std::string name : {"MFS-05", "MFS-06", "MFS-06e", "MFS-07", "MFS-07e", "MFS-10e"}) {
+    sensor.set_sensor(name);
+    for (const auto state : {ChopperStatus::on, ChopperStatus::off}) {
+      sensor.set_chopper(state);
+      const std::string suffix = state == ChopperStatus::on ? "_chopper_on.json" : "_chopper_off.json";
+      const std::string filename = name + "_0131" + suffix;
+      require(sensor.gen_json_filename_from_blank(state) == filename, "chopper sensor filename omitted its state");
+      require(sensor.write_file(outputDirectory) == sensor.f.size(), "could not write chopper sensor JSON");
+      check_export(directory.filePath(QString::fromStdString(filename)), sensor, true);
+    }
+  }
+  for (const std::string name : {"MFS-12e", "FGS-03e", "unknown"}) {
+    sensor.set_sensor(name);
+    sensor.set_chopper(ChopperStatus::on);
+    const std::string filename = name + "_0131.json";
+    require(sensor.gen_json_filename_from_blank(ChopperStatus::on) == filename, "chopperless sensor filename included its state");
+    require(sensor.write_file(outputDirectory) == sensor.f.size(), "could not write chopperless sensor JSON");
+    check_export(directory.filePath(QString::fromStdString(filename)), sensor, true);
+  }
+
+  CalPlotter window;
+  Controls ui(window);
+  QAction *json = control<QAction>(window, "exportJsonAction");
+  QAction *csv = control<QAction>(window, "exportCsvAction");
+  const QDir home(QDir::homePath());
+  sensor.set_sensor("MFS-12e");
+  sensor.set_chopper(ChopperStatus::off);
+  const QString off = write_fixture(directory, "off.json", QByteArray::fromStdString(sensor.toJson_embedd().dump()));
+  calibration on = sensor;
+  on.set_chopper(ChopperStatus::on);
+  const QString onFile = write_fixture(directory, "on.json", QByteArray::fromStdString(on.toJson_embedd().dump()));
+  window.loadFiles({off, onFile});
+  ui.checkMode(false, 2);
+  json->trigger();
+  check_export(home.filePath("MFS-12e_0131.json"), sensor, true);
+  check_export(home.filePath("MFS-12e_0131_2.json"), on, true);
+  csv->trigger();
+  check_export(home.filePath("MFS-12e_0131_chopper_off.csv"), sensor, false);
+  check_export(home.filePath("MFS-12e_0131_chopper_on.csv"), on, false);
+
+  for (const std::string name : {"MFS-06e", "MFS-07e"}) {
+    ui.clear->trigger();
+    sensor.set_sensor(name);
+    sensor.set_chopper(ChopperStatus::off);
+    const QString fixture = write_fixture(directory, QString::fromStdString(name) + ".json",
+                                          QByteArray::fromStdString(sensor.toJson_embedd().dump()));
+    window.loadFiles({fixture});
+    json->trigger();
+    check_export(home.filePath(QString::fromStdString(name) + "_0131_chopper_off.json"), sensor, true);
+  }
 }
 
 QByteArray xml_fixture(const bool includeOff = true, const bool descendingLast = false) {
@@ -329,7 +389,22 @@ void test_file_imports(const QString &sample) {
   const QString onOnlyTxt = write_fixture(directory, "MFS06e_124.txt", onText);
   const QString unsupported = write_fixture(directory, "unsupported.bin", "not a calibration");
   const QString uppercaseJson = directory.filePath("sensor_123.JSON");
+  const QString mixedCaseJson = directory.filePath("mixed_123.JsOn");
   require(QFile::copy(sample, uppercaseJson), "could not copy JSON fixture");
+  require(QFile::copy(sample, mixedCaseJson), "could not copy mixed-case JSON fixture");
+
+  {
+    calibration source;
+    require(source.read_file(mstr::path_from_utf8(mixedCaseJson.toUtf8().toStdString())) > 0,
+            "mixed-case JSON extension was rejected");
+    bool rejected = false;
+    try {
+      source.read_file(mstr::path_from_utf8(unsupported.toUtf8().toStdString()));
+    } catch (const std::runtime_error &error) {
+      rejected = std::string(error.what()).find("unsupported file extension") != std::string::npos;
+    }
+    require(rejected, "non-JSON extension was not rejected by the calibration reader");
+  }
 
   {
     CalPlotter window;
@@ -472,6 +547,21 @@ void test_unicode_imports(const QString &sample) {
           "Unicode JSON calibration error did not preserve the path and cause");
 }
 
+void test_synthetic_default() {
+  CalPlotter window;
+  Controls ui(window);
+  require(near(ui.minimum->value(), 0.1) && near(ui.maximum->value(), 10000.0),
+          "incorrect default synthetic frequency range");
+  ui.run();
+  ui.checkMode(false, 1);
+  for (QCustomPlot *plot : {ui.amplitude, ui.phase}) {
+    const auto data = plot->graph(0)->data();
+    require(data->size() == 51 && near(data->constBegin()->key, 0.1) &&
+                near((data->constEnd() - 1)->key, 10000.0),
+            "default synthetic plot does not span 0.1 to 10000 Hz");
+  }
+}
+
 void test_generation_and_modes(const QString &sample) {
   CalPlotter window;
   Controls ui(window);
@@ -489,7 +579,7 @@ void test_generation_and_modes(const QString &sample) {
               ui.tree->topLevelItem(0)->toolTip(0).contains("C: 0.1 nF"),
           "generation did not snapshot inputs or store capacitance in farads");
   calibration grid;
-  grid.gen_freqs(1.0, 10000.0);
+  grid.gen_freqs(0.1, 10000.0);
   check_transfer(ui, 0, grid.f, gen_trf_mfs06e(grid.f, ChopperStatus::on));
 
   ui.tree->topLevelItem(0)->setCheckState(0, Qt::Unchecked);
@@ -639,9 +729,17 @@ int main(int argc, char *argv[]) {
     } else if (importsOnly) {
       test_file_imports(sample);
       std::cout << "cal-plot import tests passed\n";
+    } else if (argc > 1 && std::string(argv[1]) == "--export-names") {
+      test_json_export_names();
+      std::cout << "cal-plot JSON export filename tests passed\n";
+    } else if (argc > 1 && std::string(argv[1]) == "--synthetic-default") {
+      test_synthetic_default();
+      std::cout << "cal-plot synthetic default test passed\n";
     } else {
       test_exports();
+      test_json_export_names();
       test_file_imports(sample);
+      test_synthetic_default();
       test_generation_and_modes(sample);
       test_errors_and_lifetime(sample);
       std::cout << "cal-plot export, import and synthetic calibration tests passed\n";

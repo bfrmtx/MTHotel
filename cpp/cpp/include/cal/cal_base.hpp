@@ -300,7 +300,7 @@ public:
     case ChopperStatus::off:
       return "OFF";
     default:
-      return "UNKNOWN";
+      return "OFF";
     }
   }
   int get_chopper_status_int() const {
@@ -641,16 +641,20 @@ public:
       std::cout << this->sensor << " " << this->serial2string() << " " << this->chopper2string() << " found " << cnt << " entries" << std::endl;
   }
 
-  std::string gen_json_filename_from_blank(const ChopperStatus &chopper) {
+  bool sensor_has_chopper() const {
+    return std::find(sensors_with_chopper.begin(), sensors_with_chopper.end(), this->sensor) != sensors_with_chopper.end();
+  }
+
+  std::string gen_json_filename_from_blank(const ChopperStatus &chopper) const {
     std::string fname(this->sensor);
     fname += "_" + mstr::zero_fill_field(this->serial, 4);
-    if (chopper == ChopperStatus::on)
-      fname += "_chopper_on.json";
-    else if (chopper == ChopperStatus::off)
-      fname += "_chopper_off.json";
-    else
-      fname += ".json";
-
+    if (this->sensor_has_chopper()) {
+      if (chopper == ChopperStatus::on)
+        fname += "_chopper_on";
+      else if (chopper == ChopperStatus::off)
+        fname += "_chopper_off";
+    }
+    fname += ".json";
     return fname;
   }
 
@@ -903,22 +907,13 @@ public:
     return head;
   }
 
-  /// \brief write_file write a json file with sensor, serial and chopper are part of file name; CONTENT hast NOT! these parts
-  /// hence that if e.g. sensor would be included inside the file, filename AND content must be altered in case - that is stupid
+  /// \brief Write a JSON calibration file. Chopper-equipped sensors include the chopper state in the filename.
   /// \param directory_path_only
   /// \return site of calibration frequencies
   size_t write_file(const std::filesystem::path &directory_path_only) const {
 
     std::filesystem::path filepath(std::filesystem::canonical(directory_path_only));
-    std::string fname(this->sensor);
-    fname += "_" + mstr::zero_fill_field(this->serial, 4);
-    if (this->chopper == ChopperStatus::on)
-      fname += "_chopper_on.json";
-    else if (this->chopper == ChopperStatus::off)
-      fname += "_chopper_off.json";
-    else
-      fname += ".json";
-    filepath /= fname;
+    filepath /= mstr::path_from_utf8(this->gen_json_filename_from_blank(this->chopper));
     std::ofstream file;
     file.open(filepath, std::fstream::out | std::fstream::trunc);
     nlohmann::ordered_json head; // use ordered because of readability (vectors last)
@@ -1043,8 +1038,12 @@ public:
 
     if (head["sensor_calibration"].contains("units_frequency"))
       this->units_frequency = std::string(head["sensor_calibration"]["units_frequency"]);
-    if (head["sensor_calibration"].contains("units_amplitude"))
+    if (head["sensor_calibration"].contains("units_amplitude")) {
       this->units_amplitude = std::string(head["sensor_calibration"]["units_amplitude"]);
+      // some apps need correct units for amplitude "mV\/nT" -> "mV/nT"
+      // replace escaped slashes with normal slashes
+      std::replace(this->units_amplitude.begin(), this->units_amplitude.end(), '\\', '/');
+    }
     if (head["sensor_calibration"].contains("units_phase"))
       this->units_phase = std::string(head["sensor_calibration"]["units_phase"]);
     if (head["sensor_calibration"].contains("datetime"))
@@ -1110,11 +1109,21 @@ public:
       throw std::runtime_error(err_str.str());
     }
 
-    if (!this->extract_from_filename(filepath)) {
+    // JSON extension expected
+    std::string extension = mstr::path_to_utf8(filepath.extension());
+    std::transform(extension.begin(), extension.end(), extension.begin(),
+                   [](unsigned char ch) { return static_cast<char>(ch >= 'A' && ch <= 'Z' ? ch + ('a' - 'A') : ch); });
+    if (extension != ".json") {
       std::ostringstream err_str(__func__, std::ios_base::ate);
-      err_str << ":: filename can not be parsed! -> " << mstr::path_to_utf8(std::filesystem::absolute(filepath));
+      err_str << ":: unsupported file extension ->" << mstr::path_to_utf8(std::filesystem::absolute(filepath));
       throw std::runtime_error(err_str.str());
     }
+
+    // if (!this->extract_from_filename(filepath)) {
+    //   std::ostringstream err_str(__func__, std::ios_base::ate);
+    //   err_str << ":: filename can not be parsed! -> " << mstr::path_to_utf8(std::filesystem::absolute(filepath));
+    //   throw std::runtime_error(err_str.str());
+    // }
 
     std::ifstream file;
     file.open(filepath, std::fstream::in);

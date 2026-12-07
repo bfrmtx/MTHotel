@@ -28,6 +28,12 @@ or run a script directly:
 julia scripts/example.jl
 ```
 
+To remove channels from a measurement XML using a desktop window (requires
+`QML` and `EzXML`), run `julia src/xml_channel_rm/xml_channel_rm_gui.jl`.
+Drop one XML file, check the channel IDs to remove, and click **Run**. The
+original XML and the selected channels' referenced ATS files are kept as `.bak`
+files alongside the originals' paths.
+
 ## Adding a new reusable file
 
 1. Put the `.jl` file under `src/<topic>/` (create the topic folder if new).

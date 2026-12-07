@@ -143,7 +143,7 @@ CalPlotter::CalPlotter(QWidget *parent) : QMainWindow(parent) {
     spinBox->setRange(0.000001, 1.0e9);
     spinBox->setSuffix(" Hz");
   }
-  minimumFrequency->setValue(1);
+  minimumFrequency->setValue(0.1);
   maximumFrequency->setValue(10000.0);
   syntheticLayout->addRow("Item", ItemSelector);
   syntheticLayout->addRow("f_min", minimumFrequency);
@@ -511,8 +511,9 @@ void CalPlotter::exportCalibrations(const ExportFormat format) {
         }
       }
       const QString serial = QString::fromStdString(source.get_serial_string(4));
-      const QString baseName = isSystem ? QString("%1_%2").arg(item, serial)
-                                        : QString("%1_%2_chopper_%3").arg(item, serial, source.is_chopper_on() ? "on" : "off");
+      const bool includeChopper = !isSystem && (format != ExportFormat::Json || source.sensor_has_chopper());
+      const QString baseName = includeChopper ? QString("%1_%2_chopper_%3").arg(item, serial, source.is_chopper_on() ? "on" : "off")
+                                              : QString("%1_%2").arg(item, serial);
       QByteArray contents;
       if (format == ExportFormat::Json) {
         contents = QByteArray::fromStdString(source.toJson_embedd().dump(2)) + '\n';
